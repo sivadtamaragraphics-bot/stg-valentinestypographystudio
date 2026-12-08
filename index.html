@@ -1,0 +1,2151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Sivad Tamara Graphics">
+<title>Valentine’s Typography &amp; Character Design Studio</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #111111;
+    --pine: #123c30;
+    --green: #1f8f5f;
+    --pink: #ff4fa3;
+    --valentine-red: #b51f3d;
+    --valentine-red-hover: #921630;
+    --valentine-blush: #fff0f3;
+    --line: #dac9d0;
+    --muted: #63535a;
+    --paper: #ffc4d9;
+  }
+  * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  body {
+    margin: 0;
+    color: var(--ink);
+    min-height: 100vh;
+    background: var(--paper);
+    background-image: linear-gradient(145deg, #ffd2e3 5%, #f589ad 55%, #cf254f 100%);
+    font: 1rem/1.5 "Instrument Sans", system-ui, sans-serif;
+  }
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(112deg, #660a29 8%, #a3133e 55%, #a91442 100%);
+    color: #fff8fa;
+    border-bottom: 4px solid #ff83af;
+    padding: clamp(2.5rem, 6vw, 4.75rem) max(1rem, calc((100% - 72rem) / 2));
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 87% 115%, transparent 0 35%, #ffb9d21a 35.3% 35.8%, transparent 36.1%),
+      radial-gradient(ellipse at 109% -14%, #ff6ba71a 0 18%, transparent 47%);
+    pointer-events: none;
+  }
+  .hero-hearts {
+    position: absolute;
+    inset-block-start: 1rem;
+    inset-inline-end: max(1rem, calc((100% - 72rem) / 2));
+    display: flex;
+    align-items: center;
+    gap: .55rem;
+    color: #ffc3d8;
+    font-size: 1.1rem;
+    line-height: 1;
+    pointer-events: none;
+  }
+  .hero-hearts span:nth-child(2) { color: #ff7eae; font-size: 1.35em; }
+  @media (max-width: 410px) {
+    .hero-hearts { inset-block-start: .8rem; font-size: .8rem; }
+  }
+  .hero-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: clamp(1rem, 4vw, 3rem);
+  }
+  .hero-art {
+    display: block;
+    width: clamp(12rem, 32vw, 20rem);
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #ffd5a3;
+    border-radius: .75rem;
+  }
+  @media (max-width: 600px) {
+    .hero-content { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { width: min(100%, 20rem); }
+  }
+  .hero p { margin: 0; }
+  .brand {
+    color: #ffe6ef;
+    font-size: .8rem;
+    font-weight: 750;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    max-width: 15ch;
+    margin: .55rem 0 .8rem;
+    font: 500 clamp(2.5rem, 7vw, 5rem)/1.02 "Instrument Serif", Georgia, serif;
+    letter-spacing: -.035em;
+    text-wrap: balance;
+  }
+  .hero-description { max-width: 40ch; color: #ffe6ef; }
+  main {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr);
+    max-width: 74rem;
+    padding: 1.25rem 1rem 2rem;
+    gap: 1.25rem;
+    align-items: start;
+    margin: auto;
+  }
+  fieldset, details, .output, .studio-control-group {
+    margin: 0 0 .8rem;
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: .85rem;
+    min-inline-size: 0;
+  }
+  fieldset { padding: .6rem .8rem .8rem; }
+  .studio-control-group { padding: .85rem 1rem 1rem; }
+  .studio-control-group > h2 {
+    margin: 0 0 .65rem;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+  .studio-control-group input[type=radio],
+  .studio-control-group input[type=checkbox] {
+    flex: none;
+    margin: 0;
+  }
+  #variation-wording { margin-top: .65rem; }
+  #variation-wording label { align-items: baseline; }
+  #variation-help { margin: .4rem 0 0; }
+  legend, summary, h2 { color: var(--pine); font-weight: 750; }
+  .modes, .actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+  .modes label, .checks label { display: flex; gap: .35rem; align-items: center; }
+  .modes label {
+    border: 1px solid var(--line);
+    padding: .35rem .55rem;
+    border-radius: .55rem;
+    cursor: pointer;
+  }
+  .modes label:has(:checked) {
+    background: var(--valentine-blush);
+    border-color: var(--valentine-red);
+    color: var(--valentine-red-hover);
+  }
+  input[type=radio] { accent-color: var(--valentine-red); }
+  input[type=checkbox] { accent-color: var(--green); }
+  summary { cursor: pointer; padding: .85rem 1rem; }
+  details[open] summary { border-bottom: 1px solid var(--line); }
+  .fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    padding: .8rem 1rem 1rem;
+    gap: .75rem;
+  }
+  .wide { grid-column: 1 / -1; }
+  .motif-group { padding: .45rem .65rem .65rem; margin: 0; }
+  .motif-group legend { font-size: .9rem; padding: 0 .25rem; }
+  #embellishments { display: grid; gap: .55rem; margin: .5rem 0; }
+  #preset-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .5rem; }
+  #preset-buttons button { text-align: left; }
+  #preset-buttons button[aria-pressed="true"] {
+    background: var(--valentine-blush);
+    color: var(--valentine-red-hover);
+    border-color: var(--valentine-red);
+  }
+  .choice-group { padding: .55rem .7rem .7rem; margin: 0; }
+  .choice-menu { margin: 0; }
+  .choice-menu summary { padding: .45rem .65rem; overflow-wrap: anywhere; }
+  .choice-list { max-height: 14rem; overflow-y: auto; padding: .4rem .6rem; }
+  .choice-custom {
+    padding: .55rem .65rem .65rem;
+    border-top: 1px solid var(--line);
+    background: var(--valentine-blush);
+  }
+  .quote-category {
+    margin: .5rem 0;
+    padding: .3rem .55rem .45rem;
+    background: var(--valentine-blush);
+  }
+  .quote-category legend {
+    padding: 0 .25rem;
+    color: var(--valentine-red-hover);
+    font-size: .9rem;
+  }
+  .choice-list label {
+    display: flex;
+    gap: .45rem;
+    align-items: center;
+    padding: .25rem 0;
+    cursor: pointer;
+  }
+  .choice-menu summary span { color: var(--muted); font-weight: 500; font-size: .88rem; }
+  #appearance-panel { margin: 0 .8rem .8rem; }
+  .field > label { display: block; margin-bottom: .25rem; font-weight: 650; }
+  input, textarea, select, button { font: inherit; }
+  select, input:not([type=radio]):not([type=checkbox]), textarea {
+    width: 100%;
+    min-width: 0;
+    border: 1px solid #a9959f;
+    border-radius: .45rem;
+    background: white;
+    color: var(--ink);
+    padding: .45rem .55rem;
+  }
+  textarea { display: block; resize: vertical; }
+  .hint { color: var(--muted); font-size: .88rem; margin: .3rem 0; }
+  .checks { display: flex; flex-wrap: wrap; gap: .35rem .8rem; }
+  button {
+    border-radius: .48rem;
+    border: 1px solid var(--pine);
+    background: white;
+    color: var(--pine);
+    font-weight: 750;
+    padding: .48rem .78rem;
+    cursor: pointer;
+  }
+  button:hover { background: #fce6f0; color: var(--pine); }
+  button.primary {
+    background: var(--valentine-red);
+    border-color: var(--valentine-red);
+    color: white;
+  }
+  button.primary:hover {
+    background: var(--valentine-red-hover);
+    border-color: var(--valentine-red-hover);
+  }
+  button:active { translate: 0 1px; }
+  button:disabled { cursor: wait; opacity: .65; }
+  :focus-visible { outline: 3px solid #a12f67; outline-offset: 3px; }
+  .output { padding: 1rem; position: sticky; top: 1rem; }
+  h2 { margin: 0 0 .25rem; font-size: 1.25rem; }
+  #prompt { min-height: 14rem; margin: .6rem 0 .85rem; }
+  #status { min-height: 1.5em; margin: .5rem 0 0; color: var(--pine); }
+  #validation { color: #86214d; margin: .4rem 0; }
+  @media (max-width: 740px) {
+    main { grid-template-columns: 1fr; }
+    .output { position: static; }
+  }
+  @media (max-width: 410px) {
+    .fields { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<header class="hero">
+  <span class="hero-hearts" aria-hidden="true"><span>♡</span><span>♥</span><span>♡</span></span>
+  <div class="hero-content">
+    <div>
+      <p class="brand">Sivad Tamara Graphics</p>
+      <h1>Valentine’s Day Design Studio</h1>
+      <p class="hero-description">Create Valentine artwork prompts for dimensional lettering, expressive characters, or both.</p>
+    </div>
+    <img class="hero-art" width="384" height="384"
+      alt="Sivad Tamara Graphics Valentine artwork with dimensional lettering, characters, and gift designs"
+      src="data:image/webp;base64,UklGRsTnAABXRUJQVlA4ILjnAACw3wGdASqAAYABPl0ijEUjoiEbHbZcOAXEtgBY6cA1r7QPX/4H93fY74961PZv23/M/9H/Hfub9yn7D/0dQvx3+28oH1/+W/9X+T/Kb5t/6n/2f6D3O/2P/Jf+b89/oG/rv+V/Y/3U/8v91Pdl/gv+N+a3wN/qn+i/93+y947/iftj7pf7x/xf2m/4PyC/17/P//T2vf+////cy/xX/b////N+Bf+nf63/8e0j/5v3a/53ypf3z/tfux/0vkj/t3+7//P/C9wD/9+1x/AP/p0P8D3f396/Ir+q+h/4v8z/gP7T/jv9h/d/22+vL7c/xP8p4ZfUP5P/l/571F/lP3m/Sf3v91f8P+8PyH/uv85+7P+C9N/zH9x/2P+V/dn/T/IR+R/z3/Lf2392f7v+9f0w/M/8X/M/7Hw2Nt/zH/J/ynsHeyX1H/Uf3X/Of+L/KelN/h/4X8gvhv9U/u3+5/wf+k/Z37Af5h/Sv9n/ff3i/xv///8f3h/nv+j/rP3t9PT7r/r//b/mPgD/mX9i/4H+M/2//x/1f///+n4vf1H/l/zv+s/b73Dfn/+U/7/+d/1n7jfYR/L/7F/yf8J/m//l/pv///8vvj/+Huw/ar//f7D4W/2x/+/7gC12rKyZzXi+CbPk1ZJC5BG6sxS0PaNFUw4pxubDYULmqfkyNMUO/KDeWNlg1u6gsdEUh0vxOBF10Rnc90Um+5piBNJl/KEnleaW4eOgMl7UgRv0rj0Ifqd+fQfKdScpPMZI0b8emOSbWZ2ACKEcSmhfqjSJNGRZFvJmMvx6A4juht39tpwW+HLLUFg7zXiGF08b+mMI6LrersJpThjRy8Nx//oN3coiKDAe9XKweVxb/EUQVtepc8DkGEuoYU7AbhgeSMTC6piR28yp5wYR1uL9pgq2wbkrD5DnPXMBGJZ60T83UzCFjO1lNfN8n5GKPZ51g4sd/irUct8tbq6Y+M3ixPYwaWfxFOhfnZ7iQb9+CYsv6CESOUX6LSTqelmWWF+OYBO5Qw8utDvREqxAuJ/uwKxtjvfjS/y1Ite8QgDD/+1YdGoErLEUH1Dc8UwpDv9mQvPMdpP464BeBVPiNXheW8FuuHteZl+4PuvPMGpisXZ9kWnw0PWs4u0+esFyx2SYwyf7mB9H/sf7VanwOFoEM1mCMm1id+l/qPV0LaJr+gpGxXuAf/n2/X/Vv+91Ps81ncNlz2MgcxhPDPb2XN6QpOD9AQtkwtTLLraWocZx0xegLFx3G3r01N6gvfEAPXvhcwBqCWolIaoB8dyYCQY5PSK//eP+ne2az12g6PqXZex3jHm7u5NPnQi2cFbdbwm66fvDe9a8d3kaXcW1ak6/GmcFGckzGDFhwIQ+RV//Bd0QhJYRYCMl3dY/y6crw5ucUdAiUaJyBrQ5X/k7+smmX2wPRtUUVbgMvaDLI1x/yBJl4PI22EDCpli7iO/ucpaOJhhz5RijOmGX5M84dCt9/PU/3t/ufX0AygQHxJo8C2Ro07j2iWxJD+lPawlLcMwgudrGp5hStjonlCFBEJpn8NvRWDtD1jhYtWt28zeQbsR3Ge0Aqqwf2EzJZtWmTMM3wu51Omi+7PlmR2KVvApAYmLRHriCctk5h8Z6UgsMfUAx+rgxbIfL6V1wm7xUiR+6uAnF1VYsOJvnPMiXgKstiySJ+I2K4vXz/W0aQW9T4HBbUaYRhJteTyDWinWRqcwkhX1YNk2ow67rn8G68FG5H8FaZj7ehqvX/+u2UGw90dSHSZCWM3pK+THMXK9pBNyXBOQBlhy7hMh9Uc5rOQFaT4SS4elFkAws12e6KKAL7wjhReD1kScvrLNSohuapXWcRfxJDMd3p8QOi4RsXpjX2pZf/+wWujnb3CrOa4omMQlfDaTz4IMF/9OJur1B58caXmEqQS6gM7kqzX7To9UANsg1+Ppxj2kqUiCSk4qMVAqSv0m6ZAuTIaqpAZ9kVbBIAgw/2StPj07fu0cqk+HL6NZETFNbolXUyYYOl0esuiRp5p8cJwmcLK8jOIfdnxHNlp0NFKV6/HQQ0e5JttYmOw0r8xl/iyNE+rYxO+bfXzBl+ZsJf0EZ5W99dwZi3wKkgVt9O2Xa0BEMzvtZ7Rff3wcU8IpLTu0eWBNH7lAD655ugnhvwuYsuQnrVY1Y1Smeh6eJ4j1rfna/EsV4bS++nqzOxH8BkEKBomFFW+/8cMtnSlIOToCF+x0m05sc+F0sDZCcm1Mn1aD7yBeMO2AEEub4imsrx/Ud25uv165gL5J50GDniLnAAk1KGW5AGitcNFWZQtepPP4vpigposmKzvaYX59WhtKvvunGdaFgoOVDNDROLXPpzF7z0I/tPoDut9rtx3oEZrhSIQ2w0dKkctXlykjKiCmDr7nX+fDUgCWK/l7FeXIHUHmtxVdIAYwynrmcAaPju35h6cttgbXdvcXP49NC8D6+0MCQQUJ2RMAeJ4tJTlPhwSYoTdFOEYdVnGxh3rJDNTVrF8ERnnqtOXvhmrx+mtfS+aPAUjWaHfPRPrPo5CyJRmMnyTTBpAqZzr/jFIr82eLapf3VhKhkMZ+/Vn07+CVI+SDvK8Lpoms7gULeTUD9DaeQuk+a6xx1KuJtktElcf6xJXlMOWI98TqZRIR3+7Z9NGBaLBN3mPN7gi34pb6d7i1XpwqbU/OqarHJ0JJEdByDLcUVZHXl+ULWE153fzmmjR0PgJOMEFIWBNC0vIUQO4o+l2mtYATyBVWexzeEoGomlro7FcrjfBRp3fqeo+4iYx/c+RlQr2YOnrTEywMnjBh/EpxBxflw1cMjneoMM/YB1yitmhltCQtt6zeMcB1bzWVInSWBF/0vrQ380+qeJFXGYk22kTLpmorOThay8UKNXv1lIW0Cn4xi5CpzziGpUTFVVnKGodKasnsCzw8raqDj62iz9U72HITghTS21bbumt1fVPEABx/kUyOEC1lOlRfLuNWBr66f5lG8A4J2qvZbTEO4DgTaVAHIlZxvfKhTG5XEp8W6p8j/pwgkhjZIWqsMytASrZrsbQeWb9Zr6eQoRPIVjpRE238KcuPQUnkDXisGqYkS9Zdd326l9fOkuMnKc4J3BuT9PoehO5ygeoL2oFkB1O4tfmV/ezVHBRAWi6Chl43uom0eWTSvmwPxHCv2OO9p+qGA0hEB2EQeKnNcTGtpR0ybwFs5eKCX6Gr5YrYItnq+ghB8wV1FuuCH8qGYTG6oy10kjKzl3X6ehExDrDbOaFNIVLQAx0EK9Me/J7pcl8I0Is2uKv/kYNbviSkDJppTyRvdt6anvzYeNm/kU/Cg3WbRfXvsFr82grjO03j/XvKGqbA5zjOX6HkcekGZf8w4KmjUZlWma2hCm3h3LdEBr1ofyiTIfpla2iElUg/Of0kB4fb/hGgRb4L/LryorZ5GQ39EX0gkBl2ILNnb938mpZPJhwIGhGjxtAlSphbvRMqYdn9r4qmE2meeFTY+YP0LiBdLntmW7pOe70dhmJIIWQ3snpt8R0Aes9vsZg8swecUIWQDXvRy0dbZs1XyT2IlutprJE6tfXSDhZsdFrsQQ4xu/F9vHinqkO9d+tNVycdf1JUZrBP4TamMEKyd+AtEqpLxkteoqgu4WeNA8xYlfRDR9XmzjzQMbDnfUEq2/sSu8FbSJX50yYu8/knaSMXaDQZX43pjBk+wExQLqx1hIMTm59HyPJ+2axsTdp3mZcrHjvOT6ZQ4pEz5qwqOL6CDmyWzTrWa3nQnwTbXngBapJRilPHJPEKKXlftRtOTNINiCjktNwQcl+b2eB6cl8mLqnFyZi4gUdA0t/sD8YQPsLFfX9cWuliYstvoGIZf01fSH0QAVLp1VTmuS8d5yZNcWLMspHmWQMSJJWZmaJoLCBu49yIxtjfbcAx69oVa3ogqqQQAIDeBtXocNC3gPjcnmmvR3UUJl/DTZmvinLy91rSxBEH7rMKBKa44D7le+LukRXlm+cT+JIhO60ESOc1a5FBs7xxyaq9z7ndQvlk6lTS6lUsGitmEwLSUEsl48g7XqVBlcDMAPAdcFUYHScCsHPyHpwQ22pixwmRQ8tIoqBftntux+yM1kxZNOJeig7mpfNE3qXet5zOK4CrULwzO8Ql/OC10A9Tpu1hvKtMBxzZy/vae753RWFpL+6e3gs8qgcbVqwDuOS5dv+hr0geO0cQmJkcCp86sS2G0FXgqPScMer21s42ndFaWznnzFCMWqzuDH/1uwekGgZ1qAw/KWeUSLgzjZ5Q/K2LfO92i9JwxkKiu/b2UxqavxsyfWWT4hzV2nAYkcZuiTq8heYsenKzl/UkZuHbqfpWdaZMUMPyUBkIqLGU3pkHerzmzMP65Pv5BN32YCKr7csg8vzwvK1ADLdYAQgVgCiEr33lbdLF9zXDlPwtU6bkUE0sUox2g8KoZ4OsH/xChE/pUwnsP8wgXS2ju6BofvZhz7mXfeoWVBMPfyuo8rfeBH0Sd9HxPhWCX0onZ1dJFsjwm/EdPMIqZsSPK5ZEY93+eaUSSPz3rw+Cbc1CBRCxnI/Jh0KBBfG7x47pKIzhHWB8LzUGsT5KGKeul/fqLBjWL2fJONYSLxpQvXEXQanK1z8zIZXqf1TNFFHLP5bjcO7qZitRM1NsijkoATLkkYLrM4xyrn7XT9+NYfyIM9QrfHFlLCvNeaX6zZSlvMpa7nravkFZ5k7GX2cmOK1dVDhSFjS9Ry7xhdkUNCnzXLBPuQEdZf0if/4S2XOCvpc3mA0a7nL1mMCtgOmi9VpNt7Txm2wSN9QWuDDYNRQwg8PpgeDx6NGMQ441a1zB2ivbiMlS4cjEQqBGNm1u4lMsWPPNE5qnrZg5RqhVG2RuWdzV/8OlPxCsR2AF7GJOvjRhgTIT7cvxY2Noh5rqWcIy17KfIth2ImX+mxzas7s9LGq9ptlvxhFCTlAsh5LidWsjZuDLK3drBbD1Vg7Uv08B20/5ELjCKC0XuuYkygFQ4LcP0gT7lxlKLJvKv9PADIY0XGaOVAW62uQ8Gk9/xzUF/PCuOeOeP06o2x33LFsYudQ0FIUUKH/ZocgiaiSlCZp8z4Bl3wPYg8BmBwP8ycqIpi9MAJ0u+7rp+C7YaZGr0cDPUAgAA/OuH8G5okb7rBdqEeNLrDPbijMoNl9OHCsyYSRIjsrst7XP/QTm9zHZhGt1UzNSCaZYVlcWHmO+lEUc5IQaIp5cErEfd979YSdicrnUw+RR/UxM4GscWOURpVGMMdjS+v67aAyfn//HSROsEE+fkSApOf705ioEiKViqMeoYHqh9+LQRd4529SN+HS3JZok6OPIg/fAgtaCiiMoBYIFIDeWRJtfsASOS+OKaHBoh8ZFItiDAvSnNhZtFIrbs8kuCLP5XIrAOSkY8wzZ/Qd1iKLr0cKzUx7n1yDnmZm+JbLghoLUfG6uwvMQqS8zYgiLSTbJ8I9rVEAt4ffgwWSfZCyuFLqjDhzaN0EhkriCYJi3zhkR6dv2L7h9ykmQdPiJFvb/XW41kbtyyFsLd1OL+CiGLAoB87pkdH5Q9DlkCmqd0b3i5xXiGPdTYiz5KNFOJ3t4L4jtWxRr3lSyQ2EVfWyvLK+z7NBoV8L/ldEfnQYcmmaMrgmpDYDHn0xk3tt+GUjlNfQ4w6dgzf+c+/fU0D9UvBUPyu2k54gIh5WL6ayg6qzB0tT9YWs2+6eXO6xq1YlwtBJJs/KLs9vxtAx2fm9rz8K4x+AqvDXqqLth0tRRDYyW0fpUGUQTCHVVibJmFYzfCJZCgctA5X7Chvr9Mg/pZDkZkahKpyy0G+BWeVOQv8Ev8o5m5B2ZvRRK+L5+iG3ef1KFzvhqD1Uw5cEnmdTv9lTEK9h3jO52HG07AJp8TXeEjVn4IK5btDUKQoRIuuMz0YEIWoGv16NvQXRhOoyiwSsKDQMtFrUaa8r25mGuiukNeyOYA1kHbE94llaZ/JI6FOCezOFBLa6uX3jcpkZa7Itz9Gjd2SVLrIZdOXuNnvscXZ1IAaMmnljWyB1MUT0xWP8GLgFYJSZ37NtJFeevPQMspyHP0MOY3i8vIUoVBFMTSHgv8e9Z9n7GBMRlO8iBEuA92pvqmU1BNY2VtH4paXMgUajDJ/zJeE6kl0ikSHlFsQIkcyshDe889Or//8/V3T0DT+yAKvCuO842/MDT4wmDu376bc2y5EHwic+EyUQIz+hecLQx+caBeifnkRzXnYf+s2SzSq3KxLGPhHZsEIpszZJlt3jb9nqwlI5f7/rTkqf1zbnmeeK8XZKNvxQHgxjUXgL5YJk4PDvs9d5ff52UXAJRnDjZDI6lIWzsF+RrfydspBWhU4qkpDJeMenpOcPzeuQcwXrz3+FBf9ZxH2tV/Zd8xa9gQjzQDaFYFN1+e6pFcqmzulwnQAKfUD0csFIVM7VcZdVCA8HOtoYmfNneumwea47kei1YI+Dekhz4cR90LJ/vHqKKLn+RoOXT8/CWgDwKnfHLur7tYzNIRdvvtkcw3L8TCA1V6WH3Jcodsze1WqVfDQJkcy3+MVz0TQDzntOi64YQacjPPWuiojLVd4oDcbon8vHbkSQaqHJt5Lge0sLW4PI8HTc3riBduLg0MJYNBIhhuJlNjMcNDmbaQMvy/Xhji/yuAFYvXJLjxQ6rcBJzqESTW26kbaPLvVJJ9aZGj/BA8mhUMeCB3KVKLmJSdXOOWp/JjcPyrjOSF1kpDgpdsV5jX+BprYEDE02EKUulLuU51pJLqX8nXR7MkTYE42aA1NV12ycvzpNX2MEmg1TEHg4f895RJxdUEA0fF6TW5UgfUhj75ERWbIgcduhV6iyfITT46HIVZi+mnRFXfX4J6PdZxFVUDfY//RO3OVPUVozL7p4d8EAYyWi0YeF0ey80kq/mBIUESTdiuIdageyhzmf5aXIBxRSVastXO/cQkEAaZwMqYI6Xj71TwqAjij6sDeDznZwu7XMQl7srq30DTpz8Te/Nhux4hWEGUgFCe+ZGQRnzThppgWegH1yV6ZO0puDFk04qHWfOL/neDtVw07+e3RjpYuPrhctW4Zus7btFscHUpIu0MeM4HoIMfzGONoK25YrZWTxz3qFnA2RohR70EHHIpksJpv/ZfeZ+ANnD32QJPSkOAx63TGYIUFV0zrMcK/nalJ62VC8MCwEjFJXuiH9rfygJUNDgfpeT6doosOK/cTkXURrfKP9PDTaw3fFi6iBoAzfVIIwMn4pgmujTxj5XGbjLQOjpgGM6XH54lKAe0T6B7jIsCC9nd70bz1m62Hxl73pABXmbnTf8b1x5yifPrOfRExfP+iCiIIxDlYYdLBelvdY7CVFlDNij7lkhUSVEgzjfYhnBV5pXDagcMkrjqaT6V6/lzlpCHU82/s0xn9ey1bn9ZGxrOSeQrqYPzfVWJ9iv8GXsq+ncO3E7ztdQd396P28ckvzObSkFs/7prfqueJQd8497/2T1GrlmSFkbcIf/GhMCdo9zDpwt/E+mfXUsGBTHKmpjYeXb78SgmQimsN3+KdZvt6glQQDPSyvhPaHsivP1L9dTPWgRKFW514YB6PDQIy22Km3qTUJEqPw2J7EX+avVJ8f/byt7fAWQ1ylFvQaV3s9lLyAZQTCznb3vWFPHNCd0g+xc78hYFk59HkiboxvNJueVlKkix5ax36NF1IlQ85XD59/l4FJmudVNmwu06qLfj5pg0UPsqC/NjaYyNXqJOO+ZYqK+/tQqafmMWZX4F33ooDPuvMHd8G2ZC/b8HcoqOCsJOWjEAgTxf8tzm+28ycU0EXwl9P6XMguzPCW59QVO8vTpToNu9ECh+JINJJW7ltCzg3+s7l7yNlQpnIscRfUldrFlFayVkKh58Wb3nl8wNdUiuyA7nMasyxksQhmUaP5gKUh9rtwhiM18YSC6SkY8cPlzWyn+pppK0aO7Z7rH/b0nlLxLRnxjRy7946np5HzTY1sTWYj7fY2nr48edrS5qVk40X5akbmhPr5f1Rb05mpvHSM/hr4jml9kYz37CxTCDbTqE8ZWEgBFnKrDoOYCfEIyy/RYPkBm2d9dEIGJhDfxz5RubMm/SFB8zrRRxdH88P0asn+b6Jq/zXKUn2w60Yug4VS/5KHNcdu79LZS6ff0+D5IXGTr4732805+bJplyDIpqxeJM7rFmByIr7xnNSOvElPG8FtboPXdB2gMKM/o2C/yQfJq/5njIoHzQZ76RKikt3U5nQBRfYBechnTM8HUT5tLh71DsJXtzdcYV3JHgWxU5ySGjliJ1k2lLnX6nxIfvJzucqPUeqopYGXa+LHnsuKEqjKS+4VmaYeeCZ/SyL1dVwaawsc+6qT5jjmCBL8411QGXEM9psKRJDqn4SQzaQuWFlsmL9I9j8W+PiUvxzp/Zm69gb1Ev07nkI2cTKYo2AnHz2pJeFiegv5wjObnKf/S6BWlOupyEA8jEYP61m9NQ2Qcxl6CqZ4OB7a1YxdBzTbsKWVshn6SXBaa28kf9iLxgZrkRzvEIOGoNnnYEM16h3d/eHmCKZIWWctMGFJLXperF8z/HJKi2jOgYPyTyO0lP9k/F4j8hHK7scsxrNvhFt8GW11q+LcCz6aJqB1wNmDx3xINGNPRQlmYfOXI5XUJN58cHTB0/4x4w6Xr1nW9Ed4Hbg1FI7vJRDb06AoyG5oCiE3tQ6bH180CTPBQ6F2ACoyJS4tRZpzFu64NZkFFHWUIzixbLFU27XVh5c6sO3eYH2DBCeQ64RgbKR668NLemID2ATHSbbtyjHp+moLJUSIZXzNfDizXUowZYQaLei8wLK84K2GhZaFttqSCzgjyUAzrQp30gWXPKAnbkgjef2eudhrQEn9U2rZ9qAEnx3hxBR1FIMFtS0DdGqowsD2YHJ9n7LX77j2szpTSOnMNPJve6n7/3b16Vg/zORej0DTCxIASRYMuOn3TF3wjl+IC1+9hOCstg6NPgBk4oz8itFzue834O9iGkLskTCwwZiBvo2IsGr/xohHGbdR0XGHKzWz02PNxvqj69ED/ny2MO/PKQIXt144qMKqhL0Jm9H3erPJ/brb8CXDNsyy9tYKBldLQoB3u1qJHh2vXMdMavDiyXloDdGwo+Zsxcawbzt7dTm59/2mDYPpsK1OBkUV0THrQH7N08ajTqyWSHNFi+bytbZwcSLt7/gAGWoP/041PwxCuI1kxEwGdMji1w1JI7I5tU5Dof6ZnBZ7G7mkXa8uw0p5/Hf1CM1SN/Nj7oHFi/daCD08qjfnFcNx4HfQcFDukKnlTSan+eHfonXsvVjT1N+Ybqnd+141eHm8cZ2AHJsBmkZNfP8e6QFSQqdoUoWxmWpROwUGJgW9Da3BiZ1zcXs1a0K+LOl+cjUMg9JsqSTHs1sFy+KS6rnJmEhuSZLQDh2B5+pG1HKJGxXIxI4cRvcEBUIIt63HfTPC4ngktq9n4ZqmkDZrcx9QpcBb9k/Ro5Qbb3OIG4ToiwIeuoNw6RvjwJygji8NVzqYJwgusGb30r0HjBAWKjow7XjWqAXa6U3K9aemS2oP5+JbWW64KH9S4LTMZa7GWlug+WO8WQLiI1D1aGX/Czl65IVU9hRolKHyqyyuwgKDTux8hnjPFYpX4X07yipg/7N1jBnzE1v1zWXGx/5bORIDyVZ/vKHkJUHyYVyO+sccsmM9Rc4gWxT84Rf44+gWFc9gLmZIaKesUqrAtiVPbvujQ5jwDdHshyy2GMf8CCjWyiVpo8aKtizO+3yQDnNnxW36ePj0fSj8AkIEbP306U/++pmTpbuG6ORYrtsTOGMUapfE2KdyCWA7PCDBy4QNzHM6zfDeZw/0G955gYnySN7ZnsQwdrryuu/ge637L2KIy84m9S7QoN1yFrXDWYBR5jLiFppJFYdpGHa8FfY+Mk23XqPFBr9xnuKwjjea4b632u2JBcCcqb1YjDV9YaAdWMKo/eG/WW5xmT5VM0FDlzk+Y007ZHAk7oPQePq7vM2YbkDEqkRhrnxBI+oJ0OBc81KtR25+PQZQ3mk0M6i7CDCqu2CVWPcJfv8n8SoaeFz/U7GbjxMJFNnngRVyY5Zpev+jxaAOhlaSG79mMGBBjrnTk6xsM8oKvkxR+txKLEk9jdq3ywxSnyoclH8OdikczXBJUt8GFlMsUsLNVQrk7Mm+97FdT0v4T8EccckU7W8ycBLuQiGzoU/pO2Y50AFV7cEG+jJuThVWK+M3OrX2KCLH3Vir8JmbHdv1fgpdOUcDRF5QUwcJodDe0SPopS4yOSpl1fFd/hQjlR9e1SZg1iHGlLfzruxk+JMy04HLUz417A+jWkXNPnMXAtSkqk3BTmI9Xev8j5hrI0CilJJz7f7YTXvJKI8P2kiGGsjm0WryffyLXn/AiVbEZ57AHy1JMgtgC+sv9ph2dzzT1nSUkHG+T+XvxAC357tVF9F5mg28R5bby6V/vjyPhVaADqcLeJSeOcsLHeKnPMtWhMNviR4HFWbu0iuWyYiTqvXeNn95wJkkgW+wSsRAQcsOraaEiVrQhjg8N9CUDS96uxd93Z+mXwjnsKzCEc8pA2U+fpzqVEsXlTzIEx+C1cwM2RjPUoD0apHVWazOSgffOseD37WoxrxA0QLKd1zNeNy/ChGnlmGnElNL1kgbHx+5chW7NKkP/Xx0Q/GPoP33WiP7M6R0zCIKzwr+OXuNZSka4Ugm0rJq7gK8+DURq7eSxxjXsLvch62ZvW2TVRs2M5Dmk9rGuVSTYW37J1FqufAWVa+6lD/3uzcd2OPLQlCjyK+WRx2UvFEW215UQmi4tJWdFFZa+JuK5ywfk6UtotDJrNBStSfeNoq+YeS0dFMUHDnRLQSNc6+D19qEsbM2uFUaN/3cv92EUqKdfpuUCt++qiMAzIsvkYw94Zr1XigEfUMPQG/AowTTdEYNl1zEjj7hd6Ac8hpNJ/jwOeyf4IGkYb49bbw8vPnxstF3q+G+TI9zdEfI9O76GPS68fqvqTDt/hSpgsgoUwGRbtjBlflm2phn0u51ENY6k2jGftJAceIyDEpzGzKUPm6NOr2m+ncryRoQatRJLU15xbvIdOcLqPcr9wF4Qz7LvDJPj7MSns15lZJGzEpd0Z35HQn4ptaT3YnfbeOCUeuTkm5kR21FQZ18id3+GmYK1KpfzIR8cdtToPMaJBdcsGOI3vDJ+Zrv9LVGMmU9cux6780qbaRdanGrmgGi4uctyBa2HPZFRd3ODKN8BzNK3Zh84vu4z92R08QP47bGPRi73p3suq293KJ8w66fyDi/OnIwypYm4E3qiUgp2ikuKJv3uHEDtTtMq2DYh3rq5GP6oTfoNpxZOrhpCRSnfwkbFLz7TFSkZe5LB+IXulBdfHKSjJ/dufGM7Hqhd6aUQLTOp0fa8RWkVMy2U4SgjMGNb+f66w13pDwPFaD7Rz4aDGXgfafKPNu/GETMUoIU4Kz2RkLZP8WVHnvP03kGsqF2qce3HsfgxqR16hNqoYkWu3AQ0cVXinVcnMbWUdP2nSKuLGU3RNa0y/CA/O8L4Iqf+hs6G3EBaKxuqWPjIM3TQnIuTvV/dtNafFKwLOyERPehbtPYK7dVLerd2vwAzfli1v+/fickZG6J2qOkD87baC/D/+InK2aZjk2S4Y/eaur95I4DXt4YMmX+VPweFkDfEnCvEHCluxR+oYd0oLGS90tIu+Czll/3Bs2T9zftdR13YVV+Jqcxe5EKc8Gq5tZNYO5MVo3ceUNEQ917XDm9EVqmJaZ9B03R6SZVHej3wvEnvfnEvufgTryjtHvZ7ka08RdpBovBpVfkOHtqBn9SC5wL6QQd0rMTpi6cLtuBstDWzhkih7BbUmpwxVEHG/ad9LKHj+Jrrr4mJan9T3JWlfzvEwp3GTgDlX3IvR9ZWbm38yoDtNBWsM7YrKimp+VBi3+/g8go4ZpZP7M//dGguMW+3wRSJt1gJSNf5ZeQwPJ3o4mWXzZcyJEprW5odd4g3vQE55wFtgeOdyXWRUQ4p7eSCoQoz0DMmWX1oNNW1RX/g5IdHAND+1xCTx5QxJe9qzBB1Wg6acxP2y3Q2T6xInH8/qMWyIUAQ20+zWDrjdakzT6FLAgDN05NP9aiqKJ/rGPQyuXNYWtujVdO7UdUkUDhFIIgUymRvuiX0R7/chMQbowa44kCiPMEGwQdLTC05n1f3VXUzMhbIHyTZ3pRNXtvxmnv1djeNIyu3vR+RH1fQR8ZYivehu2VG4BYd65VslCrAnCZioxL47kYqNfPiPboVqzHagBb0xeOVqyPPAynYdtHs9pkOJ70wlL/VmCTlJZ6sovQpKYVoTP6LfmpniMHA4sQUZnsPPd/NxECcQc0cHxnBEUYZ8wJ2sljYXJjoIGUOB/869YxOlL0JEo0qbaSeKJZuTCt+606KjcCwo+AbllBYX2TlXKWxlcVBqK5SbsXl4oL36QEwiUo1YQ/BAfSCYMDck38OffqCpeEXDgdJWWAziMp7GtixWaDoJbq14/sJN2VlnFl5nmQwM/sdtrjorNMYhAqzCLodnWxFdUiCO137UQnJU4+uLmzAaXyKdqCjfvw+QEhun8Ef20yMJoJPzXSuDblRnT2U77081p9egeech/Un0ucUiKTUGWlU0QaCWnALPEaA6F6zXekP4kn22Qy83UiICN/4kYw4qA1KMRccU9IF/f1yM3lgE6mC98H8EuhrH32yLpiXzGNtDE+H38Qbnd9X6mXTLFRvQ7Cb/96XFFyt1cWBzE5+qWzpXHHnYUrJUKsbSCXehvlLTiIV52lEE9ms4HtHn972CXXslOk3OKVTVpYOOJ6EUuwSYIWVhjzVRCESI4DZrr8GIpfuf0tPji2VsSBOUpV/VhDSvPLe3VGUTfuC9A7jVRzozes9vVm8zz7uKqqudQ8dAXK6qbjiT2W1rPw3FQ4JgPYd7+l9XfjKAfAXz4Nt7ATMD8FPveiIPpj2aXuO0r2x9uMpik7l7yvZOJnD9e9u93bUynICjMii3fS1YtxK6J9C1/16dU9WsYVFqtPqKSofQbBEW5lkJl7QTooJev3ZeGWxFxTFoJRTjK61uAnAzvO5biAsd3J6Yk/fQCx1F3mJJvH0kZA7SOW5i3Nj46wbS03eS5221d07aQmDQavPbkt+eE3L6SBImC7+/D1lfRBxG217VMJuDggsVgR/x6ll25l2BPMPLpUr0qITf14DKx+9/rT3kAecbtA5XNnWzsuRqA4/f+Kb8P7I80OEo01vwDe4KjOh+0GnmZQlqacWoanxstMklmjDu7gxx84Jqi2NdiXdyPG7mQODNoDcvoq+OBxks60plo7GntDcX7DBnBwxUGUJJ2pN8FyrolZyJnCdNqSD/PT4ZgNAKBeeff4zpMrFS9intw9rXMsyWjPn0GOlOTCR/D4Fq6CfGLsILA3XTRRAVjAg0uAQyRdIUuD9d7kOqGO9gbwLsEtgOqq36OfL1PfjN2/10FWrodYIDMFsvXnUkBV01VV4yfQ6VN5GGibseU253IXjC/1w5JdDKVZ7ANoIP8QiuwWYL+r25DnMP6+kU6MwdXfjJEFczMOVXqJ0aoAcn8yBawl3gHGzGrffj/NJ/hCHJTe+YQu33Xpwu/AMW1zlgOu5Gs38dF42koMX8SciBOQ+jk4QbewoYEqbd5GeLW46w1gyCqS0AFiOt5kfMm6oE2L3mvgo5dB7vVau1JW24kW8Av6IBdW+9Vgn3JO06MnKkPVc3g/iAoNHeQrl8JSSZyXPTWZmNfQ1mp6Snj9QAT0vhgMV/1jJ1rYvYLiE4z6zU5QguyoaaSSliXwStDGxbA9GbLNBC1Ana7WV2qI+rPS+94MABQ1YASzJM5jAt726+V1RHVZWf1t4pJr/14Mrj2Mzo9gwX1ovwz5bmhPggF67d/1DJCgdDvvSLTlbVZMhISvM2/+4GdLWhoW6lPi76whfjJOUNxVObuZqKRaR9ItbgJEG280Fcx6Mk3PuxJ9x993jJuXkccqH02wQ5Qi/uo2GPHBkWwjEJkQOuRKRl1+MRzAs1CKDaX/ryUPs0SRcpB5eroNvUVbYHKIF/LrHJP5catk3Sg5C/aED5DTuPAt4tugMRCUthD6q8CH8J9GnLnMWmeWhqKB4HtrOI0CUSv4jEwk7Ms+8cx6IomU0DHzufwEm05QWLSK8H8f8+qX0OHvmadQTAgp2RtjOooktRcVnhDSc5tZtFe2v3wy0WrKG1thBYtYRXsqQutAmU6S8hZy4ahxFg6IWtZkVQwkbdEL7tqrkDHttonjUvLaUPxaPeA0ERRXUBzkpdE581pnEnIPow0In1cRY1zHg1gsgTAUOYkQx3rpMGmW1bfSPdVYoOEQ9nt/SKNSUsKUwsAgubpK7fh5r/a4ooYrMVVaPjOW2P95gO7/SqYk8enfLhmpv7zG8ti9MIPJ4ocAdgdFImVs9F5l3bkYwMX8VWyNHVHiGWsRLD7aChiTt+rIFMjJuwGWqWRQ1Gjbx0KqyBDOvkw+M9WiFQsDk43Zj0Ae1CVi3O3NyykAbO1RpgqXKmGbFJsw1b6B8l5bxtG35jSXpnijXsncJfya3ts2O51M/ZIpdzTOBeH44OtWQxZ2QNnODK+MLiGpz7S7ciqJWEMlflYNqQLKPX71JFLGJsJ2m03UNKCXTGsHgJdbn2lD5Klm7AuRzuh84buJTaG+bxxFw6kBxUwU2dWk8BsmXFP455G2HXjSyovcYmPfRMpNY/KX44QL8xgnD91K7FIg2l1PoTuW8cZE98OJkT4vj9VDEn+2+v56toZACgn4lQLBOCXNovWapb2xOwhpIJGeLG3wjz52Mq6b1+NzrFybU4PLuPgvlCxHY8UxbeLMDafIyzM5n85UvxaGlEXQktdx3NHgwH2m5JkjqjcZSpIba4s60E6uNFseSXwzsdhh2Op/4ip61ADx0bdXe1D5+pDHJuX/BhiUwyTLqc4oGzIxOwBhbWOThisfvhmMGkBBEj1PiJd7Oc1Ph65riz2DipDJjE33ajdLuPAfcO/MRmQvoAvl2T12zeyh3S9YFPQMLGMsReCfHC9aYxUFp8FHyx/9UH51XNU3ZxBGbfKgVWAwS+Sg/GyLM39ycoT3mmGyTTgeMCjg7mLfUWuJDGKNRY0XBuZeU8ONQWHbkL1jNdS3XzSx1wcCCnFyz6/86D4+fkZqdpkEsTfLqgybacvEqqOEd1UQcCdq/ZmUEy9JvxYZj5jYy7R8MPd1na18ykhPjAYKLqdtqmLlyhT4CJxHXANrzV1tLVVN3r7DvamRePSQa13XDDJz9qzpkJX1OEYVAP4TdroEngh2yiP5SdazgrNzXhQ/GpfA06vUpoGnYg1iw/I6cEGumcC0ZD4NtbGFRHfri1jw+fnwmoOgdsd0lWvFb5Uz5ZJTSrEJZs8jZPOFP90wFKH4ecBmIhCJgvaYiBuNP8z7Fxu7238DbGSxJcsYaRt13tGavx1qUFDjqetVgUES0yzqlMnnMIHQ45paq6X2qkEz9ik11y+iBjRoakyMwgDvKsmn5VW6x6gXHIKl7leOXXU2YdksQEsoGehWqI7Owp2fSvS6YPwsCo4atvELZQPcp1IXaj60zmDs9p8LfmSyY5mViTkSUH1v++BXjYioJ73sEM/fmkrs3+finY9KdMvdSjH0MMD1swk5o29VwRuKIGvaf1At8lFe515EgIoP3wtHJXZauG0m0+vIoUHebaNi/GIGtUL8gDC+G5QP7JwSczzpQzo7d3FSvsDUk50yNS4athWkMFyOnIIwKgGntiVJJ0QT/j54ltWiunKkQkj3ftXgO93R6VMk3thub8mWk9AStpAcxzSW65fFQw8tOERcPgzfS9IeBjpRjOuRHhWLnbVbJEUwmlwAhE31Q48C64Tpel97o7Zp8r3ehjnNlNF/t23VQ/83fCgMGSqFjvjoEFXLL8kCYutacRS9ZAFKK2tI/zta19BQt2LRNUH3cS93cSC1qFx/YlenKDvRKHOhMbAqX0v/5uO14zMjDzkWyh1ya5/LPAXHHRxGUbQDDnSBeHS8jeZjr8TqdNLbxZODXPedg3XyZyoKF9/RRR+OYpT1bd3Z3eqbl+91fRpwNiotiJwzmJCi3WjczyGD15bhMfPYT/9FwLfFX/ikYV5hQiye6M3hrWOWeCHw678eKFzBjQRPxpevKytFbw2D8SJJS5RXMPEiyq1AogS4z3T9PmBdLR2yEyIHrRzP3zBH9emu1zusEE/+TLCOVTV/7smF5tAl3/IJlASFtc/a8lhwAw4ggbEXtSVUBKeaVCRKh0rimWI+Ek6fFixAxEICjma9trnMywC53ckdOmSM3GqgMMrvhWJS20qGc9iaMaMC73z0Tf6giNGYiCa3JYoGlHL+L+kA1BwRIXQbonKcw38b1/TW3LPj9sFMGqxx6tiXda194CrQv6ywf0BRxQjsCg2eKxORCG9tb2SPcy97BmhpErlwIH3F/MgCTVbN/OTN8tw4EeAushbwsQRhAvk2yU7BdNSXINMjQjE11JguDukyfbbfuj1L4DOY8Nfv6GoM+h3Ckf+orqoffMlKM/l/RugIPRV5AWxPGpI5sfWwoeIh93shKfT4N3G11k9oTm1Zgd4lvoF3AknAcCo1CA/OhOlchogIM4c3+2KTy4+ixa4ZTiHmfM21QseFg7CmrMpviC3bu3Dz2vV/rtaDoD0YSyHssE4VlE+jwf192fOCYvFe2m/zStemFfNb2xDhlQrcKSK+9vz1k5rZ7P4vz7Mgv8DuOScwKIMvzHYAPTROISqMcdLusRTH8qHwBqUs0Oea6ezxkRvHJIgLdXRSr9nLG5AKdTrqXQ8J6KURc5S/JVqdJ+NrLJe8kiMvP9dSEsNiDNqFu+ChpmQRGNkkxj5fZ9FpzuZgO+N2wQjMcn1I28PsywceLG55FMhdRzgjwC8Wqm8BTiSgE5b5GaMSLHSV/rBmhNjSTkZQelKL/Oau7/6IOZVminMgDkuEoPoZFyZP1z9HQZ4/qmEM0ithWbSLWgF6IXBNQ+dprFHsnvUTIkuXwpCMOpgjfjqOlPESGiWmMupTyidb0NrTKVQV8o1sCRPKxXxxTCP1DJZpGskyWVSbTJGjY7ccm8y+e+sPgYVoJyxFw71CYLPdj9YL0fKxPAEtlrXiy756BU6gEzJllC5Oz0AZ8qMhn2WjPafVjmTH0eywRCIh9C/xKOKIeJpLKrYXU2NwzyK3wyTGRX8LOJ+76Dj6p241TMyVk8uma+kM1cO2X9FXLgJoDzcLGWxAWVx5Rlog1hkbnmm9ozQGOXbodMxrGruQNDuUoddJO803ZGWF+qRFd48NrH6mrUw7DVwQDSSy9n6kKd43z6ByuSroLI7kZIuH4XErkGw2RyVnB3z+qaCk9Ig6XHJmruIiEA1NzqzpPonUcbb5LqYuQkLG9t0dsFHB63PhIsJlkR+dlWCffiDB2+BESMEwKmKvYwDe/354bK2F9++Pw3THhXYjFI+vGOwWu8gY5jAooRMzBILWzYflW0cLTu0AB0ODAegavZ6CHMmsxAbje4MWLKUW4/uQGu8JtOyOZbZMZPb+zZgAgpjHDwyjrllgEzVB3GUzgGy3EsTqVT5yr8eH3XT/tI1Zyv5foh5DsFKB+vATFcp4d3f95Ow+AUTanU8u2QbZvRpN+t5yiHfLvuRivY+ByxpZx/YemDawRbc1G07Du1qM5D9rMTA5xMJrpk1tLYMcn4xizRvk+dTxKVtvsLExLY13mNLsVaSIQ0CGqKhkb6+isssnPq9tZStm8YdRqAv6BOvajj2nNuAcgjOmpH0nQ8IWM8bFZNj/w7LQE4d1jydbPWxe3JpBfK4HQxZBFdKsJnZVYkX3NVx+qFc+cPwCX4Wuv1Sp7kOJrLOLBl+I2MaHSksVLe0uFmB3xD+AK6tiEsPIeTy+jWHhLdZM56fOEreez6AN7rbWjH7mSTpWUMTFMSctcc9gx9hrN2hVPddcaEcQ4OxxvIhkLM4qZse5l2pmpeH1nfcHn2jDDRtFVbAJdbnJZdCkkwNkgHCyLI3pAwEZL9748kFJpoam3+Jjxku/hLTGcAelUD63WIWEkQSvb5k7/2TrVQIHCTuv3S2dEHv9EXRogldVBof6Md5gQq1ON0z6QeWMGTvfacKGxeKyszHMLkokO2kgLYbENchFIBcD+TyAUvff/HErie7iKo1xSDUg7nChJk2r/5Tb1OVOCSLtNdln6aw2/uqRuc3zz27iSpu0/BklRIApLO/ArjGRDQzyUvpouWEKMUlAvSp3aliYLWU4Lfj6Y40SBwTOIHz5TyyPFq/27MueLboHSNQo/FcZPzD0IWQskhYhMPQArGrKAI1ic/ulg3trf2RHUx3QeFSquTEpHHsZigMvh5jd521tL2X2uPshwSFGeIxnZ0h1BHMA6V05bGGV3EPp7/nqjp0kXFBnwJyZG2l/gCw5YBSdtHmFuLJlcG1phKlmG1CxysVXk+8DIjxO1FdswIsV7GJnBcy2OGHcEBRleSUJ++Un3aUG399uL6VsktC9r/ws1qTl2tyZlChaNJy0w8ejHtVVKmUU9mdTj75mYXXl2uHPB0xQ0zcKygmLMqL98jVV90FCfBJwFJZYjJbphtPsDO6IkawDP2HPVuAajiGWto1/hK86ASybA+46GzSWEF2Eby1Y0pULFoRkTXHif5S6A0bwHFfPwhXwyf7JgIGjKBMebir0oRWE1qwNQYjr6VMsdz0VTUwm5J3KJhsjt4rS3J+UzLK/Z7QF9dqHrP5okGcjnxGDdlTivhn8rVBiafbIYwjYX6XIme0pfMy0JLyA05MVoEz5/anD0yo2J8PoBnKBSXGFEHqLXmz69jIqb+zx8A2qSGOT2tvZT/CPVkJuE7/68o6ih6qLcIC2Bzk0xmLF8Y+lWZcKjumn/r/g9fe5yn4rXXd2QoPS1ruDGN23FQzFeObd6tJoNysih7Kamudn4Bc1zWYSlLMaylKJ7B0s+36gN2JFl8nN7AeWJwRP6PA1GY2jBbJf0g+ay+ULOU2gEl4+YxUGGabcmYS/Z23idmD+oHYOEs5VQNUXR0tnTiv3LiGKtkkpaEzkX+WW8e5NjjFfkaOgXvVfW7BANapWBzqNjyFiPeaRWzwv+B3L7ZNPy1OFTRNajXzGDWRL3hmDyZ7aPnSsNzwhkkftDzP7sdKejyV3kSXOLr9emnhvzJQABJ+HWvKRuVR3p82cMSehcXR1Lm5lmHQj0Toou8blNVvH9ffGDCaVwcLMxleGSFUj6gHR14BZPkGHFvGe31AycxdD3MsuS/ppp/V7jZK4rlMaBN2JgrsuC+M2jKcf5L8yOWu5edtNtUQ7S8xF73evQe7sojwhTUirMW7P0cO/av+5ydXTQIidCGiDwGwP/NBb2McOo2TfCQDD8eqNnnz8ja1JnToKbh1QVZV7djNjK8zyvesg7ClJgApO5PvHxFGBykhFQRjwnTU7FyF/0Foe7bhvsqAbLn6PKxQb515oPL6cq5XV0BqBgt4qIrDF5RNeLxgzwtyTAjvaozw1GxR12lF4BcQdi5cmuflAGO3ZEvNcd9lbpskirCUYTBQin4VZKUthW0QfAKkmRmc4V+UpL1We8bIPTr1wnp6Fs1O5/VENiy05wB2cOrybVBdqJcMhU4KyoE88uMAw/tavhwmDYQ3qg8yqagIvIwmhEWKip1JJs9iQC92qAMK/cTMoqJIwJjANe71EVxRJGOoWzDn40XYU3XKcL79CsVg7rcHrERlWvMCI16t455+GRDwLad5cJEkPywEXVZT3xPwQF9Pgp6o98qLsZuYl34iYjuyXM7fRyxjis5lovKFk64GMHdIC8KccjvEGNJ+1VCQNG1oxXW2rS2ualYCEbyMyw0M6+KPv8eMriozuEYRER6+UoNgyzmQ/pZr7l6OFPt+nVeuQI//ydIrYbjhy/ALj1m60W4K5Hqso0LBU+tmAyv7F8Sf9Z1rHJu7uXo/Qf/CVPy4cMT+k+bm5hKK6ZFizOhV82Gm9haDFGylVH8O7RUF9SLx0oxZfmIn0vCvr+6fz0o/J/Y+1HueT8njSvtIHv4m8tPkkzpIsUcMdzja3Alu41EcqG0iU2R3ShTxceUCVPN7kpIlAc9npSY/GcE4GBhbvPmIU9poDHiA86t94nHBStijcJGyl3ATmOWedOUN45AWOrdCxLy++N4WE7fC/u2TVgnCDbPKtbngmKXZJ09fqojDqMASGEe8gDUUxiVCwv71fP0B4MBNQ8WZmhGVx60uQDxYMriQUKNVP9htLKaQnHWZB4liTw6ahQiwc0kCtdFVCWU8TOYkJ0ChCj+8ZkGjnCgL+Vd/JyRmOQ8VY8xc+bxcSf8060SFcgBZkHcupoCHsTS4545HP14cP4DYxoPkN28hTNnd04ySk8hxMZRU7M2d6yIRy8S27KAJhjODP3mQUY6+/JTr2Js8HdaiVYCSPL9bc46yVzgP5Cr5UOS1zwmpcS8BhpkipTpycVJoDgmxR8q7uN3bG7wMNacoCyYzoa2rHKwU7gaJUWW5WXaKUUOwPhfXUXqxydGqsnMv0I5o49h+1m0gNdqjwFT55MYCNTZz3kHTNcpp+S4TOqjUUO/9KwqWMfOuA9ksghQy5ceRFgDTZ+L7Qp4YVPK5AgijcRAjNfoRXmy7kDx4NtEOnu2Cucf8MSIO5ylZWAGe5mqcFgjPIpAh/6ijmj5+GmRx/1r/W5Rc4+Fc4+v2EFcs9bs4fRajFhF1Fi9/xV2MMDYES2Sd2s/gsHiu63xTztmHooBgOrPhoLqDTMa93p5t/c0Tu+bKCC+53uXhDwceZpncBwbA+AZULNITtmcAOHsQaZXDIgB5NUwn+i+8Q8gecAWpQuzgr19wpGYnsmHfOUt7LpeUrhWmCvb3ewwudc7yOF11APOQ/pXJdGEJM95Onlh9Wh2n7f9fmMMUGr482Pb+FPMoTPJgAu5BxVkjAi9s/kNe9s2qtkdnxgw04O87zJYDAFNLqrfaFKDtC9az/ZQcLBIJuOoSidbKjHw/K8W9Fq8av+4kuwqgKugEukfkgKbG1ipptEspPTa9Zw2z6kuAx5T+mVELVJk7iQnhcXJl8E78Dk74dCy4A7IBJEtFSU5mgomGy8/gl+XQSSjGbV4q4RymLY4InJvZlQTDA2re63vckOsuOvW22JuX/0tKJ24ZRgv/tfrhcfPGjdr0ZnRIsLm8RuuZ1J/gCMpW7CT8ANyyu1UzOIDf3SciT2VGkvvWSA5yg6JivrtVnC9GQeYa7t7IssxQLhfsTO9ShGHsxPaLyyEglGn8Z8ju7PppveK1qEe9Pwh6w0P47ALs58rHcmG5U6jB2oBYU3GJUU/KMdsVDxgQJefpdupIQBF4UjaQZ458/Epa4CotTyGrQ8Ywwl/0Le245lWcYca4chNSt5XON8yyHEquu2CSI3e7jCMcosZC5xvikprcq9A+dRbtrvYl+wy2Kj4OnC58DdqnDjEZ+xdtShNtrVJltxVlLBmnC4K5EQZ0eT9fYFGPJcEXxXMevJfGk+Q5nlFil7F6Ixwz1UbeVXH9e0J7yqnpZseDwcy4b5AOf72lLjqbKg0BQtZZtAg3XPm8No2LzOsWKatnEBEcMv8WfCJ1HjClfjnk09yfCJPJZtXIMgLRpmyBdUN+2nVCxyVQS1ESUY+Q9OEtWmvBbxE8AqpUSoHCC5aW8Q8i8llep0Ucaj6GwJptZgaQXxy9khJhNZlF/NLky5sLTUyEYm3buAbY/WYpl9Du7gvlK+yJm3FEAjD3XVBDCwm51k0OGkBtz2NHLR6IJ6Zx2TEC9n5ecm65BDK9b/tVVrJvyajMkQHinLiI7Aon+WGNN2hJsZqJf7CBh7K7kVSQ2r9lc/NS8s0/rpTrb0K3Zb2gNqv7/SJQmLI+PWFewR91fFC7P3dwzbc0i95DLdAfzuHt+6AEvoHQrH3GNh4OHPKWLk06HJnI63DvXe52taf1SBzNcSYX2exUjHxMhFl6nWnenQkUAyBsP8hT9KLP6td/hQP3PY4SBNNfcLP9ZdeMtiw4BNiALEPoe9fvXx54tmzVvZ4k9rjOYb7nchJT3Fen1zGIx3uz7ldk0C0rcJnpMIAx5XoJdTNEyVbCkx6IWrRaMS8H+yFa7Xv/wHHykxeStdwG+xLnqlIvja/5Faui2FaPw8REl9mNsQRfTTyLtxxg4aB6vYKLFqY/rUYmkQPh7hyWX70aZG+IYz5fAKECI9GkzkO4CJj5aG45p6RzwH8RFVyWAqCLqHj1e9FEGVSFB1AcL9FV0L2YMva2aFIgaMxCRAcX55OCJMqTyhorsrq9Y1mRbXSO3dKlQwK7ixmiWRQirlpy13lYGUU4S5Yma3mAdMYyiWioiAktDlIaiughbCyfYCYRgNGohNySKh7ebch05tp8LqCIuzWwhMmoPn5jBExS7++3qEg27i73V5BqCzGy1jrXAfjtAmT8lievHyLm3c04lfY78qzvWs0BwiorrQEDrACrs0mN4qBZIl/Dvmea+p79qPQRcUaOo7cG0B7B4CVIk/3oIj3hTw36drs2UEQk1157AkyJwiQJAYOKXQ+RUMmnRjNjAN8sWg8uuA6XQxJzSDlyl4IfjSrG5Pn0DgmM1xs0h2O4Q08YI7BYdbEOzz7pUmoxLUb0s7WLq6To0ya3b9hK6ZEsWb8oR0oOLWIZtoBkYlHF/nx2p7v3xKvxUaXQe8AtF7k5cdYHu6d9CIOyFg84gJGu2ku7kOzWiQnJgHfQ5/inaT8C2K0JRQBmaeHi6FbfZWNwvJLN6NoWFndDpxXOMAM+9zvVaI6kDB5mqRr8IQ56pGUwdw9KRVa5glrDM17yMpjTFEwI3wOqD49J01beIeepO1FyF3ReBF6rgM+KTEVseCNc68D6vrX2Tsw0RhpqSVSfxWOL8dgRp5a2c5054Px+MTqyYnTbtSDZazx+c6fK6ah0XjlLDzAf40a7jdDAayvOsQNEo/4pdAXhQfdd7vV3/OpTg5Kh/VRnPLxT2kff102c7EX7son6YUGuRtALCqzzgausTGobtg2Q0dqZlAQyGy1xIlmKAzw/6V2D8CZorXR4S5/JWRpnRjoRUVPnBQZkyGy62Kj5orh7M5DieYQgasbXKVXSRUecC0stsn/9IfArantG4h8P5C/4VYSERumfvIIcYrfZ/sL/otHP7XQrMvaOFunDZtfiMBYMMs7sO93/kMnEtnjcjzv6y0OkjYsxI4+G0FEYuLK5zgzt03iR+Uyr9FEgxs9rijBijBdeg9pIRMxrCmwNqIZJFq+/z/89QbyyWF+pOlQJ02FdFaw2IbgSjVvPwxYCjELtqln4luuFzdBtfpgqB4Q3QddFTQEFAe6/PPa675L1n+B1mXNdgqjCR2F6uq+iyzBOH7xVWH+mjqdFrcsRcS+gValpDw0wKOqdIfQ/TDGlTmxmG3QAnsYv1puHf4/U6j8+s3byBVD/S4PMOwP/ynUhLIfTn1Z9s84mLDXAg0OM2/sCZCmyv9O8S2xXv3FDq34KZBxClOUakcxlBZw/8r6ea5hWVslCVjwr4VIVuipECZHCrPAl5bikUYrdOoIvDdYw67gjf19atg1XWiueZLlbphqgP0tjcEivfYvW0RPkhahc94xZNNqBkjeB94ZRZvVui0bYLKpi9i6GFSwFwzMLHQz8wANgsU64HaqcujQpalgi+VtPu/z80RhHcMJpRdGh3maSeNKxb8Ab9usuoVuwNmMUZhyaISLT3Z75xmZafoy4/ispqf4L1cMjFs2DlF8BC+VBC3dCl07Jy4nq9WPAoZgjU8Qw6jYTPM+zUa7WOQTW9ADM0uyaUun8RKxfJl0Af+1eTO7a67iVKJ5EXIAhtXb+e60XTJzgwe0c692TiNCZy5E6lZ29CG6Umeo8iPFvJ3HqjghjHo2hbSYkfj1FVMhFIdQuRIUDp1nKUw+9AORwyyjj1pYaw0v9s4cserb6S40DAn/WLwdKv3bV/ogcwuOcAYzMW8jczeeRPBJP+vIlxK/1KC7wd+azESJgQbCEhuchMMf9utX+VSY4/UPGuAdmOAF+6uM79zGMBKtWHxpauTtuquvPAPAme0oGE3hDdUizcRtF4PpkMNCzO2QB7D2BYta/salwOS/snLvnddkLMfJTitQFg4rKZjNdkEKe3IXShK6FlZgGUcAsRmBkOSrSuBLBU9w2IVoMlAblwFX4CM3RXwLnbVilM8y+zA7lQW3ngutXWIpmSLqaEB9m3UIkJsk/wC1YJxfaEekWXbW5mYILTT0rkDR1PHc7IYgct3DNQi8GHaGkw9DW4+tL+JTUFPqiDyp2mI+ybrJQtKjGIZbRY/oHD2To8GkCiMfe9kUC0s/nvqWfGk6TK859fREx2ovhFpjd7z3wqcJsI7sEbQ50NZe12ja1c93TFne/1wGGcMtAEoBZ6lEM+wSJNGj2LO5xq+1AJEcyvmLwzLPWk+mhisx58h/o3Yebp8heYZSpig0HORR53IrJHHY5BV5ib3FDBXWPP2hjtWp50PrKbXGkjDeHtgWuY550n/CUnbHgpiu7l1nILYWnwzqnWkgbGz2E7jv8Mr7udLI0Fq9J+K2jNzZQZPYWcwjTf9D2z5iUq+fB63iTAk2qqN9KV7GiX7umsKi0JRslYLpqpi6D09m95DFLYNPUfrfrNAwWgixIQQncpez+94HmacWTO6IAC+DSG1iOJjVYnNFhJqK4RQdhOyR0c14xiVBtiFnCdCs0eI6g5tE0EEoG8f+Z8qE2gM5u37gTd7Jy0AZo/iqi8dYaBqYS1dBVYv50RYuTzVeKwGdPmwE+CSYFEkcQvaYXfrYnFHIXmvZmDNR9qtq1eUxYo0HWMY407+vYZQDXeQhRVczfKwIRZYAwyOQr15lYMGjeEGAMNQv0E+ZqUxR9e8OEWBHqCm/6qW00iPzav7db8aEh27CJqAEC2Ut4rXoH3IneSO2zDSqJfhzNRdT16Ir6pFy67BmvGlrip0PQt7Byd8c/FHWVx9gnQ0I36c6/Sx4OGiEDu0wk4mIAk4NNRYWI+v+9GUvY7q49d2j6ExV/uKI47ajriOlQ39g/sOk/EW6nn1W1keS+y3JsxVmWFaSF40nu8Ze04y0zJOxPV3R9g6y1mmR4OCJwiARQ8Q9xNnSM4yfs+fa56yHNxGtxjPzeXFQj4rIH5AdfZ0/zVX8ce2w6x0IdcpMNiFBu4A2kSpPWhAO0CQesCD2c/WJ+7tIL+hPZ2oL5ZxgQi+SsKy67wzc2PPRtZiG+o2+Grm5KfClmg/dsRla5GQcs8pC58x6EbsiId6NUvjK8HdPU0gVLd8oQ1LD76wqBiIyshwVm/c6d3X/J3MKS8MO2pBehwkErJhGFVzComISmro8xnYVZLNA0hQCrWBt9Oxf43qdqfeS4IBJ4iMFkslt5HdF+YsHJcagVHFivCVIsKR9IOxKIgoEVzbZWD2ToVwDV9DCdHzTrwleIHTFYRFhuZ6Uhm+r3S4ClPvgKwvObxq/4j2BBVsXS2Vo/OotXWSRqGX9lG+Zn2AGZOkcaq6jQaor5fK3LMaOEmHqkRjbkMofGlI5SO2/aUPaBBGm4ZQyOg82ymHMDGWxFPVOhkzB0C4Ra+XLMdDQHi89TfJKKpORMPqnUmeFKAx7zh22LS4eSZxhCDCIkyZEHJhEXzp/tZG3gce/vMia0GyiYxQXLMEpYwpoghYT8kj8cw5T6E8nfEzvgpx8FyqV6QkPiS69cDiyR/uG99zDQ47Dha5NxnginB8rcce1MYOblaiTFvH8rvX0Xj34QzFc93xntD5WTB4B4Keqeu1ZjW8VVjZf+u/0Wj8CwHnz6vJy5RqhwS6ysQ3rPM6JLtDNXB8MVBMp2hUrCmF7Vz9eG+x4RlWTmyquf7SqyvniJt5zCJax4AXxDjf6yttrqrC6iZPMAeufxT5a39hTUNBhUjB9zaPfFjwLj2Y3hLerPLW+n93iBnxwWfyypC3Wam9e/vs/+555UmktzndypOPlV54qC0TzOznrlfualZ0e/dwJhJ4TBKlTUZtLL5a4/V8twOsXTgiMSx2UbNGpddnMUmSIO1BBkyGGLKCQSz35CAREpOstfCaQ0J01ygdT+ZejcGZ5iHpCjtkkOBcfNC7Qoi2ZcceAfh59+JXwdjgtOcLoIo+1DTB8h4JpLRAxDhaQUFgYSwnjT71Z/9+p8XosyYEyHEOzWpyiUPLS+E+0dlcf0Y7D13+ZtNBDidF13ixDT8LzI/mn6tYbdVPg1CyUjnn/4grv1EIt7JmZKkSWBAtzzhsJBlfmVLEARS/BQQDjsFMrh6ichDYvULzs5P2Su+3oIaHVqX3WwDHARtgqRYO7zHWf+uU0VE5g+rDkAeGGfDHOkDFGPO3bL+Wveevkv2t3b8f3MD1F7JKweHxaw2UtEIJVeLx5I0xJNmu5RHS4lKK9a1f4O2+ovv6ORf0y2lnnn/u9gpok1YJqmeJOKWItc3cdww6WfCBhUaeWkXnbzNoaH3YM0xWcCkQInOxItvK0yK7Ka31tACWuccnNou264kk8mn8Jm6+rU5Dqyh8pV/lTSoQhdeKvpC/JWAdwkgJb4ZQP0C6E2a0ttnbfTY4uAOqrZZR+IlnDSCqdX4p/hKlAez4mI6gN41Cu62LBEyhRKRN4YhxKI9MLEXng7SBf1qyiw9wwWqD5UTtI4NmxRc/2JMzchFmIxVK6hzpP6TfqxccsLacNxZpZcZT3aW9zcN73fEZgdaj5mrdZvnEo4IlMyVy1y+E9ym+4YH49+AJFNpdmCCNeH2ofoxgPDmgFsq49YXNDNyfKiL01BQssL+bfJTuZ2blKwbxcuz73Yc2BIfjFIDMmZ0xZLjyjpfqp6ZUgw3PX27zP04goqGTGvYKZHsKVOrOCTsGPmdMndM9vccfp9TGGhLT1yKTcja9aI4YIUBAUoH8/nqf5cvDZYDxehWQd7c80VMDLpySdmxOgsx6GWopIPG6y+A+whRyaTq1VuN/Umd/DW0tjE/uDrpf9aw3tlSIpa69N0zR+vh7LaEUbDVmM0YHIKTU8UwWA5TzoBX7Y7VH3LGBvHUg6BtMNimKk3y6g6U3Ip2vALTiqZKaGnSFjVyvxD49zM/vVWST68J0BExnvR76hp2YjLO06qVLfS5WwpxLTAREGXlxektn7PanfKyvAKwhrizK67g5I+r2PXk+C8UgxFrmHHe9REwdsXfp3AtEXvgh1un/e0fQ5QO9gZIcna3ejuVy9z9VpwV0UHYQPMz9qUWvqAdvpT1rzGnfdZXu+kqAAk1c8V4UP+x8Rj43myVxyJ7nhping7g+bsODfr3b6EY3q+/ST1T+V6XnHCOusth9ReKrMo3t65+HMR2xFAlbYVsmC/YjBMjc98xON5bvdAqh8xgUia7ipvtETVR7Oq7zexu06zWo/SHQqYlmrKiSKw/lwNbmCoDoMIO4qGppo8/eC76F+ICwegCeJsvCG15esM7f4bIA6uMBEKaqv4n7w3FK3WusGt8F2nOe3j+qkSoGMvih82zGACAmEZF3uqgPOQPQDtOa+dFP4HqX6NhLEhc/vrVD18yA/Mq/kB6RMGi4+9FUzBIchozPZ9kApVlOE8pzt5KKN06/rD51CKP6XOeHWCCW8heHMKGoBDtZcbCY40RQWW6wcJUdQ8/VwVIx6EZDJCfkWXkSYYb6QRARw0X1INAzIN7zWV1Zw6DxgJaL9dNs9gEDNvml854WCCH3MV6H+eNi7RP4DEswLj8GN6AMAF5iFYGekwFMaGdLVQ2/WZaddA18omsd/YtNGfWtsSzJY3L7H1gRGMa8vlACLZj6l+CgcFGXCdughwp0gAT2f/jsagVy3yxVqVfJgGq30Kq6nAj4HAlAaob7M7Bqk0nZR+N9qGlsfCo9ptlqN4MjZEyYI4luvoKfTdEbXFqRpFG5sGWTUoUhztbZBt2DuKCBpT6iGF2sM45/PJE+H8riBVsRR9UFN5bdIJTbdlEhN4zZ1Df4UkA/iPx3M4GxkKxCHRV8nKZAV+5uygF2M63z2C4eLJwn3u4XnJsmMJMMiRRcarFtuHtfIvN+l9xdNfgrT7uXBVfbsYz4/t+gMK9zFrb7WgzYLPItKx8AZA7MARD5hJFZ0BIueDaAVcvTSMzuuXs/QEpz15rbGEsCvfy46Ywxb3LumPO1LH8v3J6SljI6iCMy/bY+KzxC4nNQqBgrqj4qp7MxtUtJYpL6q/um/3GJ3GUSzBW8EGDz5lyEKhXsiRPUnXQsc0YjwvW7VRvy5XBFNskSl4qNEkHs3Vy9BkvP+m8iQXDoEcZs2Dl7RGZzMeg/Z38FcRa6ZBp4AutP68bv9jajBUP3g7OYYArUK/DJ0cd3WqPon9e6lcwpfgyVoqNZ9q+N0b3BdqoiUL5rPsG6JnApCTy8woQrbRsnQs/G4qqh5iaFT2Kbjh94Djimd/V7y0Tn7ROMQSTtFSjnyShcfXS9uQQoNcX1/1J3Oer0M97D4YcmU+KgnHhAdau/6QJtEnqTRF40ePkH31lpVLD4RT3rNDGJd8OI/DTGiBrhO90WyKE0t2jlVLMPMO+IvFKusGL/+yznLvLT3+rn8EHSGFbEgAlReYox4ZWvmrvvidv60qHsn1PlRAjRy1tg7p6s3EUFhJeXczbd5vmj4lBlD8LcthlB6/cNQqLPMYE9Cf3vmLrMql3E42lVU/P7FvQ6KkXKZEFl2kZPOw7LSThBytK05TCg4TA1nmlKvIxtRykTLxJeHrxKylGmNqMDTg5JlODtQM+PdMYlQwJlxXwrMg1AYL1Rxh4++oE9IWGm2EnHAUbRZo58ukqKbt0q/kGf8TA3BJm9gGmGJdgByJNB5UXR72Z81IrnpKDmCJZESC8+7Cw7uiuclMCtaXrwfvgJrHrfYwmASsoHqwCgemT1wybVaiiPHdCgqTf+Pw0S9W7OkXli/9mhx1xLFUtxxP+2BN/8qSNu3SJm/7dxj+gBlkJCoD5ILcSjn+UktaRrdzruqwClZL6u5YrwB2nbtSGXHoOv6oNrctOPM8SUDl4b9qNnSLJYDd/wMmdpzlkzjIMth7k9dzpb897P9o4XA4o9tzbhDWX/U2v3ivdFN7Ra86jOxd2tNFCsBCG06Ts8HSW+2u6vtaeHLzmbdFSokL4dRAyoCtFkzpq8+0Z4onN0udKnHFkJnlpMeGfwpr1S13HdiYfo7+fQIbhPY9B9LJOt79xvpf9Bx1ebDH0PSt2I7OgED5/UHDVSYjvpE+86RqRV0LPNqGYbLKofFe/T6hKb251Z3CypJs3QG4ZY5njF1VRVYKopposqOSqZKWd69qpQzTwCo6AErCibG53KPIRu6RIOplcx57ntyN1ydKnFSwhNd6oYmBdgNH4nAdPEsriIlR+PH8u+DIfN6G/wxf8tdYtaMCSQ3pHE875CDckMjoBru2UYKs2YCOxBhfX4+Q195kkFMi07xhFBBCisTB42I2Zb2bxn03tagC3dNuUd47AXr8fD48KWQVSoTIpcTiunKeNKpN53LGsw65Gp/c5B3lmY5EMQXZMZ1vdEX1vzEvyPACHYA4Y8b+VaZsF4XGPhGZ7DrdizPPKrEmfh5aRMzPPlupkE2Q5VuJ39Jrdq1SElMIYEJI3NNigMxXGSHjUdgdfPnWYOMp5FS7UxuoJJOw2msBNE0OzXKBkpR6f4SPaa/sxpaUp+TKj2V0ExQUYg0uyaht+yusCDLdd1t7QsMwzGY308Rxk9rm8R4Xt2d3v6sVbkcmF5f/mgbhD0RmmrRtKPoW9RsF7kHB/EQNgKAL8OSs9hLbjlX8Xxp9YO2nNMpbmqDl0Y4IeHSmjhw8CM+73IuQv/lt1LDR9qJ36GX5VcSAcxc6EhGtQctPXyapp7gdQLWFI5Jp8ognPmNC8z/V0DQA39yqJ3XU1LBtsFQMGBIX9w8+d644q9a33tglJNgyb734v7kw/XIgfXtQUQG+W8cbrtK3P5YZHTeLvp9RspePwZIdfTAkZsRuTSCj1v8l5bre4IEiXl75scR+ljWLNCPbBii7QixAeQBju+2L3laSEu4le9xil1ntVNAJjytIteI4LuRRULUXx+CYfVj5p0SSLi5AdFAO43s9r5sQlvs7ILb4WfCbDEIHsVRd6tt/gReTJb6UD74dpWVE7tp7MBXFy5C5izgIH9TWmdvTJUuhMzUisLMvUZA97b288gXW/2agWjrbOb6s1Bb0QZU5tGfNhBA66tWjTRNslKmynqHCR+E7fGe7ADGwAHVGANmwueWXN67dztjLuTPvIsNetSrzK1IMj4/vJxbN6fYO4FUDm1pI+5Rt/uJVpBPAgR5Pey1TC6YxXXZNLC+v4B0dkaQI1uBgOlU98eX1/GQXsYIEw2qgwoTtZsD1y0o5AEW2Cm36tW/MmtbdxDg4wY8P6xWhAy8dJ+h100stqfuMcBJiSzhvqWz1yWP3Vau2eDPmAobzaEcXqKlK136PaLTS4Cd3HqkJmj/0V/3WXyxo8WCjm0T7N2UmVcceA2CpZQx6zOgYV4GAD5LNAao3PjZidjEp5/ien5xNtr+1GEdJPZhNultmwGtB702W4jXy8Y2eMMmjtK/AXtugKy2H0rxfnPRHRKbwXEp+OskDSnKqm+umNpITrQ9DzrKSktJ5Q4s5EfqAn7/NeDxco4M/ixuXF/LPNxKDwGhzMDxzaVegaN28VtW8zRRvHPwSS0wMEHzPXA2NJdjwUN8VE0e/GAvWVv8YL9xO/4HiXNrvuCQnSbs3u0AFyXaReMGpYUrMMCZovShpTX5SNwhb5abROTwLaAlEgXaWn6CuO8UZZdxzD8q3L3VjDys4c4nCD6Vb7oW/eGra9+1UwEQkmDA92NvsdmBAwg4wvhKsrIv3mgcmLFFlXjV5G0ifSwY0Dt0tuZjJc6Ud9LKHXTYPW17H8Ddm/Yc3mhrNpeKY0ug3NWaVzF3INQqtE6X1++RWBYl2oUxI0VEZCYU1kLh9nxKqpnO/Af+ob3HVDpZm6jwG53UrMxaqAdK8P/R+BK9iLNWTmopiJ4N+ghniLkNxcQWH6LCv50Z7weP0tMwUzPOi8rnImLNHDCyMB71ZPr2mLRy6826sJEfVBP5WsZh6le6Gc+es5osAXTAfYtwOoOO71BWXqsjjZthtIqTvvrOsuiH9fPmOQglPn30jfRfxmrHjEcOnQmf/kemU0YPuHKJ6SNmIMYWkQgEfzf7tvyKoJ+fCiTmuxFWSPkJ0cfqAPYJJ8uR4w/kxSsQ1BoMiGo+5owvrqc1jctBCc6phlrpPrVVZOG5SR2FApWiDLhwF7TN7je7bl/4eeN8ooV+uAxPS6jKzRF3nSpOPM4xtVqUMhgTMzmN49chgWyzF7pBMf2yKlAKifKFJMemgM3KYM8G9jqvbqau9OY0Ti4QoKAiPMjIOV1zI7vTbb+ymq+ZOP557WOkQ6utFjVWCz1ZvIxJUVdjGqA2w3SzBdH76g8mW6VN3K8fDTyhroBV8H8TLWM0hbtjcVKHC1C5jxYULvSd9wxu1bcSBqE+xWfxvjWvshkVSpK+5h7WghlQZugBJHWitHECsSTMX/gVEnV3FFF8P44ANzflAOAKU9VavwFvE3A5yIySGK96O1y69a5BUi6gExjcDQuMhOrpLd/15OyvLYcsT2JyF5UQHt9Rf8SuB+DPvgvb8+xzUr8kJwxBXv6wok4pBzhT3WaSlzOORoDDAlncH4nbVGU3IU2lq+IlL+6ZsnKt39by1mHwf0I9KIzuG+MUSOS3VgUl0apMswf1Ncw17QFQkjkTScTXJ+Oe3iyRIbgICZZfzHl+/NQYvNJ76K0t9teIM4V4l/vzTm4j/GWy6LDD2vxqFFbEcEHZzye1lBLy4EcUJCs1+coNDgN+GLnp8zzBvxC1ypNSC7sRvi0nTEbTVaPs1Inm8BI67cUT+cZdWxtdFysUjJDfBD1XF1vyOoG2+klTvfwzmA4sT2EOMbEMgAiTm9S0RX7qSbQirLXhuH1mGLZqT6X0vNO/G/NEdp1a1BVPir0VbECs88g1fGiKX42rpitGKEhSiCoFGj/54U95+DtNQN2br7XSItW6jfbJMrE04EFWq09vv/avRuooG+Y4Xhi+v4G4TNMFGCQmTRuhCVBIunnj/8brkGxi98UZUIh9EYJcuwLAj1HtEQDlAhMYV8MLChqIPCR0B2IQsfWxQRBdjEWPW8cqvcwD1HJHCkxoT/UIqms/nRM0gR8aauJtafmdllzM92lhzPsrMJGU76pgrq/aLkjq4xweFTlXg6vZmqF2GWbO2UFrwFqn5VmBJPfUJyK9G4ZCJTx9guw42nnqAc32XHMCXFmwZGhAN6pjZP8ZOjEpKV/eX/gLQFUqSiazP1npN5ap3glHRA3WUbsf6u+5BkzmeTcm4lMnXav83hMNrqDB5GVwC7a4i7Gt59/iUvEdShVQMwT744tVMeFJYECtEWoxbC93+zw4VCxYu2FHamuh9lWbBDH0YVe1SL/G8WAi8OhoJ3UJPYHQOorAtWVn6pUMauj4ZTIPfK0r8WY35ft4WOKo9OUSKcV1oYEDpkx08whpabV96GWgWO/Ffbke90SOC3CjGeWBEtaZf9QQNjDvAW+AcKWUdjXNEQhvPxwF2/8roeKAxo8hDkXxJYOHwlfGBmDuoA5V+K0U1Ki1DFJKhTwrzPztZGxzc5De21Ttg1+ItM2bXYqGtxjcuHBf+VMRPlqPOA5i5VW5sruQkqheCL8cFPnRbsn/gdKiaw+znsQIenPMpSsJvHen0nwUcXfW1KRWYUVZ4NUTkfRKdiYcI1pGxiUyVcntBinKAG7AgW8gvs7g1Rkhdi9wpyBE/FpN66v7H3o6s+hGHgfwwhuEUWsk9jxYUMpduh87zQp7c21MQDLSC5r4f8ciA4/0SbHhnjGsLmlQgaRVh19DS0xnwwBLzWCTMyjnnKQ77dak4yYExQWBeFmVn/CWRyg8gE0tXT1tGr53q1S7GDy/z6ip10iMyEcb6nwCmOPqPqJDjBCs+mIYStPoVqWuuRsV5MLHGRTXmhJHt2JRkMICtQZQAq7S4Grabga6BfyHuh4Zyu0pkjDFtAU/vZ6CKgMZTfj/gTcl1Z/bXe2zp3H7YAKy7/7mKZo/kuq9EdkzpqMswcvxaHL12Q6pDvnTaSfAc0DhUWGwzDwRRNk8N1Vkb7jtqylcZGemaJO9VAVPABkteqAR6R4wHgNMQUGa939n43aogDJ1+9XyX5NS2Z67I5s8yAxxa6VU13WCT4uQlcGGFk27hmJWipERxVrrBkC/ukilD8tvn6hen5Vj4U9BbEnIHoQbz1w9+PWYr/8muyjQTJ6PFW7ZmvCas5rx2kk4uQtSTdnejRZMVEle5qkwJPOWYNCAD9+/wva3bGmrd40RuDzXxvUKqgFrGY6cJ+gGo73MezocAFawHHDr0shV0BIgbVrUDQonCSDeDowjfQG58p50Br2ph1WNcGXkUgqRcRiXOELHjv6Y4f0i6pM7Eu8uRnMCmZwb9sNm5p9kphZdYTLC1zgzE5WEBJaXoB3J3JCwcSCpCUtRsUJw7QF+cTWGYu1UsnIVAd0LwdDEYx5dBsNlqFRVOKsV0knnbtXo6CvoQ4ZZNL8IH6I0r9+Yn0iM4Y7STJY4uEOoNc1xtt4yV/FehCLOqOmCMrr4DRknIsUjM1ebmsYFSXWQaECqPqLMKhNYpUR+2zM7kSIlrONSHLJLXdBtyJg/piJNnWW4mHdcnsPx3lLPA2k3oi22uYiohs14zf8KCyzZ3IqjgjUHvTs7IhFo1ZcGPehct11WpoG6ShRYiSgx+ztn+xx02fenN+0FmxVUKcQLTbpEYNvshKVJ15nkswK5J5RjWCvvjGoTHDyAHQAAPuV2maN6wv5pPkRJxGLyQcEobDOcVZ0ItrxPDNieX4Nh2l55WcRLNiac6s2YXHKp1zMLET0Ak+2ItSeRbff8z/sWlW134RMlfnckmiDyeOwTTy8UvQvwk1nbRxDwqdSd4RR6ZEvq3NmBt+R0oAWIGC3jtq0i2Nt/8oyvAtvAlGGDgIhwcxf6wSu/fOQvnCVycSGzi+y3nkokdrDuuXowAFac3oSRJJM/Z0MD8fw7Ejz2uuRnPblGEYfcGRKVH01+IkLfePH2ZWgd4xb/G96zEZqLMogwxat+dYMqjt7/Ir7cJazYdQt5iMMn1mpQ0bFsW8O3gVx9NQcjjlBbjpRXsTocEx8L3ydcTtMfNKow8DRpIONXVU3m4BUrFNAMjrGjUmMo8BZRiS9SwEqukK7Uq5VKknyrGFL09UMdBDqgtcRSyqWyHIbFuok61n0o7gobK6uty3/xD/UcN0TegqnoZir38IyeJNpleQLgiaQTYtarCSlwVYi/XljuIaRrc2EDW4ysBJfxPr8W1YG3ZrwJ5OZdN9GBB68pFUXviRZtXPFs1Zo31YtNZnRQxkyINV4jd6tCpcOt4xOwCGfmctEl1nbXo5UVLRk9+SuxXDYypo7e5mGpkOt78Ef+qKj+rRHOdTrYu2XTxgYEMlHWiwtxDoVASIUSf6f6iFtxmOTsZ6jtF5m5CfKEuXYDRFhZNUVmyhsovhRgbOfZ37EsdzTxT6WZMkm3mgZ+vfl5YYLwu5lFKNhKRCQn27jesPb5fFv8IDsuhnMWCo+f8UmGCTn0c29IVTwqmlFoYP3dmM1eR6AmQyAZcYXAU86o7o5jNfVMAlJHmBaDY5mQyIJMLwEs3vu1Ru88T3/yh5oD72C0jUff+VKdGUermZHTURAMJAhINNmRBJxjKazvBwYIREIm3hTm7NHBYhMg5LsopRBBgNrhLlJASJ8KdTOagqCh4qBfUcFOyksCMzsSUY4hxoOqpJ5Jq3EcfVpr0rQ4sQAhPcO6RO+YJcx8PzN1xnwk5igW1vlQdRDnUDKzo1PHVztTHenlZV0jIaFuMCQuxXgUu3sEFQm0O7kxZYUycoc/LUKctNw+weKTLcPyN2AF3RoqTku/AtLgLej5a1VU6j+f9F6M/5vm7/fA5ohcpzMmjQ6Et513FsF56uz6irEVuvejIjVR7HXMy6ELd35vtV35qTh+32Nd03ewki508GNtn33kdOSKYWiAW1+f7Ulf1aBDxe4eu5q/klOaQeZA7I17lxermY3mg4F1gkBNwsbhVXZ5LEv7IPRD0Nc9P/QU1nc8on92mksf8J2sQTLU+SKzTPqENyajPdCfSOgIbom6Lf2RdXMwFBr8TwjS9SBcPYrm32DqbwmFpHVZ2sLawzLktrdMgFzUIpb9UusgHwdghjfXcqZ4pkqtKUyeXt1QzhdienHfRSbs88rxdf9/3Om8r/GkhGTnIpqetHzluk/ZrnImCBbSiJrGICl0o8DLQ3vamI/kb9rzri+oNGDktFNAlMEQQhpma3LO749bic8jCzemXwhZ4lqNbVJKSn8kLlmnMljKnRNfr7GHrGRcVfV0R6wsQnWvO6XMRK2dLggLAA0TxW448SYQ6GaYijVKTmlB3JhgCvAqLDCa6d4EEJp8I5CAu/AEtFQMKcqcI16yANBHuVFKFelKyPukRpFtlz1ZeihAYgZVXvBgRLGrXTYtcfty2pEVWv41JZNNJszz7qp/b3ce2S6J/o1uWyfQB1Y+pRmBbhx7+mssa5OiWkobdQ1HAWfAKv6RWeQ4No6j0rxw6FiAX8YMDL1om47w9jSUjjA4dw1cT4rQAeG7d4/6EyxYAWptVVRkoXr6eaoIXCCRw9A+jFdSEidtjKXuRlkvz34WQItED93h9YtPwyeih21sdLV+6Z3EAm/9quSq4J68ykQgM4FVH1/026AqZSJoYx8w8XIJpWbMI2+NMznj2QLsu7DqwWk+xulPDhW8Qi/4Q2Z+A/6fFfywErQol5H/SGss6y0smg3YLqdC0Bv3qpkPiO896FcizzUzWdBDtH6JKjl1hMAMR7LL34o+KFJcqlToI0SvzWsWF3EVCKqf2E7sFirAuLmFm+b0kcKS9+KjNOCvFFK+Y5PfBDh8TxRkIMWYpll2SC+yv0BpX1AcPOZ6u6fKGj+RfYUzwwSs+ZTjQIzF/1yY+8X9hePq3FJiLrQT/b28SmOMi1UXYtVdhb3sblMZFRf4rmlM5jQaulXOP0nuUKRnK1p+LG/d+cWPS3vgFHPYvMOaep2YLadxUxHM8h+gym7B6gUJsBZxaRV+h+aO+dXCxlDZFx32vjL0TMUKNc9KTBsMyiuNZ6pK9tWhx/E0H7QPEUw75hzP+UY9Y7Ha9SfB1u/e9RsLo+DLKkYxF4NUnkITJFuPqaDB8wVOgCBSEgDK11D2FAcNrhnnl1IBTyoTi3YNXRiqtVHqC26ZPbQ3RmLNh39RWvYy5PebL7BmLhE2blCkSp+1Y0p7REcg7G8Mlg1h6UX5r57XtqBt0jEaCXrIITWmhRAMDUCqhNs1NNNujwpHe3991nomtOoq6Td8tkpVia9wEHb+YycnBIhGBLkGqMTbUdaRMQSnWSbqLQUGrEYAilV9VXIMt7XS1wby5Gfib+zQ6a+JAb2OlJgGVoswN+heTSifLaRJn0BmNEtWy5GdYMSrKhSXtvW0t/IsSgwd6vOhoW2GANnfZjn97eWl2EaNhFZKBbVYN/5t7BwCXBSyo7h33H9Idgk9FWinUi1D/YO9gwLRz3wJVh/zcPl8VXJkz5dodcdF4/ChNvv2OMe2p1u+1JbZ3o0k/KK41osC8n/HvwrHZ5ZVezd9o9a8avXEuF1vhfqWIsKbtOEa6w9sMc8uX2+nm4xgHHqyRmimkgLxlwBagbV1MENx1Tn4ukhXbgGC8QSSYfWjArFRmyt9lY1hKBBT6K4c1oaoOES9RjiTTv61jd2VzV0ad1Znj2hV1ui9TZlEDFwQZJQYxtXK+kaov+jTRWf66QhGdBeqQ89L1hue1W71Q/VhKq4hjfMTf7i3gBHOVYUTo3tZWI6syzX6kzORHrlS6mZr92gX+tWWQC6WlJWOJLki7FovBagUH6puO+oY4yZGEuRNsQH57VPKRE3k7O1W5STFtor46SODMhf+o2FDNF1hD3YSonGwr3P7S2ymxOxM9HIqRWD0ZzfEEPgXbwF3uT+wr9UyVLubZ2lWJWjkvr9QfmXg+u3z5cks5XSkDmx/r1bOlHOCUc19B8HywEGIrH4UUbj5WnlIVCLVtLtjRwNA/tphK0z/hbuoGIsod7z3FqBOvIIqIawRqlrxbk5Y7Xu96T7GX+N0ppxvK5Jxql7bXZ387BWiw7x/jguZxV9N7ghu3JZl8z0HbhmK0wi1KMxvo9sQwk7/0MMfOIew5K9YlLoDzdvII6AKzYca2BNrX0gHcqI9J7eX5RfEfDsc+N5IsfbL8rfwRqEVTdG4hxrKdIrpkgOdgPGy5lhtpbK9XvLbkQQvdQqTylpY01ane5sDumO3GqS+yBkknTxoZ6KAYvOv2u849I/CaVlmRPH1NTDsiLIcUiHYQLce1FXgvabKk4Flq2fZGkg+dTIja538amzPTZVDQg66btom2U9EWNObeQFccVXwlLIo4CnYv735DD1ZPrn9uVDvkOP8H9kSqBoe6YXdeu+AHXtHpkjq3rOwCaqc4fbmzkDt0OGAOYtCw0gRxhyaSI3P8cwfGgRY2cJ2DoaChN36DUbVBS8+5XO2zsOckTI2AXPYwjpaHUZhWXjlqdjsA2GVubnvztfg0fOoCqZVyfHwN8cjWpIj2V9wIAM7HwrakpQHVki8Spl+FbgsGXit2BoPiTuSk2kJIOkLXxrl5C+/hX/HVWMuslJePWVOMcc4r5VvxSw2h/+d6JbTgPy1gEsQPHEsImaq+fSdu2NOp++zVWBzCIfPlbLgu5fs72l40mc6NW4dF/NMCVm6JC1uf7fR8JU7XsHqxq93g0181w4AHjieujwt5zU+AchSMemRek6sBy/GwSQCrMTz+vm/7zavfLAAUeNe+siuyqov4e3Chnl0Jt+d68yQOV/kjhgvIF2icLOEr46CX0u+mZQ1kO3TGDiAIZn5dXo9k+MijtXctPFTXKyJ7/fqXjcKUZ/XaIlS0g2oClrBm0jfjBUNly7a23YJlymSjnAs7ceq4pDm1kDZ1+aaZEzQo0V/zOp31NHjcRoJyDoK/gmSclj7eW6D3yeuxN1fxLGc6XismtQ7b+0ZBaa+4wITzJQnHgFBoXqxSX7hnCJRecrXf7fj3J/Azmv5GVYDSfnbnwgppOX6m3+6U9lM/e006es6LKfELxSayPUTVXYT0W5U+hwyVPPjoG/jJISCPn6XCm5Cr7oVYmLUoOQBH5MSJZ4jFD2u9ago/lI8zNfv9+Hs3exyzIng5zSCqPmXnkJSokuvpf1+ymqT4lHVW1nYQMrrR8OKc//JPXJz1wRvSWWMlyBG7dCDXaqjuyjCMa2XwlrY7kL/JpV5UndFkTeAPB6L3dIv7+kF/lLfIfR8slWniizXMV9CQI2i5Hwzq3zoGTzoE8agIGvcFAGUBGe3E/rvmt6IMWGg397VD4wuuOjm98E4lbS1wZY36RyaM8lsg3cC1RZHdyy146kPRagNPpP+rxbZIbe5X5yk44Qpl3Ahuojati/TdEm9Djuq3INc+xbCJcc6KGTfihMBTHqxHzaqPTDCSKupBdY8EW/AGrHZrrtcr/IDNIuBXFWkQKw8qofttofkDDwfUZvA6Qb8WTMRuPzMCW6sJAL4v2L84omaT+mhglI1jJPNS7l+zRjFOduCFK02+IK82PYNIQCY0p8YWTf0YFsXJyuOBP2ewMefuPiijWLABcJt5ZIay025aICnBpstCCMjCtumCLiHF2zZhXHKYTy09b/I9n9qoMjdw+KZXyhXeArN5A+54hyufoySs93B5KH2bjYa1Y+1kzP3fN0rWTYpFJvRtIIdcFUxZTePbszNm9DyAvWBl+uGipP4Ki1xHshsb3uObwaOmQzkNksFPUnrBoiG/RCbxRckow9LLQ9t7Pqar557lBvrlJZX+0EEi6OjtPdd5j1JDUYKRiCHXuCiBDxp57DHLsvVXITmK7Vnyhs/vH6xZuhle768dDSyeuejUtpNJR9BJVQ12oxWCUzU8G5WLatVguM7h2TyRBhnynYmSZcycaD+kJe26OqPZERhl4GYE2GndpwnryLhfU1inqX1WoxnmImsNvWjr3W2QBLnSOLQnz5bdkSls6g5kvlsN5xffcUvWITwFUm4LX+jdKta6FM40KKW4IWJDJ8/gZOUQiFxt14efo4X9S4BatZhefiiokZ3Z0Ir3QcbKzy3wqRrr2QWYbjmrKpGr/PfUEcqcwEXxdK74Q0UXFC/J+alcAWDEUkmF9yNSR+aksH/GYy7vWaZNvOrfglW9zIl/+whb6Z7Y8CEFR4uGrVclYsK4uPaPoQ+vUlEExK/aI8CXHmuU0jPG2W4skzDiLIiYFKDRSMlMvs3twhJYGXFVDKgnA4W+YpGR8nNakSb8Ks4elEv8uvgSqoAq6NnL4qhSYmrtwd6KPzLup2wJYLBw20z+2DYwWblddDYlupJ9f9ycUENGo1/1FvMlWrqrVvJZv4/RZoJkb/0FAbaqzJqXHSLJYWDJ/LXZXZopSKr2/PARtTAo51/3Ab0FsjZTryIVr3kVx1aboiPq3FPMcz5bNlvJnWCg7XN3l+GkMoMY9xU197TNBhectf5c9p7eZYLRZqXdrRPP/zIWQhDUJTc0/67ab/M/oTkpkWRb505U0vebXcyFbtUZZyppx1MlMOYCgSloowPoQZn7U8H2JWrlI1qQBguE96YRLwbEmkTBEbyIUGaj9Ml0/ufLVM5jfcKAqPDKNT3wa6tB2cc3rHbRgKpbnj93ytms2GAoF2gZPre0qIQrilperhsZMgX7KGOkuSLBTcBW6QW2Gpg6bNSyn42HqoyZXa1tHNuafZCZgwg9ZM3esQLSxmdaGBQmaM1nowf7Eo/O/MGHwPB01GdFMN+4xMQG4qSCcYpBe9lmZhe82EEm7Ui13Ob8in9MhaIWBu07GN41pXsnitZrF4Y5dAA6PYSGkfcSV0c32ji/+Lgq8GjOxfxsxH0lPXO2G3Onn7CmzCkABUJfh7iJgIbrMuTerjKCyUKM25duCpKYkxHl2GlQZBzBtQjG3lt/HbaPQGcMVaEvAPe195V5gNCgn7Gy7GWcRVdYdduO9LEKaf0HGP0GLi4Exm7g5O/gk7fYpDvQKirVe/syhRaoe/k1oBZ9IwKzQHOJ5l1anoTNAUCVbdYW/RTtrhxDnFJryKrKogSX2uhJ+nkNr2o4qtcB415Jb/oZIpMe6b5rpBZbtxl1TaVtvJxhtKEDc+x4XT1523yBEVbDjdV6ABlrsRxxXEP6bjV2+fX6q5ES7ZlZjokLopBE9lh6L7A9cy4efhaXytYuD815+HemkoPnL8nN/jxVCZ6zVooICjnMOLknDlJuvferjV6kgy1APwA/WBN33//gc9zbgJOKJA/t6QNBLUXdahLySfWUOq3I0A+3joIXFOAwitO4eUZSfKcpLGeb00YY1842tGaqwkiouskFeB9p4eNtg++WFDCZ7n9ZEMoYQGiC34Lcd0wfa2jHPw5OmDX7LqQ/tnC9JfVkFIAq46YblI7DFml4gWxT2gtE1qnwJYEe4EQyjrWOmrPWMi3p70VFVCLsV+fGbvQ5x/ZWrf8CB2YwjbfzQNmPTCIHjvPda+D3m/d7tbl8vLCMzpBD5rAJbhbk/vh/b/Qn9RN4Z059SfdHz4uiBzSihz7vwKs1/JfErXZVWAOfmztVlYyolJUx6WIxhZK/Bee01Y+77PvhLUSJg+PjYgAY+tmqMxyjsp0Hj4Eppn23UM3O4P2C4NbLNMyV9dr8mcKLFpismnkznh4Gi2Dn373VZ7NC9FVN0t204tNXlqW5+V5i/Y0Z+27aPSZdq8JB1ErneOFBFUq/gC7waDAhG1ug6uoSjKDVurjCsOQyVfkz13iwWBI7FTih9eZ+6sTb2wIDXRF8Sy+k7+C2RbrApIOHtNNjECH7z9XyVRT12yRwWrLWHEpnU4jZhP6UCh62wcBRGH+rB4wsWNCFTHGEKNu/VzFAx7PnraGN7SsSlGWfSDrNJPI8/O9k51Bdhh1JfJOg+XPWKKSDTO4EJJMqXSmUWlTB0875bYYs1PkxAAffcdSa4gkXBptRxN0pPanf8psY15URsZ6GVe4S5PHwHMFlMyGgvSJsVuGplCJ8Puzn5gr3pRfihrGmcjB2ffjif1lfiF9h/chNrqqwCAG8/mCgmaQsHehQr3cIHtF55Xqq6lK2+E5+/AxH+ksjdAVlbXonEUltdVFXGFo1/ZTGO+ahy46Np2VEz3ewh/Hdg7vRbqvy/HLlgklT+jTanCy5dxsBqwhjvce8y/dqiIief5A8L399HQTjcMhBERPPCbZ4NyP/Jb/HxzuTeWlGp19JZDqTW8sDSkCou+2ZjyIoKGOLIYMw32djJplwuzN9MHp0EVkCpK6fdU71ENPv4tOPPqMJ0LqITCc0QkwLfXKEymB78041bdBaaOv0R+IZDNJUSe/pFBSSJK+uOAIWPUkdMCPBMflYwCTsRXDdOs15Mee6yf5qiHAYv+uU/mBrB5T4QDpQK19yCQlGGK5fZKYpe3r4WHnkKiZAXwxtJI+0nIJY2o5TOLi+nir/LIeuJ19GOZUbz35YIHrD3NQSX5HImz+Fp02K+WAE8dG5XSj0yfur6Hu0XFkPWHazeYUUJG0eohKH7pygAzGEHswiYQNSJl3PQycH3Va5wSkwd/62koyroB4s+TYWlGrMBRKofl+UvEYbxe1GG2SlRH9iffXbe6cghEtzY4tIMw+sKovM3YcT5qTmX5hWDCrLDNPszkScwqhI8p8fxZprmA0pxuoHPActCYMr2AgZRdengiyPrgc3yLKhqg/RjTHOBdUbHDhqtblo4T4x0m2GwK+yjwP0uS5Uon1pPyN4HKh/HkgEC4bd96Lz/fE6GHG/om0EjTXHK4bRFezRrXeA3wE56uwwqTLfc/i0nmxYYWgug/yZM4mw6JosDfM702EGLbCA2eQbDgLlO5napuECSc8JobS0qJ9ZfterlrulyLoCoCttMHXqVAJTzymEmFHOli4DgMUXKG3q8FzOaLJPbqb+GEjm9zDbgVUp8QXi0HdlOLrKwDxJUHT+pc+CqcgaPfctsM/kJfXXO18qzp8ezvsy2/wSZc1UU27RziETRCs1I2SdnIwH+buGqMuaO4pA9VeF5WLfN3mB6brmSELhS9B2WMSCpnTLlUMnYxEoEu7IJaCEMB0RMv11K4G9wj9L+ECnbRktufL9ipNm77xlcmjvp9ioZSCEMTVc59X2DzMmLKRhjIKmcMCpfQ0b86j+/6d6VgkPGxvJXijK2JeTAo+EKgnp6c5zxcKID3HNHoFLsTmYxPbEPClqtiQyH9c0h53y0vtWUNPElB3B93VcGrRU5G+g3lwCzPeotj8F5I95SudzmRLGU/2D8z86KK2IuJPxJKZoZkt2LC7omHPj4hIOkEJXporxcrZ+gVmst6dt4KMYlzQjQE+Q+HKmhK1p/i0Gj811xKm/zk2zZjKfoNT2zvQPePO9HYPNDpPtpGGcx4Es7/5Dq0MDmWkTW40q8DezRVta+dveTBZmf7tLUnPu/LVLR/f7i+003eKGErHnrvb7zadc6kGfhxV2ogXwO77U3BKpEbzENz8WTX17WUmUbPB4RWPp/zomrJh+zdcR8Mq7svqkvXzKh/h9gZ6r4+ZaZyOZTx5Q1lc59I9aM6a4+DQQcOyp6Evg4uh5wXanYhaKbByPa7K7PlbNK2sFqY+qtPUyj0onD3QEmTu77oE+YdyekkdOjZRw7HRzVg1Zr/eq6dDVpdj2ZIf9nAYLBR+raieJ82ECY/zB15l5ryU1a+ZYhOxsVKT0yEWzvg8XpDwZuG33IGnNLsNxux8xEqXq1MlEEic2qXuZuFu8oD6OM3bUMQE1MHOgH38QdGCyr+h0nGiVZGNbLusBRuBhUfrCC7mGTeORCF1GU01CeXLMaLSy8/JLI+8iBBiqkYKYz1WCiTYtXZ8jlund+mbajmA+dXUOb6x4loQBQjxGSfemzHhKX5hJlbt1LrMM7jCLDk3oIAOFjdhz+UFYcGXtUVrKkCWFoOzOGGUNk8SmSTbsxwEqz8495PnpNiPMMN9jcG7OCE8+7BgaxiSk/vPtgA5QIffn+ve82homDq+BUQJq12ka9kloGUyYIvh8yHOLHTGzpzYNazyqKgrwwVTfPzMsSIgbDG5ZfziPfE1+mYcyG88UjdJuPxyrEZHwmzROaglqcNJeRdpyU1/cX+d7yKQDEXfnauQ4TUJFAzXmJBgAo40ieugDGbI0AWpGciseQ2d3ykb7KVkGm5O/eqC3r/1dHGhhZyUoOnHAVm2GUPlmIy1UbhU8kHeN+lhSTYqtS/03YTmi8o8bRNmhLFF6sFIMG+PPS5gz67ZOplcLgE9Ng4NCjXRJ7l+r7ouLG2TNDegDu/O11ysN5Krz0BJChBRkQ+xFTPTbfcLPbjiQ4uMwGHd5sDu4LqZb0ahx6NaK7TWCJwn6lRNe3csEujJskepF90YtEe/0o3HNX2pEj5jYnQp/eLwEurJN+ZFhAqm2xh5rq3ovp2QB7jlAA/bJ1C6dNLQpUO+DuuHinbTv3tFnirxFkBPIpSwSfDS+PweE2Wj550Wgte3MhdSElTL9rE9/hv5rfG7ewtrPggEbNBFQTSmv043UKbVbEnqocI+G7kbaauqGFKe8Dl/p24LJghYDvKSCkqK7KjfhVCJJblleT/mbpeBVF2tdonU8dr9epYVrlVnlaOoe5dGVvVdoJwjJqwn46eRotK/hxJn/FtVlQveFU8JLj//6BVXjrTb3ssq5NxZi5zvO7tTBGVORQN9roxyr8q+TMyBqG7Xa/Mh5FfB+nmyr9PuOXuXyTFcFK6J5x+lbl86/A/pE10I000qVStvJxW+Cx9dyNEHeYvHFCjQjgjx5uX0HqMBx5ozbamF6pGqZAxI7TqXtznm5o/5yw0FnowOCDvnA6VtgalSj96G0CDhsY6kS6IOu1i+brI6QvEj1vD9fTSfDPt9t4lHpFvfe1PUErzvpcPyZMrpQTuhex1eOECKFyxbeNIeM9Lw5pX1vbDTFCqxlwa8LW+dSqKKZMtY1u/EVnmO5t480q1EoZqWRviX9wrB35rsi8eC6N4LEtKiP8uJeteZi3n7Y+tgjn9Dw4IN8vonudFWzN8ZKl92VSzBddlu00ToQbQmQNcNwHdYu6VpiWfu6oVzUl1ubJPvzx1ZkLIUmYazJwWuwlycG2o+GytBeOnxLd5B+XeNxjbcSwzG2jdIrQ2tO5kMH1XL4NxW24d+4IWDfrvuBs04XmcqIRmhIz0AURXb9InCU8pSyl1iB0Tr2YUxKe7J8bxt4Ss/2Fe8Qo5ssx8A1wVP3DOYEU8N2u3YYkl8oabS6knAXlwolyo2oWhsGicw1gzdKEg6aGYIAh1aOIEE99KdXAFkJ2Kl+Fu8JbC9pXfIIZwYMWyx7pHQQqcgvU4Kk2BFhfIikIHo3TdD/UBx72e6ldF/Q6fT9urNKVcx0GCKfn8HPrGhX+mzWRsbj2EpnHQRXVSkUPpzGBCbhWoe/yPWb7gsqk0H3YFcnxpnTCuhiCbIHecy4TkvxqpaUmnHiylpnWBYeDNZTJywjTrg2K0zK7VhFcEQyJ+onMCL+5oHTzOUaIa5TReQRKMWmzLaVDUbqxWF9xvOLHc3Nw7Bs/25dXfVeZ4pGUBASNC8T/XtvpUttoQxYEu4FPVdLpq/oHPEjXlDX8YYCcf0TATu7EM/STT5+jVXdedJNIzinTTznHtYfhKeo/Qe3duPNuPKjejpGkgcn1UD+cOLcEdRya5iUVtaCTfCZBwF4I5KiBI/XQjZFGwlYW2jTpnYu2b222ZphnqKYrX/iizWHnQYilfbJn4PobXY6V5BKKKFFSP0kbCW+GIVnUhtRAOPihGU08kYyOPsHamOKwiLR5VMGLzEM5FLLxiDRT3g3OFrACLZdFaEi7mDE61klL4uvjz7QouKWR2tNruySRECh9WlhWxIP+xLHacJF9FiQgV7huzxTszpZFHXyZz/Mpp33YbS4xS0Vqw9CwDHg0O3YKBC8OpND050BWW8TmbyTCNWA4FHsMxwrtXCtPKHWJRaiwDfscrwWo8cHkIuWMPJMlfHvO6cWSLHVj+o3Lu30pn9nBj5gLZ8QrDNlYtz203hjkyu+8aKkj88vdtnN5c22NOEgqu5NdTV8GcEXixpUAWIQiCRAaSuve7jo3zU5srHyC4v0kYPGN7IQKsoqZfG4/tVH5/FCidOr9xmeCnVTEollXa2KpL6vXKTS7OyGEXQDwm/PZfizsvkvMd6tWfI+yq5Ol+rm8Z8OhzJprTC36mV0z3O/BC5/VmmnrHYL6zrSMKbaNc3y8Hi8VY642I9Ahma+7jz9iUZwmA9Ag4f25WkopVMZK4XSKG/De1+5fu0QujhO5ao4g+0+FFjwOud8ffTWIIC4EjLxBuh+ifzK95fwsh08FCON7LWbIfKtZXaKqY4iN6vl9DOSwUM/lQXs0ETuArJeYHAIX3vwqSTeqPms7BXQzn+UBT7RnVd85s8K2xGAyGUYG9ob53NuUPBcEq6tNnSsZc1ovgnnLkkDataQ7vfcPPo1fnwKTA1IIfrzzaUdsdm0mrnlrwdcmVefpoDC+AmPNHCfo4eUAZbYCrItaCnLd3qB8W4Ctwa7xvf313rYNrdFuUK/DGelmxwfhrRbmiJYtKOF61mdE4kLhAkv7Rqo3+Z9fyxVSodfozL4pO0T3W0fV+06ALB0MHQ08/YZUc8pCmvDdSlm1/Fzz9JrCiPhzwhj/uBIcUcMj1BPWkixlC17CAuUERz6nT/jj1tSe4NbmuvZxsxGWBBnwWzJLrIUv86pgHEUjfQJzA986JqXE44Lay3wcu+wS5E/RWQAWrGBv6lwI8kNTZSihwKtE09KB9ZK8/aHyUNvo5DjG6oeC6ZEJLDdip+JnKMoFSBh3Zuh32yfD3yfVfPWvYbQ3Rs57agSsp2fU67ZU7DC4pOPrgtC8kn2R+dZdj0ScLtk1A5hY4es7/1FA/sDbCBNqXYBz//crPV7DS/PPUIInWp85ovXGSxzZ5Y4o1H+0keqmerZIApD3pqtbC/IzV13odwGY/UKvbYvKY1fa7dYH0b9K/rveyXXcwoUUOjHIy6QTXuWcgD2eYbA7u5yqbJK4e0sPgawujXGjie+aUa3iRJM3CkWb6QZMe6oPRf/IExHmyUkDtPPhjODGKpkn61cc94Gv4paKCybrsROpUD2GbN+hLYG/WgbyNT14FB6TUCsOcMxzkKADgrOOmT+MgqGOvglojEFrq8ozf5Br/1Zm2BEYVLn6vqAyy093F0F73qpzK/E05B4TE16ugSKQxizvQI9E8fQ2mdazV1t4QU2pYEqlUk22m5oIJO7FirAB5KmBH5A67q7cW+ngNKi7HTHR+N+3O5JA32hFbtpvapjJbDh7NhSJ6/kCkLXZZgB2l+IVq/RwCStJnWVG/SixQSTMDDVb3OITq78g8g0IQlPIFq/zOKwfztQoDtc0deryzndZuivKQ1ijKZmeK9zPXF0RwvYzUaa+EorclXWHoM1kDb+HwWAp35gPGUfJqqk2o7NBeht5wj3X+6atS1uMm8cIMfSR7rpfEVwnCE3cf2cGKNTKWAvBeQ7m75p1hwlQzx0KVk8kTFza1l94GYsZuScedFo/8BPQwMrFKB35qPwE2kZCOVnqX6uasTtqyQqWDaS85o3xgjCqx5TzbGK3DgVKTTKaBP41szQa02VRFlndCW+9SkYa78E/N7b7gBRTj41PsOdpfh97k/gfGnHRGYSY3yvuts7Ea+uLkFKBwQ6vO2yjuRBfCGj8BHG4SpYJynpY8Z5Kgw87kU9svSryNEo4jrY4V/QuJ+9+Ok543Og5OiviXsZGi4SENaCnAG58o0x1AXzDgcPPC8OEqzd/NG8q3EoxoTS/IeAcYVKU6+xlBFd7esklCmxY8D+La276ij/hDZj/FVQeVvDJO/6tKSS5OSCUC5Ta0/wc39+m8gk2cZS1zV5ckX5+WTdWnSLObzvI31bOTWCVg8i5ANYfcnIfcxCpJ7ZA4bB2aAaMfXjqjMkjnVsZpK5HsoWnTWjKhjuV45ts5j5gX64j0W6UH6JBtOWh6X8k6fTzg8nzox7CSz24qN7Gf/y4r892v9w8M7qyIBlZEuCm2qWFvMyYi/MKXWZb1iFlTL4g/V4J4gGWhHxGr1j4kG7P7nPn1Y+vxFQlo4tJ6FcIR7rjBnHpQPOXW4huF79gOc2yNLJgPvAAoevyh7DjV4moJiCewtEqNxRBFoss5CUXRzaFk1TwEYSRL+Ok6+2TXQshBIy1BuWhnopuUibmxM14I+NdavvEY+7ajyjMS9ytcrmZvR7EBI/K1ZGJsiUsxDK/NUneXaDatvM4F783jU9QIfYY4KgAKfP9A4kM59EVoIkyHW6SqgubDIKC3XbvC/zwDgpCd24S2jPijqCZBNMNp6wPWZIJ+fnZvzvsRXrR3gSK85yD0Y9wxQYvQji5kcPQt9BM6Lt9Xp1CsyjbooYO5sLTef+DVF5a7gTltfbeqDFfVO0hlQ8Xki01+Fxnabgt0nWf4+U3Y2NnFdv+qERSpJXja23UD3XxFLR22YtTnz7IRPwC7NDWlD/eeYrUD1FLTfk5q6AQhbETbLUevWmkjgpATk04a3430f3vpbvR24xHrfxwkR9zSRwjsMWmquKRBXQLlyYsUR0HvtOFsEnbZZ3i8DjD4aJUXMld8lHOO13CW6sJWi/9uYNa5/AxJ0sXhnBraNHDB0DZo50yW6Dl6pyauZQxCn7+sAcdp25X067rETHreUnoEFG5xFrDBvTbJi/X2VdW0RsiGvuKtHkJ2TzNA2Ifew/lc6rVJWS9dSdRs5alqwviV/tce2IQVkqioq3o7VUNqgrzGChxaK+82gjQWMrRKTW63HrY0IgJiuAWq5swcFezsGnZhw/46QJe7FYAjmkQaKpZ8gzQ1R48wWztV9aGMytgmk4jPQDit2w4NJUCzEriJxLpAsC3ONn6hNqMjFiWWxNBP/fKX57Raktn5lJdQHVvLsu1tIPRRCYz/B0cg5ORaNU0BWYgB8tLvl8eICjmGMgOoCWaF+5Shl4ujGL9rIas2m4k1ucrxSRJfGufF2UElVMXlcIT1f80GhfoZrB12rDQSje6zmyr8Y2DtCgVA2B+DGgVl4x64a3jlPCN6uXNGlA0jfsnLFhGKRsHrYUETp6ctNyal1fSGKhL0gXgds7ngvKOCOuOcEbXgCipXDSFKFs5CDbkOLxJSpX0bizkI9x6ntk924MBLFBHIG7nGV4ixRUZGUrLvvnpB+Hacsv6dZ4+Xp6X1QlEkPcwMWQ/Z9o2Ix/s12rp8L6KiMbBBzQxiUxvX1nW2EsiGbAYqinBEU6lFXj6jjpwZhyed8sB1otSGYh/J2NgiFj8j1Wq7tK/hjmQ8xtNANAIxEt86ua67nut5qdkiIo8TPEyLESe/D9MZouseDct+OB1FN457Imej5zkMtpnrAE5ibNctjWBTozO/K2DfTMztN8kxIOjiPQbolPDp2gAL3Uccy3QHV58KglDdMhGt6mp+IumZ9JWl7MptnWSiQiTS2FpUUD/Qg9lJq4b/ixudN+xNY3zpe5fCjqM2ur7ITx41kDc0gMTIAmAIbBrchNSO2tmDkyiojeL5BFy00xmWetwAw4DXVh3UveX42BBmpH9XHPAI5/LUR7uEMhadjIyuHhTBwkqZS4SDQnAK4J2Ja1gbohpleY/iTu/nm6CqQJtVDJuhDrmPiXsVURASTwFBk0jnuRsJSDWDuEwPdaXdhhAv1sTehJgFKObUsKOyRkQVtl2aWV7ZSV9oMNuLOwZ/I4gNP9AW6/EvYU0mh+B5q3fw07aH4D2VgxntXlERM+pNxBw4pRM0Ar/vY4dMofFFnEubWGoln1NJeC+mGZBI2DBloxgUbIILJcskyFh3M8Mc/ll5EJOUtw6GhUj8L3ROMYpJUzKde7GupHJU9UfZOn7x/Br/HZPY2Mri6vWiOzwcezR3w76cOoSkis/cdlR+iWAXL4HFRrlUQHyBT7v+gpL0bxpZvOGG86KDzvnyfHCnnKj5UlUxE634GFE9evhM2UO5mxM1tlIsZZ+GBYHgZPKVOUoL2SV2wv5e2PDJcgjcquKeeGPgTrx4Fm7mZFvwXlEuw/pseGQi2F6vN6shqiIUggf/9iM+g0gT6vVBMKCm21btoygs5t+LZ3ml5H6lwU63Dhsb2hhpPgX3DPGddUovA1b3qepUo5UU+2iG0gkLW0npeqCYhHi/XT+z1JriBdZGtF4zYrSUR+RRJ7/vKwzc9OIMMjXs+71WLrNIdevYjNq9tFEgXOayb3ncgpe1w/a0MLfCgKaJ+sKnZoSOyxWfhmMt7y/D11Q6WJFqAE0v2aEzNMRQhACZa8oOBKxLF6r0BbD5WfzRG/FCW/FUSv/12P/C8KLJ3+08on27d6lM20gq6XSH+vyq0m7O18ZFAwi4e4E8oE//Qy+pMoU1/SVnnWWKAzVlVSR4ECRl4g6mbz+0LDuKqr1GxOuAM9ajgsogRUFj7FSw76MZhgFEwXOwNfgeLT+ASnhm2JgFDaCQ8pWycZqjER5YeH3ZKYom6y8Evp0GoTr9YNmFyZY1zHTJM4Uj0Jy6saxRMbkTYCCYx9eZZtr1ldIeUpxWHJg1d0mxCzP9ZzjWmGHTFhnlls4F78qoKd7A3tjXK77oy3gLicNT9h6uel36OlEnf0JM/FqOoitkCNXBJY6d2Uj5qZBvdJLtX21TUVISW0bPJ5Z0CbWM7Joyr5bPeEZ0+O3KYS0G0/cGw4OBbderRexi/Cqz+uZq3hyNwgkQAx455ioJlG8v5co7McfiTW2EMl56lOoaAPYsNeGDJmU8Wq4a7Xv0OSBFzgu43wKcUDikP4RYXIsnpzxZ/FszUNyHOtuy5zBE7pmnvCNDnIPwxaKpnMGLdKIKTySLzjtav/5m7hgaLvB0EVcUj/qH3TKDxTUCubDsu4MbccfrlQlhM2cHwurlxnSwMoS2beJEzIzFUw0ebRnvfLwFnRLZvcNu/E3RZyneWf0PbC8oBnpS/i5o2Lomsei0zG8ZvqGSCUPPHe+V+SAeH6nXFwQuziZTUKapTEQezcxg2Ale9ity5Oxh6xPbQYHTmld5//W8hcXOSea1z0iZUBIXzfcGVADY9vk/JDH6Y8fp3T2z13JqSMuqxVtHqODb7+o1g364hw8EHg/TKkyqPynWCPjuIKaaEG29ONwMcUvEnqb7vO4IKSeAF7w2LzpizMRLdO4X2uoBVSkI/84W1mk8npBNeFs0a64dWJRWh9WwuFshcEFbB3P8hHlgdOPrAeJ7YWqJ1ieF1cc19lwHTt0YjEPdV9K4Y4SYcZfruK2VSqmQ362fjfUnCyFD1AoXQI2PCrBM4xcoYZ72BbQlFQ4FyjMDoGz6KR62nCGhVyCgsn3JFwcljq6kbChKpjGsbWQn3yJrxulRgaF/9sq5OUmURyOofzGfG8DWulZi5zr/xkMJGy4238DmNVCu7OxynufJGwCTA5+wb4s5rduBMstwpUHaHAFsr0F4mGyYtiR1RRcav6YUjTFlnJPIwmHMS6QTiF8cQ2EOzUoHFgXsU3PteoUcVPyL0DC5rvzknhu6cxbvCi1nx3P3I+enbjdpv/9XDuFXrcBY7ORT86MOOXRH1CMu7mvim1bsDIwpc1Gy5EfXeaSHKi517vaoivjdHoYY2YutPpyztTIYGPkGthJSOmDkJQwulsDFsckYlJlfxUzRTrrdDeaYszcgb5sH+/5xhT0ifpE6wfyNVSaNTEkIrZoNiF73CBczQ31hHtj4TVa3oKzDmNUP6sEBa2tW1B1qYZ3CPdV16Ly/HmwjCIYdTLNMcSZYMt3cOCrwu4+irbd6BTQZZZCySlz5CyY3ry2NDVS7F9G0/vxHo2IJOkrJhXJIwhdsu33b/FWRuIEHkI3MMbGYQph/bCZAVJ4jbd8/t3mjCCTD/y9UbHwxynyEntNim8RQgMyz+ybsFB14QIbKLZuBj94b1IeLoQR666pqbHYdZDX2XrH4iUe4xupoch+sp28LKThoLylRdXDbxV2JoyGIKyjgX4IjgDQKDm3LhnzKSPm2LOc5i7X/S6XsYiDjfQJGhP9yh9Hu8pRDoyhEYbvyKoQF0jOkKe/Uk+XCdAmO4su6QpIhMfOhpXJUveYAEQaUYDYe65Ms9nHrTETkM7rAg2kdcZzpCUab747pNIF9lN1Gw1Wo5Sy3n4Padu+A7Xcb5VhdgQS/DijUyoqoGHbH3rQM/dBqf6A5WQ/QJLmHY7hFbjNCvCPfJyOFow5gC0MJXejHOkH6lgSWvGiXKDamvlT6qJD2/Z2mwbpwAokegJerY3wHnhjZrZcld9jcr361oNeRc6xjQel6AwGT4XsMKG5R/ynmwhJNYz5vab/OJD5AqHSnzp1GnS1Yo16a/K09aRWHdzCktGSKJrAW+9PyydQUHB0131Sp1NlAb9L0FWdqWAanNo50MyEOBmbgMvSgvgCtxRNa6OaERPIyM1JAWhP4980KaYawI9RLV3yizxN/6C3TT2+Sq8NFnpih6QueqTTLRnz71fxsLH7cPJu+44yRe3Fwf7n/c+G027IaQVj1z1+iPr4I43SFjFRopAhO4QjOPve+AIEDxA+4HtKjFCZNXMFCwt5jHBMINKQ4ei7mnDcVOZqLAX5IThAIRKFvcXLueX114prrlgSA5POSgd/rzc741JI3MQma3lnRxjZ1zaSZCbjpv/MoCUYQSIAk2puKY2NQWOuzYXo4KVpTqJP8y5V+GYnVra5aJjo26YZTBaZJvemOSJZrNdtqHMRDbATzWgM+rixyVyTNV7wGJt75byWCC3Vfo4v2LvvDqbB5eelO+bECoDOMlxIuMgmG35cSvWRw+9fRXZIXfGGOlh7bqEE2SBygfiX+/fOjGWSIsnd0KR4X2o76V53D2AG9Gf/LWjeFRkxcWSPdocWIybcw344yzHqLiKiWODIEZYAuaZa0JEUJqkSk2jWd3ETjn7xs7GOv1C+/136qqNC0ou58eM1BbWRP4gJXTicmpBlYvKORNfNiAEy65lApoEFae5clbhxELn48f1M2mWi8gcvAjsf8ZxzbTrSUu6PuOs/0AVZxnL3nEkjLg8TBsiC3RbVgaBwo5+xZQ5etgG1rUTSscexBwWTIaEvrUo/piA4gjCFuYUKzK5CD+dtNyrFDhngmKs4d4w4dvmLJ4wviV1K0o2ZmZCsbP7aOM3XFXqdFdBomU54yVKtbmn+wOwi3NIG35YQWpjZk9PsEnsIFUdMAeZI8Ua3mqKryP5LA/JsPcuXmYxUN9ijmpJaxbaNWVnUKLQzIooeJZg+MutrWhXKCYEucK3vDPjC12IoXpfybpHWKgNsTtDjGOOWy1HBemI7yVaQDRh02/CP/XkdhfNsUGOtc05U/Vv4+l/B7O2peRDsHLOFbQkJ81kya18jyY0ARcg/h4Lh1fiS5n30Y/QXhBPelf9z0Rb/HLoOmXXeJqq4bgrlIe3ABkGn/yba+TphTdgd3u1bLZ7XkdUh/Gel9uG4bGN+H0wE0Yh3sqh6B8HQ0/TdJYmRINmyHNuGl8A9Vhm4rBl+GFRoT1btlZBsDxqSrfw40JacXqOo0AV+CyUDTeThDHmuZgxJF0MpXfq44C5bXhZqYDtR/aaetb5dy7U+NSGV5S8n4jIOo5h7jJeg5vq1nDRz6bpBGq4iLXWouaVh12SS/E7hDKhfqzmtxsSQwKf5QWzmW9sxcBRZvY2lGxrTVQ1Csy9Lph2GXCdGCbkeH7LCyR1U2Blfop0/VC0mnLcWlDKjDzHQJ7b7C8qehUYyfCkzzi3JxI4zgU6yNWXNux/eaLv0/1Fs8dNOFZuFM8IBLD9Opuu9l/MryV12z/ohl9GKusNb7XOlGGggKsTh1uT5wshlimVD/XhrWU9Mx/O4Sscl3clYThn90tjk64J9WhW5xBiy0HWkiK2aobK4duM86CZfBRDcVZ+C5brYs4pUhcA7Z/57PeMsmJMd8OP9u47dQBt8Msj4hQZlShLE5vIueyrrM5hmHotMRIuISSpcKYCaYRQfgJghNSz+hq2SoCMDUzDs0kihOty9nv4pXvUYVG8UZgfbsmWF+FO/vrePwIpvO2+Jul7dD3f/1WZjnTLN2W+e/YTwLfXuqQ9izgKSsvgC/jcxz5iutFkPxKDHU9P1amXvLAhbwRRvrx0RCqJaagJD3HkYinVi2KH2CLCtbgGURTbQ/Jj9bVn7l79vui3q49FANxE14ZD1VWWIASkoYQZg6uorf03GRCJ9jISU4NvF5dfyn0OIhck8ErwL+zw4c7Me996Y2g3hzWDRxBTTo64H2NHWc/xbMQ4Xv5H/1k0JqE1CMH6Dfjq2ulgyjorjMediSLKcKxXKc0PTgme56IgHecgJEn6w29XNOwhlRnGpopdf7zbhlbUjefO5Nv7UDfojbd6eUzs5f1WF/vSxaWROledw1FVkWuO9kepKV8rgzpchibGBlYhPlLbcVP9N/68dtXOfRWe8QlGsfDUAT2nLF2bNwiO+9jo+HnATIYJRw7DKogI5TdLJk4GcdmQb1BetPLHTAJCLpfzg73d57EjlcLPG7O8NuwU2yAwC/awXz0QPdzgygwJtovCELMyRjmdwfu4mqxrIpKtPf+7ogzzOwfPIuWLLVfdqkVo8rsydjgceU2uHhdhEkEKIqKgUtP4ecYl4E4e4Wf56WWHbcGtMj6vpM9J/QClLAKVz3p3yB/QHfyTs5bRpv+LJ9Ut8sbOtnaOqFxteowC8pUTlFZvKp0aK5PE3LGEvd/LZwY1C+iQD8p54aHiuoY79ULHfhuHQPgfiNqKZvBMcIlMP1RxOi4UUdDAt77U0rPe4APwzlP7nGyW4tWsJRULd0qlsA4qMx2X32B0ddOHlzSSkjoTMPFmQfZXj60bZSOA5n/cEMcpaZ4zz/DBDKnU7NDO3hUE1mUZ8PlBoMzOBlP8jXAHMZhOyqRd7OW10LXZLlOCIWrMNumS1nIFoFZOW3KtDbTjBAjAeeaDo8bOEVJFvl4AlKhqqRZrc8r/rj6p/E78i9hZC4THxRELYi1QSxOigO0o1V74jF4cnjXsVrL4NUIPzU81HPfvoSyidFjMphtYffx0BR7N3kXgeaUmWnELZ+gc5kNa6gUmw/399kK0hdEraxhWy2iHMKqiOkw3FeoaWNNiBlH6uklSTUhDEBcbcwX3aXoGJ81KaHRSLWEdw/LwqxW/7CsmtXShsWj+4MSNTlD9cQ1WCHcJ6hK8IIdCIZRKI5hSZcke7lgdvb/yzoBboLLoNhptwMDo7KZMotInNdmAdrCYpzOEovghNztNph1Z8PLRHznSO+GiV9p7H+LsAM/m5pI/Cz0NDMBWTJFKoUfC1lnv/Ho9E0gsz1L6Q5ht/BQDA0gNoeh1fybMpXYpkTIdF7brhos/8otNMS1tTfrjquvNPoC5Hj7QHuRbzq64EpkG4SvQs1hjaqEyoLfqKOhc1z3BP63QMTrNs3N9ZyfcJt0z+nRPnXNv3U9FL1H3T427Oi0FTMGrUewr00vDMeZhUQ5DrUPEjlP8+PUKUIeh8EXltz9VXOFCk5siLnxf2UKMvDmx2NE0LW0XeY8lcdfkcm09FA5s63SKknXMQa7XCc6XztCoj4Ld8eDLlOK/jxa3FdhgxaZyAOuuJuTspHQtZO8sGgujGoSwifSIz6GyUySZXDC+oHSI4/32VEUAq9dKu4xZfQ4o6+YFaVW0+aVacB+9eFZgQ6IfChUaetfDwIHUa0CC3toljy3pZfgfrwC7VXPmDqqkrNNZ3ipfu4k+rVJ5Hx8SUONXfGw2t2P21gCFKukSz7SD5lE3qaR2zZLNG2qau+CM+raZDYQVwsnZR2j53wUDPZHB1giBfWkTlRDNTKdpTUundGKjPxktNKcsHRPJVuQnH5W1ttZaHkCwfmT2F8vComYcX+cXimaYQeZrLVG6rr8uP/QShf3dMYT7A8F2OHxatS8v+Pqqt05oEgUZeth8He9h3LYiB1ENg7uxzDIduHX6TyDVhTzmWjMVAsw7Hq2ZjCHTbT+AUBrjx0bslQ9qePMrOwo9Dm77eBFJMN4Ew7VaVvVkGpfsUqVB+EXz9K9olTMoUr4cixNLiMkPq3qtDhMVleEPmGgNQZTm3yXW8IEfPIc4wj6mqli98X6vLSxG//eBb/bAfAlmO3o0qbctroHyrfbmSkwKgmjkGVwqP1O+1Icj1oBLrruOiyRapy8jWpg/5vA+nnKFibqCoK2izuzteszCug3oE2Z33Fz9H6soNINPq0HKRvOXlu9NEfBeDlYaJ6CDVK8rVwWzaIVTTnDnVKSZ+Az7TlzM0iL4ZsqRjEs6j3NHojxzEEDBWQ6yvvAofOd5uuzk+rNZ4MPRC7Ov6ZRKv5jVvtT/HEov5kv6rhRvYSW05Eb5MQwXlDgI6Mje5fH0uZRczuqd/HEuTyG/y2zXWRIbds8TVtAyWg0EFbJ4Ckfvm2grNwdlKfLp4cuMFSGnbBd3Cw59KdTKHCO5gpQ3itI7eFNDIrfmEur1o7n/gn3sHj2L1+PHuaSdXlszLoqlh3JJWEl+XtssEjfRw/lRT0lR1QaWvMDsjkYjHDEx9Sb1+zQOuXcezMYaTRqmfCcNifbhhSFhn5pab0yi3LExgE28mEHO1k7y+jozvb42JjG72E4QWuvG44Mll+v2JULKmHDDqHtam9GWf76ISK/gg2yxnNeHgaQsDOFDi8TmCq50scZmiDhkTKNp4aeQx8d8F1qBxlJgvNjm6dtZRjsiOb86FAoX9cePliIO6C1Sjf4X6BUryH8DFek6LfdvMwOVgUswocJwM4UdRtizfh9kyszd5BoQslUAU3fQPZc82DhVQgQ/cRFc3T/lYAY22MChlj/AsJ3dmwh5W8FN+vJVwASnCi/n9VJt9HZ+vDUtdzTh+IDQ7T3kZyZRtpNV5IJTti/waOAd5TIuYqYv6VHR3kUE2kC9xIfb+MwdAc7h+aOTUjOW+iSnJVw+XISEVeFrp/6t3saY98Dk8kVRfoBQCwokKwHJ8oYMqqIdYtt+hqEXGfql55h4E2mwDZU30L14IHNIelFudh9Xg3mgiW/f+9dd1g5Cf7ksvcC+v/7cPmeaGVEDCH2XqC7E8gHXQYioSY6VfLQrg6+fKXHGv4jZNX0PdfhZpmqBSX507P2MpN30nOh2RO2Sz57hb+3HlWGkOPTLrj50EmkNMjiDAjOYcRVQ9JAszO9vBYbARasoU11rcqHcM7/ywmo7oQu9ApJhKuFuyqkJ/SMyjGiqWCb5595HWfILiZoLpP/042nsKDgII2jO58mOpQv5J6eDqFzPj3+uBtotgW0cSk4P8t4PYNu50V0V19U0eNvYJVp95u213MWl7UBolPlLGpWzgDxVQNioH0qG2XU+9FSVi+xBNhKp6Api9e1K4BdYcXcS7P7qG8EpL03/JYccaYevt7v1dMhLdDCJIZdByKOtPOtlnZgfKbrz1TP/DCEw3Cg9eKJf1JjiFPKLJZhw9lM5Eb+V2dqu7vhMVaiR/JTy1+HscAPu3iY1EvdMoh3t/MEKMwfPexD2NyhDEEpk7+6AAoGD17CLzlCF4dgm3tshYqKEWz364bmB3gC8FUT9oqxZy9QfwjTWx4Ap1WMHLwU5V7KhgVe5jsg3LiheYqpxmrbbFGI5bG1aQwUxQoFTmck4FLvd1D9kc3GtJaORhoRr9Ekugb50nxuhodinDLiJPR7DdX7GybGQkRurgudoSZaXP51wzDzwzzmnkfZj34Om8QTGzYKFNk5bTVsK0EVLvs7+rS/F6NxMJYiVboWX8wQUxlvFWqFV/1q37NSqV0OSCiYpr4QdKUjZD7Txy44EuNQmp6JBxFmjICYXFV/8I3I6Rk8TQBlsut5TxkjNauKCWGS/T84NO7hbuYnyIewPzb6HLMOx4iNBhnEVkbVgpmPBK1VbClwYY5jQmONKnUHwbW/Im6j0E6OU97yo8HIRSjBI/x/Hv3U0JR4hmF3tYQ+fB8zIgt/n+NN1Eao9EWuDbNGgtl+zdMOaVmF5ecBWdMwKJ/s3nvqLUm7AEPw0S9sHEF1PAGvvqQWXyhty51uGxk06bnmaGMvNe4NJAjYXP0lCMy6PGUrjQ19XbILKlP28SA4E6V8WeEqJ9BzM+MtGAqooO5+OHS2VL18WyBOIIxrk9ebcoirsUwJt5yr0Q1ARUMW3ugVn2Po7xebZYG2U2Lv5NcvtmPjj2QdA8B/UzL//XYiuGf90I3Km6LQdGpmQRSV8GCuCAddKMboZ/zdBTz3vJ4Jc+YUJtZBO7SJsXwXMLBranyRE7Co5aEFN+OQ/9mOhODFbAwpmL/zvFQkK6VlY5gOdxfsSmG4QtzxqlqIkCo8knhfo5nbsnryY8T1iWc8wpFByYqXKoES/TjCd7iNvL7CphguZ4JxjIeGprfUNYhuEG1wM6r2SFsVHb8vXKIWpvvFNSg3ciSlQ6CeO8ztW5k1VkHoFhLtmaGam2sdwzCMhoCOtPsNP7nvybY7re+CFifI8sH+hC0g9mwM8okQgWP3jGe+m4kNkR1dBB8V4cmEjwugIBWUo8aKJwNFQBOVdrQ6xq8cbiiRdf1juQKEINKhlNbea3wDPR0H9nKGMDF+xvPVZU0PDJE0Opl8WFEbvEfN0ioYdDuGjQutLrbOlacJLxCnrFLMVA8jguDD91G0MDlk5l6E6TUjyNyX8iFNoWh3LmzofKmLB7eOYHJczpWk6O/p5hhhmu1Oe4WM8T9Cb2CFYr0w3STTH+PJfigMOUZRWZEXOzNRBIKQq1h2bkTFOKJlXHMtacdFucOhdAwxKVYb+itCVIa8IESEZPPK2h1Tanmr84QZUn2WZnPVmmI6ezH+35HurcfFznWrhDT8SV6l82fqXaXIBSwIsLVF0t+69aoYw8OpAQ1WduVhUqEMaoF/Gj6+HpU/NJ0qsEYJLuKRbj1SVY0oUM/jB1bksbqlAx1fh0j/v9RVtJZOmuG7xLekBMguRKp0XxwogD8ywqfEPMGjxCJ7QXJOMOiNPMskEIaN78lEs7pxJjN8pLiNrTA9/okaYO6xIiws34GFCITypXNJEm7cIVw+Kt75dbX+7ehmsMjQhXaPI8AlnF7zMjDH9sB4vge4y3Vy/w1EHwyivWoPeUBKSQo1p2rf29bGViY+5at4b/nr8a+egARZE2/oFRQVr2aPnWqkUJhar2bv7zJsqXyfhcruD0wWZbg2PCRWdBNBp+sXxfB5fbCWA0ZjouXTm1gjOXOcahaPMQWzPb8OLWBx4rpdAUNsxrjPcC3o92ag62fg2syf46DQU3JBKREnaY/P4VAVDD/VEmAy2293NFyuNA3pQFYTvyfRpuJCbhDfTzPpNdmLiTgm70XWLiyiV8cSkGmWsajb2fn5jwUrOnA3YHX5o3/bicf+ur9KdOO2xU/xqiuhzGeGRyLq4JVmEuvw81PE5YfPJ8g0Oi9ZYt/b0zHYhqgYf/iC22h5by57XktlksWIhjDUkPcvmfRGD3UD+hdASVueCGugsvx/dxnHdXJXQptxqXuHAPO0cfIxtOcWflbNDLjNbXo0pDf3B4UrrWoVwXmxNdGxkKR1+n/yjDEI0REqnqBuYi03/LkM9vHIUfIpQX6+6TMprjZJoRb7r/hmgZkd8ALcUo1Oj/iif8ZTtK20OCPkxLohNlnG+hk+tOu51rTrxganoMqRHFCaS+dYwRwnK9Vc4mKd7vbW7DCSRPbwohH9ipUrig6b8X8f/L4kgvh18nyN4Z+mwi51AizAMQuYeF8h0w7I2SDpxJj84Fj3gVgLMH+SX9+b5/0eJSF94L6TYH4vY6UNNW2L+06j+adDkLj5g+QLvVvTLte6nBNbjYuALMjZVRUOZ3jdAaApw8+7h0lkRd86qa7T/wP/0zD7N8pk/GLZadnPAud5opLZNnXeIJQ0em9DgDjJnPegZBdnHLghAPbbIt1D6VUCC1bhjaMSwdoNZZO1VTdhTCVBPBT8FwLsYu619IFjusSM0DzT1VnCjOVWW6mLigoNDu2Q6Td3DoBCkv6dlvavl8NBoWypObpSUqQtp80tTRBePUYBKKTjZX8FDHrXrzumCRCnJfshqFX5G+nt5VJubhdIer43w3FZAEPVpmc4dwh8q8t+x2ve9tbSePbJ7hP1b+FKgIW1p8D9jn8pkK5nia9FZjVL6oCRvTwNgkEaaVRvSoy01ANSOjgP30YhgWlzSkEldZph0+1C1jOcIo3mmbnEV3BO6byK7kSMXp4KOkmvr5c8lVNhpIJp6RiuhVF74nc/WGP9vF53FV0Ta2fuaX0PDxeH0oxvlT55zS6G+cBSZE2NVGk4tEwqB4Sr95JYwh+dN0Q8TsS3GmuJAi53IsIv8pQHK1ENDRH9HcdM2qDGte1MaVI7BkG5cIyBPZt5FGnTXMFbVZUb64G3dZPsOu31X6GSvVBCTAy+9Y0ac7OzRyJg91r3zLRAcW6ZS5h346uHUqdZOC8yZh0ZuQiNrJ8CSbxi5Qghmz4ei82K+QaLjzU4xnNgfriILaYl5vdvEBDeTKgeNL+V5SuQwC2HaeXhlqr8WUTeNWj5BaNIopX91F/JEfq2hoU+jxYUWFA9DFMSKKiKcgGwFpRb3av155Y3vHOMDQ5XYEKtCHCCrGXpMtffQaSBOOqLPO5MeY4gGmgv7ClNMQRjlnkz2aqWfxJWVdtC8INh1fCbzhqFwQsya/tHWmRfsFaC5Rxiq2K98TTp3TRIRgNa/OYUT6M3IX4eUQ5D1NiZnFclqGbJHzsb8tQCBUAa8J8kOKP9e61YDGk+UXq84D5Opd4prBMK8Uk0nKAY+/wdVI0DKQ0KO/8jEUc1p1RAMU0mnGabb9Eluq+9ezK2VM2/8IfDbuvOAgAlOcZdRbZ9fyLxBJjwBvCaLPEhQxjrJD5+3I2ZuGuQjsLok+o5UBZSh+n0+L0d9z34iH/oa9wxBB2YODOOAl6jFMthBA5Z4UcFR4WXExVH9Oid9pDGaIAjHRP1RIEy3QwkKB34g31hXE0c6SZElAJbW9kTC9F8NORypKUNZR69JN/+4Z+Sicj7Z3pbOuq7uFGmLTMfNMj5I942sMcggTkp44iX3yfUVJDzev9KBGWSgNnsNPD0GkDrLJqnQZtZ7XZvGLrOfizXkEldcyyXdmoZaYvbC3QHSZo3PgG/oVuQrdLH5nASMf+pjdAw9lAjNVJEdzjhIUnjWD0wf6JWomHjPqOGgk+8dASdD9FkyCCcNUuLFrQ/KdpR7HINBxVtj3O5w/4wAEt0QwCMUFQP92GEnsiKNNX/ZQfSkOtcojNIOKqAPrFwbgCJeciGBdv/rn02YVAx2Xqzswtr+bPmiGrYlTNAETMyICiznLJIZLKCurSZpDjP8YQwvx70NnCIpypkVruqQ5YEsjiZS5Pwm3WBzIJ8WgMNPyfDf35UhBlBzqyM9YWYpgDfoDdOREnV7WfrGfb/vfRToWMJZDW4mEG+vEX6/4xm81VvnMrZtKvrMtdUXTKFIO93kYEFI+IaTiaR4sKM+vmEKHybHeE1LRrFwBc6Jdjb3JLbpt8ShOj/5y8wt3m7gft0BD+f+7aQG35nwDz7gwuEWXOqWC5LZvgB4a2dMKZZi786W8/wX7/OwUWs7mddm2CfU6mtHFRzll2CSb88SDCh2yQ2yydrcBxBwFg9FO+mYcYLHpFTqaEwfla3U5LZfKn8dR6LVXphP9UoJE9MWD+tQo4CtXqibOQy7rs1jX2x7fQIAPsJp+BVSReDAOQNbXPl6brNhc3mfndOebpEeSStjUQmNVG7Z3DLiuaLQss+LidrE/5cpwHAROrtU6ejPmAtijSW5GvlXokBS+jowO68+r4n8QrCQeKfMgoD+hUhUy0x5r/ght7LZtb8cpN/mjfmXX0qQ+tWXsLQuh3wwgc2DKO/x7qKLnIgLV8kHE8NpF4rXTU1d+CGXYOYyrPpyieCn1Lj6ZqGWIYbMDDs4RPu4vrx1Z7CFumhMPCjQ1fT00xpGUxYdEJE/4OroBqZdaUgRpwvCW425mWXjeg7mnqyJ5+mLjuvlyS0FnAwjKljEz/3MNncubtq0zOtsLaxQq8qjwYL2jQ+YLYOkDFm/xRA459GYMfyOhuCKxzox+gNhNGtXGcno8V+qKooQejiL+HamAUWY0q/6nW/UMKcdAzFo55PvmTJilhlyxD/y8WzyCDzui9KheecnR9e4BQ9YKAKhYG0xZu59J56/ji88E+wvVA1E10YKHWnA3dXZa12txiz7YIfgpyzzt2LK96pq6/DP/sO8DDNOotqd13rCIQT2hSW5zV+tC6Qvwl7eRmSFk2hQXYdMRqgSldWPREvQUrDm3bV6Gsazl5KE79SwW0gb8oHcqzj/e5jhcOHx9PM1KYOUMqjiLXmRatLENjWFBFJZ0PoMPI8J+Ce2SsI4iHGo9/wqMlu9/8Y0Jyjj+45+RJ/GBM2SvwpbPOtK0Y1K3C2AXBAkPZYjb2u6lNzyrohXjMoGcd3a2yfnKsrUPY34V0VbiecIVtU6rJno3SGKM5SGcztVgWPXEYtQ7GTcAuiMAAp+QRjO76RD8KZovz94qbFaHtD26oEnxfg5YXoGg0f2KRXcwfz/wiVnAC2yhYYtVbLcI1VR+3r1U2NCRm4KcXewjhFUWnhI5MbEyPrrNGamTk6zgS61b85V5tbeaEx2WxwSkRLnNg1QDKd6tMTVFx0GRB2MWtH6wx9XProVrWzuXn+GIj6U9kr9Fg0rou+gCbhrFTESAPXlLEBRWnDIFSAKsCyqBrjRSoJebG5waTBbZg2QwOkL44IsOEU29bd7DYK7EPty+UilErFSSyrRLcOaC+vOTcCYyx9lWYjDhadK3qaxod8268h0znFmc950zKjrQaGlp9WaICOgPUMz9EuO9KhQ+n/ZwQQfIvlxAmK645EdP6KOX24BwrxOaGkLOtsifIL3xcdcUddE3bsll6UwXyA72MEkDSVGi7HH7yDsFioJ/PVeeOpufTMJyw3d+BVvrG46BN4WE1C79YIml+a1CsRCsgnlh/j/o/OaUGnpHkkoPwbECpbXfG1pDwzEHYuq4k3ZlNJdyWS5BNPhV0bOukl5fY61zYqyiPZldJd/EFBeh4dnojBeT2WUBIuiqVc57T2tucqRLpYSJL1kz0ZOpa8Kipu6YckNt415LlqDZ4RSOFXAdOZpebB4Qwpc6ZK0oXwD34Mi6+oZ49V7ONe96vFsMYoCsaH/ahSJ5DDHntxMNlJnW1VK+XoLhGh//TVMEFp/fQUMcUmfXHBMxM+uZ1XfLAk6g6V8Geh5rm7C5/tdnOwkSM7No8OvB8QBmQGayJFdbL6Azys3TdstbRietOEuZj5yDWIDVYEFJ0ddgZ3LrP/WjZyTxr8dqvWSXA6V2D3FY85TdOUePGjWjLm1WBeCcAlwXGV81N+qiIWOzCj09oWD36r1r7B6Af6tTwSL3Vi5bU2NHkYKTsvQsED77Oc90+W6l+4gz068dhuFE62thNyURjcSi8sdZSCcZnZadE7zACf5ESyUI8O1rFolz6FwCJB7oRdzyIZfN9UwlhGGfWVAKPtmlT3TvzC6digJiMBvHiJ05/M7ZDgcVSgj6mK8AUD/5m098Q0gck/Tk2H5CYO7QbpMcAAnxFQKyMO5xe32DJWWT8jNQe+wasocRUHJyrNtku9LAYmJhNt9Vh0e8cIYO7LV7bE1pi3UWKQfTfh+R1VuUcIMrVPyjaIbUbzD8MmDw+XuCAh+63Lm7bL9iFMAEFovk4t/wiM29Xqe9rd9mN+W2mHlyqTZ5YsMEZ5XrCoYuAZSblxUH1MvUF3KiOelHHFyWGJikc+IjW3Ik3x9nJ8JFPixAY/wSx47BJ3yAPv1faJGaSAhOKv/sRFCBn8NZg4odO7rdOGzXwkso/t5qI86k531BH9GfhR+AEoq8iuXY61HIHyHra8Q4vzCrnoWkOEuJa34oTj0ehYIf0QIbiIHiI7Jxz2a5Ns0p57iRVn8FW5Mti80BpQDUJms7A4LKyP7Ls6JFGbLV4p5JuBwIOVyP7yVc2G/Kzqotx7rmyDE/vzyc2mj0eRqAUcjY0G1Viaql7Ry1gsxoir+Vo6xIMZI7mi3xHQjH6KAb4VK+mbPMAPSSDTQ3P45jn/6h0DnX3hoOGRtjK+r0T0Tgnt8cS39MgbH/HPmJxeUgNZXljzva/0rOuzOOTtJg48FoNplQwh5jdWQMQuYmk/ErZ6EeTTHBXf5pOcTaNuymn2ufltIcMcsGf2QPdhdwNfWQBkgc3wOak1mLoMGQW60eXHElPy6vxf9FSniburYqHXnRM1IavzXJGHT7Ae0EJ++IYN3kBUvoZlX87o+YdOSmHhMpViUgDclKmpIx/GNGRfGVdMAQoarYBYu7a899z+ziyDORh8gaxrc/NwcUhxfWBjNzVDChsavLXkoHZYXc+LTllgTtWHHy+RFnt76na8V5WTPC6Tm0oAD7r9pAjJbp+LcpYXu+yK8dB90k44rW13oN6RJzIf1Zl+YH9xd/eZyYTOvOMTF1Fcso8XmV8X+lPbuhP0puhihDO71XoAHSYxkm6MhuhaQiXYutdVYpXsl3wKNTIYXXj/ep4eNjxsezsXl6YRqOgaC2UNMngZN3CHXvUerV27Q/6NNl2Y/cQnPaX1XSvezyxn+40fNbzI5dAdxkJ4MpN9qIdoqLTSPiVARC7PUwP4YzClPLuDD2EN8t/+FYKcJF6u02vYzBn2LOCrD9P81BTNgi7EuAs6mBmn9CDWXJL+EPZMFZTidIJtx3re47s4pZ63f0Qko5jSVgbK6nz4lTQAkkHEp5R1edb+zRCPftw4MptT6NhHX4ok6C6IB79x/9t0tzQuGd5Q85O411jFMeYm/e/ttRX0GWpjpjR0qLqX9mhcm7Rd9UEiD0Ve01p+aCpgs2pHD2Y2on7nmsAado6gfwVgEnbMLFBIYjvVYzvfYhmRLGFfAKsR6Z8RfbZaXtC2xWcAg1bppOpDotlJZd1naLjRj67dIGb2L5n87p131CWNRE8sgjTibfxRfEs73h1tI3E8hMFZaF4DJYzUHJoRkORpKJmjVxpm2uCy4p5NAB4fLLfFex44E+0cJ7dRJn2ks7+DtPjFUpAt0vFSyLJhILUBXquI3xB5YKpcE76F9rJghQK4R/wM2XcrTHeCzoHfvprR8ZLxjVCMHtp9Sr7t8Gw9hFiGZpCICcqFMw7OPuRAzzRwTQbDkH5Y5+ey3idWaJgOPYjXuziq+ytUus0Myv75OrUE7Z1/z9dDcGVOjrXmQ2QLpZwfIhPIPC26pgZnVrHCt07lFKao1D0kfgwLL0qn2YMxzR/QiiLtaHoxm5bvoFjeZWlKcFmnLVkvAkpNYpKQs/Y5g/SxMNwSYEmyC64JumXJINqDa/CWz9hGyBobOukmPXkL6W1+TKm9u3BBj8AsounnhdCQM1IbbRYmwBsGWTIm+rMxn9cHQw30st9YhJWcSLlVltWZtSsguHPYfSC/COUthLASQXh42eDFM+mVIRPLQkVhNoJnyebHFIUoojvLAN/z75A9+FCjEBH8MnKweKsjV+jWo+tGYMBreWKUKxdBfzdOLiGY8LEJNfiu3j6E5Jd/gG6uVSGhPE9D5Zp4CZcwWtRLlriEtLLC3OOY/TY/fAcxkXWfaiS2998wJLIzW9Yl0ZeeiCMY/nTrVQaHbC4fGsNXzYciUUMvBYa36Ow+EMceAoCEOQY1QODyRz37v1ODTaK2OgogBlATGOI5/99BQ3HjTedqLzG4+yyPgjegFetu5KMUcernKeaoH34fBF0XrhJCLFGoOPC+Qphf+KeMqYzzDmhNnJBCPj+PjoHnV8QwkpSaGpa+gF7weulECEaiOpg/BIlQHc+d3Pk3x85ndnSv5rvobnyuYl4Vo3MuIsGJwkuXDyVMRSZYGNq4/XVgET5t0sFCsMyJpntGLhCuoM02hZWIuVlJQI6qZQFMt3w363wbr7T1R13YtgXep66ucqL2dvum+3tg4rZch/gadzXSOZCzvmbiJACO8sj/sva2tIoc0cqLjcgbQ3bCO9V3zX3isbCHBgpYHxVkdgAQcXr4KC8LKJBJeba7OiY25uD9vtn3yrmI9jvqVZ/sRZI2fCzAlcQ2CIeT+5oUTwsMcFw9M1Xmqc3XDOmDnqXZHDnJLtaRdzD7+8ZIyw1UdU0a91CcqK3yWXYVhpC8FN8igxXvPtdu3umXBgHvGjATSQwN1R56upzpfF5ecUgO/UILJTokDVQCeVwA9bqVPuWnQsreMtZIGSuvnYRb+P9FW2qfc66G4G5HB+mFQ50RLuqf4GHD0ReDXY36Gow74UfGzGzNzXWIXYeWWSudL/OlJwo/Ub+l7xe50M2LYL9dyf9C688KGLQrc5X4bjWazycGfr3TC20kiJSeWdD92AoeIXUhcojXqa4QfiSu1M84PcUYO3ANohG7po55JWiPKHcgtSjn2UB1zFVgLSRSVdWRMObVlMG5/PWqWo+9dywxSmVI4hlmVYta9Gc1+4PM4CdPT+RLhPJXv5vghkCTpXmjJrV9XcUYj2l2Dup0OTkA0j/z3GbuRB8NDAr0UwWPjuqAVo+lgH/MvJ7FFb+w9wR98ZoVfdhrdXXPH+tBsJ5MAzIZBbV7PAphDo6wIjroAF7cMI4KuC0iDfPO7uYwi8mBBkqNb3VDKz8X+KOwjpmO23QgnKmsIU2wLA2YH3hGDbPF4q5b8bHjommY607xUF5JtdGtBfxEj7AYyJcqtAYItLkZEdG0MuJ48dLOZ78hdisdpf6q3zXdi5UENdm9FoIzHfOO4XInUYG/JEJzK3oEi1/CbhKiw5cykHsscioQsJFK9pBEIXdQZOrOIezXQITt3TkW2L3CzvKG2ZvUcBh7jGeO2V8AW/FRme5gU7Yno5UOHmPEBNQ3r+bXSqMN27GmBUebBpae6xFJ7Yx87K4uIjHUSHn3JMLKjbuCwa6L5lhelkJmIE0kUNX1mC7XK12x+S4UyVuxq04r6/rofWyramv1KHhA+xm2nCxoFrKSlt3aK9k/w/z/sFkfCJcUidDxg/w8fOeqiDwSwQSXFiS0ypfy2xjGXdFsLMtgcYap7+IgMhAZVZqYspVaiaAGR0Gmspg6Nzgdc8/A1ZopZnHgrAaAByuXW1Qni5fEfc3WRrc0khokg+Xuf7r2aaBGto2l7sfhPaLqoyQ/rYk4YdYP3TDPRmUpdzPqUQZ7hUaK1O3innAXguL1zqq1k6Fsds+7YPUOLMAeVPu6/MVqrztuTn86/05OXH/2Asaot4AvI3oYeFxUV3CvO9AU5ELtpCO1jQptJSWhPB2S0PpUbWan2IGsDnDpQacMfIJnkEvhGGpkiB76weB8LbCxFmaV3fQRaniugTRnnY1lusIqoZCbLOZmW8wL1yUh1SZY48RuaX551kC7h/sBi7oEOyERpiWSF9MHXaNFVOSfS1HvHbFdC7yLhMpldnE9Zmo94ZVkzGXp3TERpL1VpSrhVtJ+S+MRQ3Erg5IBoGtPk2GLEKjiW9RLl98efiVunpi8d9U2x3ZAfribDZFJaLb8TMEw8BTqS6SUFPHvYMVFWNHsuShgcqa0dCmWvT1ZtaBW9i174HFi+wRfufJtuEG6koEdI/brdowrsaME+FeyRCoh/PETXXYHY5zHpBXl600vnO0cVhRRjR356i0jox93aPh5sRG22Dwy9ZZUrYnejVtIsB7UEakDTNAjHxYtDkn5PXHzooErRA5dGs4pRcW9MuPZn/lXquuKhfeXCHR9VCqtH1NdR4N9Y9t171RIZTrMQLdZC3K5j6aMxNAcYFKhigR4xwoT4JVpytvGw4sSQveXgqErHfWeVyIxjoyz3gzUMP519RPn4AXTAE/a0oL5hj5+XyJywO83OGG35sLSAK+fwrJ4mPbFgnMfL/bTKIHmW6fefnLEVftb3XGtFCnGpbcFPfai86b9St7/9wh9Wjz/cqGHr+LhSIsoXuVPZiiqnzMKd2N9pM47vGMwmyNhpqJirU9wBSZLWK0BJCAIzmKUDXoQqcbtmpLfv4GPjDGmxGnQ7B4LIUqgqK0UKxkvlhRg7OfPRUa2NM0otdFz3AzZJQHD4WVz5H0fkaJDZIIduzsmgVJ7+ISHzRGbnATOu9yDbF7kQA8REzxStHVPnyk8Tii9txFIPOnOgd+deN7KXgoqW25ooacxIBzkn+B2e/5ZE14U4yrDeq6Et4VNApkdPHgeO1a/tfwPZtIHLIWEu5t2kwQbd/sn8Xx/oafzltKykRo51kjqsx0elTa+rFuHBZLiJZe9Mj2zwr2oT1ghv1cUeEEn3Bl3b/ivPKrkdSyg7qqzIYiMKhs66VJhj0z1tOj51Ab02wSsIbMjEpE1rPVWszk5uenuQJSrBOrFKENkMJkcKLYWhDmW6ncnGJaq4wCxGwpbE0XB+JglSJQ24HnGNC0Xfhq6lgw2E1rUss/Mdf9rTayYRHrvOOtZgOerebNffsMhCmyc2nHNNUQbAKh4zrYE18HXrmf4sVfBgCsIogcDXCK0ANvS1yKLTYr0QGke38j8FQLGpMJ22mgr57LxXRipMqKVwOycNu8oJyThOSmkytbmPq5Y7XRdMafB7dyIT2A2ERJqUDmIxV591nRQhnKSakmzRbR4wXtWhwITbb/yMSqVbbRG37mA9N2PI0jDtwOA8XNDGNmJNCvDsoc5GFACdWAuN7Mlvitm3EAK8QJYXHgZXdh6HN6NFUjdR2KV+SgdrlX3PWzxi9rENVHErGHanWC/ti9DJPb9iPg6PMh+A2Zc55ZmpO05qKlVxmmzAIT2tHNwEe16AgzGLXtImYkktqHndcuxUkmh1kUoWJkftGQ6r9Jy1y9FyFnl+xrp2M+MBeasT3Y2lIqjGJy4JwyRMvlvrnGkwna+pS2jO5fyijbO5LiuPnVnBTGlCFW7zzLrc9ISRlLQwW8JV9UNW+FWI3sNcWEYpkMK9xspJsflC8hHl75RhNIBpApbdJ+7EU3DtXxPbxKAZgetzcdCp5U1g9KPCUFdNoDRRPgZXEK2iCFkMSQia3NZLtGGDU5gPpTm/nkoFwtmCuPNt1vvdUzLcbq2TTszY7WqIRjecY8XGAL6FJXODrleuAMVGPJszmdYUnw844oJu+dAQeXpBslwBeK/WPtfVc0PzXKHb6g0Z0qQkJuRKgz9sXuRmq+jt7MQ+M7TbGNBFEg9XW+1fNVbhMGdVQ6y/UEDbwLL5oFyqseVUjXgyrI8TCYIl6gq5ktrQ7y81SzehydfOHPjQMyibfB80ty7+AmFhsdNI6vf9Vc6YJkYkb/2kGMrJoe3w62KR8ah00nwUpejLiP1Q51DPwdluw549k9mdQP44BX6cGV+5xU7peJtc+oie/k7IhO0I6qaXG6m+ajHt9USnKIbwOAr2Dq6jsvyXPu/pSCDEJFuoLFjZF8qOGieDc8Bu+chNUlOYeBCvRqNsaevEVj0Pl5bd5nCNsLszY8dZUEfDnob4Nz/7psPC3s9C7vOZ2CskUZftlEvKwxurP/EZBP1JqZRSrewdhjAKj7RYGLPXcgXOY5KbPi2uBnIkkoxTnu1LBzIT+HIeEy/j3Ad0+JePYwsQ/6NDx+keP/J3/+GsLXEGmY9xgHeyzZohn5Ode496zhDtAFawkM2V5nTvs25h628RZWyOLYC/LZki9HIZoejeRc76GnDnQiMBZWMgGu9pukUl6hHNry47+RR2AauEOuzhC9k+V/3tTsTAJiIsMYq7mkh9LvbwngW/2Xz3lOLPRdCYZf74Q7GVZJTESXnALhYHCrKNoOVv+z32WXgOIt9IMCAwco9qQAW+O5ZIdJS5q0zpN52+MFPM5DmGcDifoKpn2mqfjZJn7CBLxeQM7in4kZwDrhkxyUytNRDIx9o+aDApokWTOYXEswPGKRtYIhWnWaE/M3hxVL57wMo1ftiX03xUXW3BxddItBDtrwH1ejnnmYtuijIkTaHBMqnZ+vbZRgVbLIAoQ0spRbRnLKTt8G8RPbxvVcr0FMsPypH5t1XfyE0fvzIR2Rf1Ki3MHp/d97tHZ5iqZGjD1Qda039blWDkldGOkdCQk3yOU8xE/N7ZudQfQWz6DaRUoPhsXEHRbgkQYsQ9bJWptJQbEVP2F3LK9fY1hkESQRuCx0YmqzHe/OfqzhE6bvCPPhDKKJmFqiCs7mXgPYGmar5LGtH2a8RN26T17SQsbFWvVdEYc+ZLMCCl+e+kfLznUkq4CCtx/DTaYvuUrxDkAGcLKL/++y77i89FlX7t5+ZtzrWJpZSxgH8VV/lJP9gXpPoc10vQur591oyejJKIg26kVcOWypEbtv1dzr0UOLL2P+XR/C6KxzEE++JdXNe/uUrJQn/mTGoZCoamAD2gWAJGl8BcHWzdYLMzu6aSV4xcuJQ78uteAes7EneDGgrreoJyVUiOSPC3CJP56i06is54gdTmLz700UbOrn4GYHRtgKS/+9UhOp6tCDn3d2FYlGGrDlfGpYq37jczqHOQcUOwaxkkHXX2VDL0qfej6jUSUKPlImpGRAF96ilyKD6Cs5yXmDy34tNaquVamOHovW71W4kcCLwsbkt8+6nIjlrb80EewU6cxXlqMnKA2Xm/H0DH6SibTSiKabXTC+V9o8HeB8ThN0b6sOCsqIa9W7uIYn0ZyWTON0AXZ4nWuEwJSoD4fpP0fjJkW1pnvJZMWClXwfUFW5z49X059agrrT4QVaEUci4nSEusPuL67ICFVZfXNMy5SYIY0OsxD6Lg8wxSu5RfjXuKegCUiCoIZWv80Pw5cT9yaPPkOtiHAcbnRAo7SV/A0SigvXsab6kf3bWp0eHxQLtbfOylEvQ4XlpppAxtsZHGtqrQ1QFAsrS8AlAAMxOvwL8e9vgxm6Jhd39FzSA8ZUgg4q17h/IZDAMwSsRPYDssnlMH5H4lRWBmZPnCwB/7xgb0fN3PFTXe2A6/YoCF86InxxO7xeaM0ZjGl1GjESJhu3AfptLVk7Y46+qT32Zasfxmkty7MJ7tV6xkUpASTUJYQjUn9+Uf8U3L7bKUVi/15ufqEpKhbP3rh3xjajhMhCI9tDaYDKPJe5f5aRxNyP2XcQhW2HT+ehm1DNWjf66n4HzurD02XK7I0N8qc8E3fSi8YRP9VOjwDYYKCwDYKyOc/3C1PXd0JiBmPDiqICaRGNzVGG9oFi0z0CjYRBPnmR+REnffLQZ+31xzeoummTJjwPYMz9lN+7D54qwvjJ0aoK3FWkc0rCYp/rG41He+Y4D0tsybMWLfMbZV+qkjemu4QoFNkevrQT3hzn7X+ZIM1XkbcqgeoSr7hWOZ+vN7b/azP9OAn6No/SixV80ulM7pN5syVcz0szCA+W8lwZsZD8sa6/1DYUHhADOMCst9qNl3tu/aE8ZP4AwG3+0n7TjjkX0BXtFl6QEepX2QMdIqiOIru7YXijVr9P9LiyvSNQvJaJ60U5y67U5tQpKWKktPlOdsX3SmGOS9JNF8WyNlE6RxWae5FFGPdbdbpNRv+yKChOwEcYf+/QPZG7WvIG82Eeb2b31SRJ8CLE5/7l0kp4df1o5NuhgyxhaCzV0V4dvwGgqLAyl9kFWNYS1Bky+OVm3QJI0DZcqUv3XzB+7Mmug8l7IAN/iPIFDuq82eHFFTMscmCY4mQ5lWlNsJivb2VHN22FZYVgr84EQu/L4Vq0qUv2ftDxu9mxs21tbZITBu5fPribOVUWBqQJcC1sb361GhyK/A6rD7LKHrPdiubr0xx5scRgwaafWe56SluxAWbXALpot/bYSjAQeyo150SGUegJAhTIANmRdd6wx4HlBXJ5mBBn5/VLWDNfj1Hg14EZWZWLmwRrgZphxLxoyzpCLppbTr6afnrL5zhqFRE65JgimKlvA3DCHUpZBU0fJvDBMFMHgy5YpLs9HJXl0Psx4q//WxQxGNlCWTamwQZ8rma3zgJ7Wj2U1sVBo7Pdlk9GitgrlI9LGip5ZLsHZwLdOc550UU9PAp+iHyjUdpp971sVcC6SVQFcpnGQAORxzqVQUBe75wCsQnJHyc+P9YxViEWRerOpcFY2L+Bh64bsRBild0a0+g98tiCYfe7Lac9fpmXnZnCiSkoOjS+KTN+0bkLL4a1/Q0SzOqxJYBrvYFjFfsma2Gm3WCo98wXgToPGNCUalVvxx+LwjhEBnlVBkz3R7OKqrz6CkMmk7X3fHWPKrL909qejNBhuCA1mM0Ycheox27EcLAa6RadPmk6TAbBjJr4S6BXrqN5fwtnBfIy3qQvwTo4O9GfI65w1a/suhmpzwIUdZ9AZDuPS+3n4MANEI8tJVY7q5S/QjugDbzXQ33ET/tYBUAvZujYH9WmD1+N3iyOYUyN70C1qA8tYfGSatKJGJWwIM8/XNkF3EtLZPSaf+MCWfFP6lXBtZuw1DSgR8U33z/BbYNPmJWgTw2JsI+tjaCHxiOT2jLRKPU+k6yWq2+j97nHa15spyD5Z0JX+fKg8McjBBBVUuDs/ikvWPjf8cLL5f68yJ0A2D0RjBNWQVHwypMNz0MYYzch7GHGF+Yz9jjoqrEAJzX8Jr59lorsZSXkMlZaVgyLvyjpeW0b1f/mE3+LEWGIMONrqUcjke3K6HjOjZhyhcNzqahXV5cxJypBgPhkgCvJIj1xLkc9wEr3vLu2RZ3agtxkLrKlw8ipRet6fVr/wlfyTaJhvlP8ky0qMQXdgOrGfKgl9RJRlWzCSMcjmkHMcqA/Yi2my13u4iPSDkGNh/si0ziOAl5LtNh8nKFMHW/t75awjeAEx3qi5GF5oOK5EaKZxvXXgCjVt/w7mntshb1oHk/dqXJh7+FTRew7mzjLei/GtigYP7FYvN3RyiNO2efVNEm3a88OHrP7uTOSgg2W4oh6nQ9Xzejb9RAov0C/QYnjlE8wRsFrXm2Ix769dt9GwZUust8c/l/DL17Oq28SsOmm9PAD7V4IWYg2W57oeGFdNXJId1Aq4PvE4xBPjgWbJdpcakRfRG1NrEW9U0zIvoAU6tQ7KZAwUVI/hzVDqIPyXTkpV8OxaIOBCsw5JqdLTwsUnuAB1R1/jnCOwA2yORcTtoC5DrpzcsuTlgyn2Z3ZedNAXYCJerb16JB59+w4PtgEse1ZFClfhRM8lpSb3cz5vuX8SVXkjvX5v3w1A+rFJH0JpHSybdaI7Xk+mKw0f4BCwne7t6YwSqhkCXCWUoAjQapm/By/Q4PKtapSni5vbeeWSYXVAHknKQmE0Tr5F9VSuIx2sVGMvLpmdCwjIIHQ72t8WTe26rArv336guiH3vkRzRH5k/8ZLTRfF595n9MHUXurv7XV9LZ+Op+a+RdEZCgqX0hVdp6kFdl8aQsoE+a0nCdShZ4LUY0o8mPvK8CeAIGxAg2qHQIUL+jA2qZofDTj4wNZ5hSVECq951zv+7RB6VcxEIYQw4vAoXqgtBPc1BH2kf3o/Zg11k47qh9OIw/+rkSaRxZoTe6tiN17aYmboU928dkeyC7qGSiPR0HZ/9JmKOEd06bB9Xq/FxUgIwC69yQcgu98SSgxCEhAQ9faOrP8r7yoCBYei3ZjtILBXhJD8I0nhBgOSimelAUwaC91OxfG3w3J631DFtzGr605y96i9FWWgoAIb8Pc/sfzFE6HKmk8BtPtyjxvxuRoD53BQqhI0Me6Xt96sEwXiRjYKQmyOU9v8aHBTP96GQuUUBpL0FXwYvZxqn4n6WNNLJfZK4mcvzxslH3hK9Ui7uPCPGpSw3k+oPD24RL0bAZI2CHW2OAhVNkOgsA+2A7LxavUQMqCl7EKEKgLgmv2DLr1k5jpUTD0RCnY8dkFIQy/etiW6Lnh7HVWPACYHVhb7dpS0xLSZGpP5JwNHFN7XJT6ZroC1Xkjo+05ZWIlXQhI7+8IF/VU498rBQ74V8pKxRX66+tWeAZg+ZcszeO6VGl+EnYiDaHZDHnXmSvUp0WwyPSYX4GROmucW+i1GvEPQThHIYmRfWbVZY3gVSVt0mZe6wShlLubLs3g29otCURMAQWBOrdz9vC72ecdOqYPWVTK7UGYQwSyMbicYIy5w/xgiVjp/1Q9/4qkHjJQbmt2CJG0bHJK6T2cdvVtkoPj3tH5FMHX2yoOz7Xd+HngiuRnP3Y2eke4sZAwlHM9OQcre3DO/4lndXeE9cITSGGek9ShwEKMKGCO9VE0Uepaegt8zoob2BNtJv2m263WPLWJj4RwYqmAsMiceeivSdL9WfR/CJXNK7HjwffD4LbwVO/Qytm24vpM+ZqXUe56iCLjG0VdXBzkXjIHMYgtJosH5Z/tSAgFA3A/T5IMrtoTKSHG8Qr/zuhXHdEoVPUB7B+sGXkPAw3LvqU9/4wT2LkrjnGfhQvqJWlLcuXMCT4SERtzvoXDyS1XHHAXcnxETVC7coJeRwdBlmqskBSucnnfmBor7fYbAGEF3ZagPFmwZwI9PPkYlfIaDfTTy5Uw+OZDkxlnTkzWKAD2fu3kUxoYqyYo1TgKzALY6EPJH4XMsnfRmwXKBY4Yz/mSxjMI/IVFQ7bLblK/EN/IlD/9Lk647yoCp20WeW/7eFRJsk3I9RryaRQLrMj+WRxINRCWk/DgdxqiAQtf7boBdMg3mIxTNrF6RttabOXUzI2udyD4QCoPjQ79V/D+2vYUQw6SW4szXwCdj5FBJ+jzaepSJbodKJX1XsANeH/+nI4+41UOXaWJWQT+V2qgmskFK59NaQIRVQNQJStueDZEhiWdYMHq2ETqd9wWu+0uRMdY9l6ZBvbmDjSo6FmAV66V44c2CGShNiVgDnuWd7PUrObSBezVuKHJg+VXlrqmkxhAB/FZF//bj99UFsH2Go3uFgNc0yPiLZ6LaI0Nzt8hH+b2JhO2hDQXtdPFNx9bQm9nZ3UchluqFAxwyXtzTJSyzTIbmS7HQ5VcByvs0zFj99krS5dOG17UPwZb8zQoIRKWWeuTdaoAKu7gqoIem7e4WNb3OEZ/E1WhrjJhCFZ1I6RqvbR9P+Ll18RVCRE4Jou7EyHDw+yno23VygYPSljdOjJtjucsYQnf7Zz0plOffkjszXQnFhJpCD6nrUK992Qxw+UoKgJtNe7a9kjfAoA/YwblpOyYV3ql4MO3Vcy2WRthBZaN5q4B104x+sHtPylYEf/C3BkW0CgLG4PZit4R3v5ZT6ogfktL4IkAG6a8hlPgM7vJqiHa4ioN+r9P38I9p/g1hcUn4Vmi3EHs3cZmu1AR6LozyTu4iB9p6oAWS0L87eAFOhBaf1gxibLDGmEXQkP2S0mqVSXDx1UhzGWS8BlXPcgVecqS2gy4ZAhu1MDSx68c+JLRdxItFZXO1/9F9OH73lvbOrg9n9rWqdDyy4fMgeTt4Z9r02OiNe3GELwUIq4ZasKJa0Bvy7JwYawDLJB9jRni/lVjOz27OtbnvEAmLeEdgpNG6AdudYHutVOf+DnC6QWidqIyy151fKiPAgUjHRSN7UlbnIwQBi29taoJ7W2ODRZGO+q54Bw/GD+btju7Gz2mSrw0HCiDX6oJUPqR7lO2Ko/pdi7wckturB/POdNJPBrgG8lZ1mrCX+npzn3GkhdAjXQ9w017HSqSJEPlUe6YdiFPCR854qJKTYBmCKsg0ScOds/hci3GNZ8aRFH5SCrc7CEpY2UW5Lqh17IbocoPvIRkETIfgx/Kn84iVZaM1vdmXxALlA0oIC04zXYTULO8ZlnAyn0RmuLwuxclXb8DKhqTNpITHRGOqMNK2Yy5Kq5WyCMh69oA5Pxpvplp6qAaCPRZ1XTenVk1j8ij7rbaGOIoGL0sw4dubt9GA23mL45Dz5/PUhkw27+N/hw/IlBufRj0nTv5zlUgyL0KpbVSNMR39b62zFsTWI0oaMYLVCTicXmn8ZFO6ylpHnUY8dSTFbZvXPm9cqaPtLtTbTwxayPCpt9tVp/Ir8EPOMVP+bkbxD81LhzJU4eZd4PWSkk7kYOR7mgdsriTTE7rHfb5ZbKDRmOnjoj2GzO8xojoCBHJZ67LqJBGFi1Ry5ANC0vfpmnGsdBI1hmjWP/OtkIfEg5wh0P5aqvW9T5nP1ygsvmw+i40Y5gTFqDS8NGhLNs4TzVhcJyOe1guA9B1GYrZB9Q5EWVFkyo/cFS8xeoPIz4t0iw740kxjmhfGuPC48mj7qKQOBsDkzFb2O6T5zA+7aKQx85rwdNlVKabstYb2lGPcwdG43p2Qfj7L6ZRePlSCa4bRa+C8tE96EzLGa0GJmXlbhNbrfXSkAnu48rgCEXJtHGsjqWDEnYgCBXRjLPgyI5KReFUD3ppJkBSrp9vxnjXEOL3dV7BQHRHR2gzevNgr67nC1CpsPkWsyXmyZD//fk2bzznIIvj/J+yE51t+KjFgZjWBOqpK7VDCCpcitArthJZW5WCvAt/vwM7H7yaJupeGrfgiR6Gj25uTOzE2QreEffOEjiNPYZgO4sdi92nMAf45utKHtNjyOSEuQNWG6JpXyxsPyxn5rRhXfcTpEwxnV0YLWrUUfr/xiKEFRjVMf4+PI/bX9OvA8wyRUyfDISJD7wcXDaeVsWLCD4L+UXXEOQObILNykHU935US5x+wP4lDk3SU4H+oAKuSt1jbanhgSPLDctb3N6yvCk25estjv5MYpOK9mwyRiJaJHTOmxUo5ZVUEtIcOvbwyXJfAvF9OxtGXpWtVj2OjoCCN9W5ErnBQ0uxKn47YPHR663M9XaLLEnIIJq2wBEIXju25L5zN+Ptq8mcMmw1OCc1sDaw3ogj/OQA0X/BrT25g9KAiGAEO3MQ7a30WW/H3oH7CJLJJFxfN6vfk9LlcLkNZ35s9P/4Xv7BKoYyzeYfnysoDiYH1qBUtl3u9iOwmvEg3ANvT5+BC2w6thPDhKwwiwNCsfhmf4fJt3tTwY1k0J0Z6t1boNx7/FcTp8PXHKldUjwuaVCtlZS088ZPwkkXIak80AT0gl/eLSmioQKaRSa4PKunCenPYS+8q96qglhr1XVSaqZ+YMExqtdczoTfa/+Eo74Owb76NwGtUaDw9JwYvaaCvtFxndyWZ3zLmYy2g83LBhDtIpci/hbwLarB971wICjliYRHYL09WUkXPdRQHSEz/Y6lapZJmd8726ASFmR5fJpPgEFu9U+udvSRMQuAoMAlQW8S0VMhI8+BqxlHNUUxY1scknbE61wZzps0yVNzOe2oAJba0PC++tD4JeUQ0FC9ukxRvvZW3SRtfDJxqbsJ2MDkOWCEe0aEybudsEVI3UPzeR4b0sFDNJ4Bi+3Vfzu3o5Jg2oWzrjulTvFTmRwpoUX6ZDgvLv/sOFBVCm+gdi8at7YFxWEQt5lXOINCClyNJ14TEUwx0cWNWd0v4XIaCM482dWjeRu4hm0scqycsI1fBaXI6/Y2svVTwtkPDE/H0ySTKtQz4E/vVYU/WhM0/uoSVm7g5ugrPIQ+Y+TYhmQgmx1vHbdpm9mT+qZWo4y7Ifi35I6NqmHzqWHrh109c/BfcSMYgboprURxzuZtpAewcrh92I2MKx0CEjMksDDNwzTL19KSuL2+FiRk2uH4mp3iRI3i0BkJ9+j/3P+OxMPM63bbHndUIFOSBl5k32syhE8F89++TUmhtbRje48rCGPz035AkZMbbz2OrjOw2XvVveX1jLrNml4sY3uok4JqAFCw3qdKkowOm8Aq/UOjxYdUKo8sOK3Zq0GrqtOtRLkFIJKGxBF/hcA4Oen76p2fyFTTTLlvgJmIKG0hrRB2UHFyqB4BjhAfrIEKCoM/2kK3DKoAz7dhOC49Ca90hh7NT8HOmhUqIXWiODi6ptlGWG3e2hbaiTba+Imn2ScL/RLMmc0Zkr45wVuVnKq3obKhtjx3T0CjhpCzblsxh8ehITG2ObpuXfqzdOC/+P10O6RgcFADh2GohHj4/MNKnHbXujnze3GEhgx6o5166qr1LSN1LfJ8O4eysJDUpLjuq8aKvBUA7HP65wswLhxSw40QqKeboCFh1dlmH3XXXZAz7iZoG+EK5iND26HkfZY0G6MM6czJkjXBHeBb4Wym47e1UqELYCxqicPzNCn7Cy5DRM2T2/JyN0xbQUlP0Q3oBLSGQy2153jKqpccIL0M6Vo2cnYxhwHg2buZIWPOai9DN8qxRl6khCN0ea9rVSNz1GagW6ZWECfkT86xzCv5FCHl/EqX1XNN1BRQTHSwN/5ECO29LF2XaPNUxvchBpggPNwjCfUMnUBK/Vl/HsMWQ4qLhG7zEzwR3jSLKiBxyS0+jTDmFY5u8njvy5eAzYtMsbjoJyo/uLc5bDcXDHG4wSXQUrIeWmv6BBW/g+UOjlfGe96BK2xULpHDVQHKitmbN+whG6YaJvTUqD7VCccoDjQmg/uRIMeh6ACz4YDLTZB2D8f2iDyDWR7hU5ElL9hoT8Sv6iTVNwabFinKdmF/nBR4kJiLQW5QP7tTt3/idui0gOWqUes6cj/rMDjTDqmvdi9ZMDVBCh/xb4pjhpea121SJ3H+NkEuQTK2IGyVkVnMimjtiGH1ujCgFbZGdvAzTLez1c/NCDDI13Svh4Cb0NXDMHRYh4yTpSYdFZ9ChF1bNTxra+f/f9qpxgmMPRNDgNSUdc8ZFj/GLztYLmaRb25lSyyGR8RYAKKO7+j9kDxZH+3z24OrhUTGOk2EkD0N847rEbQW0RqQ/ac2EXcLGeSLvdOu6wFcLu2sQhiJJuv/Qfsa9vAUVxsymufixm3B23BWu2fAUFJnoHWuh+EGEYEQIBJaubqsjsXJBa8+6jGBjU4UcO2wQ4KEHFz1cUpDvkk/HsQjhN63MqFviBtAFKkxQm98qYGgC1Bi1umGuuo0SG8GOq6xzi+NTz7iDXmBqdMwxWQL/fP7J2DnupZICSjpSD2aMvgdfAyraXhBHY+z7eXubCTg3v03V8fvAMGTUdImUK7uNkHLvNTvqo6PRwMZugcyDm/q6sPh798uHrMAXBiqMqP3VRbG7FGyHd0b2+FiVr1kPzDYdzNNAiCLWRG6nCFFghSTv5j5I/MsnZ9iXwMhjx3SkgSJNxvgX31aZPCwKn4zJ5Bppks+gjhtylDFWvdqA60flisn7OoznEKcRYxeZntDoWuOfgBqp780Mulyk4pSaE4rfXC84QW/DzBAB459Zq3ZJT8bytBvUMfqbdBPFnP4K3OC2tmXjYIYESyFcyI3GwHt2rvvkskc8c+6IhiiIfHiMiQ4/oqiwuSuYThsXNiIeyAqjGICTO7bhX+UeGvm0F3dYAJqBZkld2G1f2+JMsBfJpRta8QsNGLpwJAwB2dMSMshvfySRyJj13QnEyIehZwaR9FmYxe+/Botm2j6NY65SUwg2rFyA0/UaJa8OtsprWZCQ35/Niagf7ztGQsl1lSy3RjAyzZC7wab+2+FzVQyy4bsoElY10SnYypS4uf9iaJek2sYmESapGlI0EDkw+7B98AZeeSIXOpsmhQpfDC8VPGKLiV0b1UKD/yv9kM4wfdKgis8si9ueY/eqD1Y3RCDnbXcVQNJXVMpBdF/Pij+Mt+c1nrR5W2twL+dPEINI97t1lh7D277wTJ5K/ZoOutoXO5UIK0XXFiXgWji4gEP5OvLk3y6p0WgDG1d7i44zNwSs2mjaiAnvSNUvjchiFp33j/Yf//jpnBbp0BTgul6M4z3N2636ABneG7eDTyunweQmbTklRWr15GiFmdSmu+dShjbor3nzWwFto+PjO/lIZZjskEgBCGKQaxmJ6Ctlh6KelK+8ebSraJ3PrkxKmf22/NElSE4l3HWBA4bxXBRZeoXPYUVRloAIkQl8QQZmid4j41NGJPB/idSdYtzhRblwUjCBl7MRHK2SMIBsE1fOWfopPJ0gvt98RCIzSdSmcF+JzgGw2lHEZ1yMa3afFl+Eu6ebvOQknEFT81/R4IdqgdR83bsjM8/GX6c+P5xQ4aWGh6Hm+Fg/E+D878HRqkn4JRF8v1XVtK8KAAAA">
+  </div>
+</header>
+<main>
+  <form id="studio">
+    <div class="studio-control-group" role="group" aria-labelledby="creative-mode-heading">
+      <h2 id="creative-mode-heading">Creative Mode</h2>
+      <div class="modes">
+        <label><input type="radio" name="mode" value="type" checked>
+          Typography Only</label>
+        <label><input type="radio" name="mode" value="character">
+          Character Only</label>
+        <label><input type="radio" name="mode" value="both">
+          Typography + Character</label>
+      </div>
+    </div>
+    <div id="theme-fields" style="margin-bottom: .8rem"></div>
+    <div class="studio-control-group" role="group" aria-labelledby="variations-heading">
+      <h2 id="variations-heading">Variations</h2>
+      <div id="variation-fields"></div>
+      <div class="checks" id="variation-wording" hidden>
+        <label><input type="checkbox" id="lock-variation-words"> Repeat the same headline in every variation</label>
+      </div>
+      <p class="hint" id="variation-help" hidden>
+        Each variation gets its own canvas. By default, your headline goes on the first design and the others get new messages.
+      </p>
+    </div>
+    <details open>
+      <summary>Valentine Quick-Start Presets</summary>
+      <div class="fields">
+        <p class="hint wide">Choose a look to load its settings. Your typed words take priority.</p>
+        <div class="wide" id="preset-buttons"></div>
+      </div>
+    </details>
+    <details open>
+      <summary>Words &amp; Mood</summary>
+      <div class="fields" id="words-fields">
+        <div class="field wide">
+          <label for="words">Exact Words</label>
+          <textarea id="words" rows="2" spellcheck="false"></textarea>
+          <p class="hint" id="words-hint"></p>
+        </div>
+        <div class="wide">
+          <button type="button" id="quote">Generate a Quote</button>
+        </div>
+      </div>
+    </details>
+    <details>
+      <summary>Design Intensity</summary>
+      <div class="fields" id="design-intensity-fields"></div>
+    </details>
+    <details id="valentine-objects-panel" open>
+      <summary>3D Valentine Object Characters</summary>
+      <div class="fields" id="valentine-object-fields">
+        <p class="hint wide">Pick one or more 3D objects with expressive faces, arms, and legs.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Product Mockups</summary>
+      <div class="fields" id="mockup-fields">
+        <p class="hint wide">Select products to add one separate mockup per item using the same artwork.</p>
+      </div>
+    </details>
+    <details id="type-panel">
+      <summary>Materials &amp; Type</summary>
+      <div class="fields" id="type-fields"></div>
+    </details>
+    <details>
+      <summary>Colors &amp; Patterns</summary>
+      <div class="fields" id="color-fields"></div>
+    </details>
+    <details id="character-panel" hidden>
+      <summary>Characters</summary>
+      <div class="fields" id="character-fields"></div>
+      <details id="appearance-panel" hidden>
+        <summary>Character appearance and styling</summary>
+        <div class="fields" id="appearance-fields"></div>
+      </details>
+    </details>
+    <details>
+      <summary>Designer Inspiration</summary>
+      <div class="fields" id="designer-fields">
+        <p class="hint wide">Select one or more influences, or add your own.</p>
+      </div>
+    </details>
+    <details>
+      <summary>Scene &amp; Output</summary>
+      <div class="fields" id="scene-fields">
+        <div class="field wide">
+          <label for="reference">Reference image (optional)</label>
+          <input type="file" id="reference" accept="image/*">
+          <p class="hint">Attach the same file when you use your prompt.</p>
+          <div id="reference-options" hidden>
+            <label><input type="checkbox" id="edit-reference">
+              Allow specific reference edits</label>
+            <div class="field" id="reference-edit-field" hidden>
+              <label for="reference-edits">Edits to make</label>
+              <input type="text" id="reference-edits">
+            </div>
+          </div>
+        </div>
+        <div class="field wide">
+          <label for="creative-notes">Custom design notes</label>
+          <textarea id="creative-notes" rows="2"></textarea>
+        </div>
+        <div class="field wide" id="decorations">
+          <details>
+            <summary>Valentine Elements &amp; Embellishments</summary>
+            <div class="fields" id="embellishment-fields">
+              <div class="wide" id="embellishments"></div>
+            </div>
+          </details>
+        </div>
+        <div class="field wide">
+          <div class="checks">
+            <label><input type="checkbox" id="brand"> Small STG mark</label>
+            <label><input type="checkbox" id="footer"> Disclaimer footer</label>
+          </div>
+          <div class="field" id="footer-field" hidden>
+            <label for="footer-text">Exact disclaimer text</label>
+            <input type="text" id="footer-text">
+          </div>
+        </div>
+      </div>
+    </details>
+  </form>
+  <section class="output" aria-labelledby="output-title">
+    <h2 id="output-title">Live prompt preview</h2>
+    <p class="hint" id="preview-help">
+      Edit the prompt directly. Changing a selection rebuilds it.
+    </p>
+    <textarea id="prompt" aria-labelledby="output-title"
+      aria-describedby="preview-help validation" spellcheck="false"></textarea>
+    <p id="validation" aria-live="polite"></p>
+    <div class="actions">
+      <button class="primary" id="generate" type="button">Generate Prompt</button>
+      <button id="copy" type="button">Copy Prompt</button>
+      <button id="randomize" type="button">Randomize</button>
+      <button id="surprise" type="button">Surprise Me</button>
+      <button id="clear" type="button">Clear</button>
+    </div>
+    <p id="status" role="status"></p>
+  </section>
+</main>
+<script>
+"use strict";
+
+const get = id => document.getElementById(id);
+const menus = new Map();
+const collator = new Intl.Collator("en", { sensitivity: "base", numeric: true });
+const value = id => menus.has(id) ? menuValues(id)[0] || "" : get(id).value;
+const singleChoiceMenus = new Set(["theme", "dimensions", "quote-choice", "variation-count"]);
+const form = get("studio");
+const preview = get("prompt");
+const status = get("status");
+
+function field(id, label, input, panel, wide = false) {
+  const box = document.createElement("div");
+  box.className = wide ? "field wide" : "field";
+  box.id = id + "-field";
+  const caption = document.createElement("label");
+  caption.htmlFor = id;
+  caption.textContent = label;
+  input.id = id;
+  box.append(caption, input);
+  get(panel).append(box);
+  return box;
+}
+
+function menuValues(id) {
+  return menus.get(id).inputs.filter(input => input.checked && input.value)
+    .map(input => input.value);
+}
+
+function dropdown(id, label, choices, panel, optional = true, defaultValue = "") {
+  const box = document.createElement("div");
+  box.className = "field";
+  box.id = id + "-field";
+  const menu = document.createElement("details");
+  menu.className = "choice-menu";
+  menu.id = id;
+  const summary = document.createElement("summary");
+  const selection = document.createElement("span");
+  summary.append(label + " · ", selection);
+  const list = document.createElement("div");
+  list.className = "choice-list";
+  const names = typeof choices === "string"
+    ? choices.split("|").map(option => [option, option]) : choices;
+  const extraOptions = Object.keys(optionDirections[id] || {});
+  const options = [...names, ...extraOptions.map(option => [option, option])];
+  if (!options.some(([, option]) => option === "Custom")) options.push(["Custom", "Custom"]);
+  options.sort(([a, , groupA = ""], [b, , groupB = ""]) =>
+    collator.compare(groupA, groupB) || collator.compare(a, b));
+  if (optional) options.unshift(["None", ""]);
+  const groups = new Map();
+  const inputs = options.map(([name, option, group]) => {
+    const row = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.name = "choice-" + id;
+    input.value = option;
+    input.defaultChecked = option === defaultValue;
+    input.checked = input.defaultChecked;
+    input.addEventListener("input", () => {
+      if (!input.value || singleChoiceMenus.has(id)) {
+        for (const other of inputs) if (other !== input) other.checked = false;
+      } else {
+        for (const other of inputs) if (!other.value) other.checked = false;
+      }
+      updateMenu(id);
+    });
+    row.append(input, name);
+    if (!group) {
+      list.append(row);
+    } else {
+      if (!groups.has(group)) {
+        const section = document.createElement("fieldset");
+        section.className = "quote-category";
+        const legend = document.createElement("legend");
+        legend.textContent = group;
+        section.append(legend);
+        list.append(section);
+        groups.set(group, section);
+      }
+      groups.get(group).append(row);
+    }
+    return input;
+  });
+  menus.set(id, { inputs, options, selection, defaultValue, label, panel });
+  menu.append(summary, list);
+  box.append(menu);
+  get(panel).append(box);
+  updateMenu(id);
+  return box;
+}
+
+function updateMenu(id) {
+  const { inputs, options, selection, defaultValue } = menus.get(id);
+  if (!inputs.some(input => input.checked)) {
+    inputs.find(input => input.value === defaultValue).checked = true;
+  }
+  const selected = menuValues(id);
+  selection.textContent = selected.length
+    ? options.filter(([, option]) => selected.includes(option)).map(([name]) => name).join(", ")
+    : "None";
+}
+
+function textField(id, label, panel, type = "text") {
+  const input = document.createElement("input");
+  input.type = type;
+  if (type === "number") {
+    input.min = "0";
+    input.step = "1";
+    input.inputMode = "numeric";
+  }
+  return field(id, label, input, panel, true);
+}
+
+const optionDirections = {
+  "design-intensity": {
+    "Exaggerated": "Amplify proportions, expressions, and curves. Make the headline or main subject visibly larger than surrounding details",
+    "Extreme": "Push scale and perspective to extremes. Use a dramatic camera angle or oversized lettering, deep 3D relief, and high-contrast lighting",
+    "Over-the-Top": "Build a maximalist composition with layered textures, oversized accessories, and theatrical set details drawn from the selected theme"
+  },
+  character: {
+    "Blushing conversation heart": "Give a chalky conversation-heart candy bashful eyes, pink cheeks, and hands " +
+      "fidgeting behind its back. Reserve the candy face for any lettering the user specifically requests",
+    "Candy box with an attitude": "Give a heart-shaped chocolate box a raised brow, crossed arms, and one tapping foot. " +
+      "Keep the lid and candy compartments visible",
+    "Chocolate bar in sneakers": "Give a partially unwrapped segmented chocolate bar a cheeky grin, " +
+      "gloved hands, and high-top sneakers. Show the foil peeling back around the chocolate",
+    "Confident Valentine card": "Give a folded Valentine card a raised eyebrow, hands on its hips, and ankle boots. " +
+      "Keep the paper fold and blank space for any requested message visible",
+    "Cupid's clumsy arrow": "Give a felt-tipped Valentine arrow wide eyes, an off-balance pose, and sneaker feet. " +
+      "Keep its rounded tip and striped shaft visible",
+    "Dancing disco heart": "Give a mirrored heart ornament expressive eyes, a wide grin, and a mid-dance pose. " +
+      "Show tiny mirror tiles catching the light",
+    "Drama queen rose": "Give a single rose theatrical eyes and a pout, with leaf hands and a curved stem striking a pose",
+    "Flirty chocolate-dipped strawberry": "Give a chocolate-dipped strawberry a sly smile and a playful sideways glance. " +
+      "Use its leafy top as a jaunty crest and keep the berry and chocolate textures distinct",
+    "Gift box with jazz hands": "Give a wrapped Valentine gift an excited grin, springy legs, and wide-open jazz hands. " +
+      "Keep the wrapping, lid seam, and satin ribbon readable",
+    "Glossy heart with a wink": "Give a shiny red heart a playful wink and a confident stride. " +
+      "Give it white gloves and pink platform sneakers",
+    "Heart balloon with a big ego": "Give a shiny foil heart balloon a smug grin and hands on its sides. " +
+      "Let its curling ribbon trail below the floating silhouette",
+    "Hot cocoa mug with a crush": "Give a ceramic mug rosy cheeks, bashful eyes, and little hands clutching its handle. " +
+      "Keep the whipped cream and curling steam above the face",
+    "Love letter with a smirk": "Give a wax-sealed envelope expressive eyes and a sly smile. " +
+      "Use its folded corners for arm gestures and keep the seal visible",
+    "Pouty lipstick tube": "Give a lipstick tube a dramatic pout and a hand-on-hip pose. " +
+      "Keep the metallic casing and angled lipstick tip recognizable",
+    "Shy Valentine card": "Give a folded greeting card a bashful smile and little hands clasped at its paper edge. " +
+      "Show its two feet turned inward and keep its fold visible",
+    "Side-eye chocolate truffle": "Give a cocoa-dusted truffle a skeptical sideways glance and tiny folded arms. " +
+      "Keep its rounded chocolate silhouette and textured candy cup",
+    "Sneaker-wearing sugar cookie": "Give a heart-shaped iced sugar cookie a cheeky grin, bendy icing arms, " +
+      "and chunky sneakers. Keep the baked edge and piped frosting visible",
+    "Too-cool Valentine lollipop": "Give a swirled Valentine lollipop a crooked grin and miniature sunglasses. " +
+      "Keep the candy swirl and striped stick visible"
+  },
+  style: {
+    "Big-mouth glam grin": "Use a larger-than-life glossy lip shape, a broad sculpted smile, bright readable teeth, " +
+      "and expressive cheeks. Render the character as a polished caricature with controlled proportions and lighting",
+    "Glossy roller-set chibi": "Use a large stylized head, oversized visible rollers with distinct hair sections, " +
+      "high-shine lips, expressive brows, and crisp animated contours",
+    "Mature roller-set glam": "For a mature adult, preserve silver hair, natural age cues, and visible skin texture. " +
+      "Use oversized rollers with believable hair wrap, an expressive raised brow, and editorial beauty lighting",
+    "Pearl-trimmed lounge glam": "Use semi-realistic glam illustration with expressive eyes, polished curls, " +
+      "luxurious reflected light, and tailored textures; interpret pearls and dark patent leather as optional accents",
+    "Playful office caricature": "Render an expressive adult with lively brows, a confident pose, dimensional hair, " +
+      "and glossy editorial shading. Keep the expression animated and the wardrobe tailored",
+    "Velour streetwear caricature": "Use a full-body adult caricature with bold facial expression, relaxed streetwear " +
+      "silhouette, plush directional fabric nap, and clean sneaker construction"
+  },
+  texture: {
+    "Chenille with gold bevel": "Build thick loop-pile letter faces with visible running stitches and polished gold beveled edges",
+    "Chenille with sequin trim": "Use plush chenille faces, visible thread stitches, a narrow sequin border, " +
+      "and a raised felt backing with realistic depth",
+    "Layered animal-print appliqué": "Use dimensional appliqué letter faces, contrasting stitched outlines, and layered " +
+      "animal-print shapes behind the wording. Keep the letter faces readable against the patterns"
+  },
+  "letter-style": {
+    "Glossy inflated script": "Shape the lettering as rounded inflated script with sharp specular highlights, " +
+      "a dark outline, and a clean swash when spacing allows",
+    "High-contrast magazine serif": "Use tall editorial serif letterforms with sharp thick-to-thin contrast and deliberate " +
+      "masthead spacing; keep the words readable against the artwork",
+    "Jeweled block and script": "Use faceted gem block letters with pearl edging for emphasis, with clean flowing script " +
+      "on supporting words only when the exact wording allows"
+  },
+  "type-effect": {
+    "Chocolate drip": "Use thick glossy chocolate drips with clear highlights along the letter tops and edges",
+    "Zebra-print edging": "Use a narrow black-and-ivory zebra stripe trim around the letters"
+  },
+  finish: {
+    "Rose-pink inflated chrome": "Give selected letters a rounded rose-pink chrome finish with bright reflected highlights"
+  },
+  "composition-layout": {
+    "Arched headline with lower punchline": "Set the opening line in an arc above the focal point and place the punchline below",
+    "Ribbon-banner punchline": "Set the final line of supplied wording on a curved ribbon banner and keep the headline dominant",
+    "Fashion magazine cover": "Use a generous masthead area, a strong central focal point, and fashion-editorial typography. " +
+      "Only include supplied cover wording or issue details",
+    "Festive foreground frame": "Build depth with foreground decorations and a clean central focal point. Choose props " +
+      "that fit the selected theme and keep them clear of the subject and lettering",
+    "Office editorial with layered patterns": "Use an office-inspired set, strong diagonal graphic accents, " +
+      "and controlled clusters of small props. Let the artwork fill the canvas within the safe margins",
+    "Side-by-side character and type": "When both layers are present, put the character and headline side by side " +
+      "with enough negative space for both to read independently",
+    "Studio cutout with swooshes": "Use a clean studio backdrop, a clear silhouette, and a few sweeping dimensional " +
+      "curves or starburst highlights to guide the eye"  }
+};
+
+dropdown("theme", "Artwork theme", [
+  ["General design", "general"], ["Valentine’s Day", "valentine"]
+], "theme-fields", false, "valentine");
+dropdown("variation-count", "Number of designs", "1|2|3|4|5", "variation-fields", false, "1");
+
+const paletteValues = {
+  "Amethyst and plum": "amethyst, plum, lilac and smoky violet",
+  "Aqua and coral": "aqua, coral, seafoam and warm ivory",
+  "Black cherry and gold": "black cherry, garnet, antique gold and black",
+  "Black, silver and white": "jet black, mirror silver and bright white",
+  "Blue and silver": "sapphire, ice blue, brushed silver and navy",
+  "Blush and rose gold": "soft blush, dusty rose, rose gold and cream",
+  "Burgundy, pink and white": "deep burgundy, petal pink and clean white",
+  "Candy apple red": "candy apple red, scarlet, cherry red and ruby",
+  "Cherry red and hot pink": "cherry red, hot pink, raspberry and light blush",
+  "Chocolate and caramel": "espresso, milk chocolate, caramel and vanilla cream",
+  "Cobalt and lemon": "cobalt blue, lemon yellow, crisp white and black",
+  "Copper and teal": "burnished copper, deep teal, petrol blue and warm cream",
+  "Coral and peach": "coral, apricot, peach and warm ivory",
+  "Emerald and gold": "emerald, forest green, brushed gold and ivory",
+  "Fuchsia and orange": "fuchsia, tangerine, coral and marigold",
+  "Lavender and cream": "lavender, orchid, periwinkle and vanilla cream",
+  "Lime and pink": "lime green, chartreuse, vivid pink and deep plum",
+  "Magenta and raspberry": "magenta, raspberry, mulberry and pink",
+  "Mustard and teal": "mustard yellow, teal, warm sand and deep navy",
+  "Navy, red and white": "midnight navy, true red and bright white",
+  "Neon spectrum": "electric pink, acid lime, ultraviolet, neon orange and electric blue",
+  "Oxblood and ivory": "oxblood, warm ivory, dark rose and espresso",
+  "Pink, red and green": "hot pink, ruby red, emerald green and soft pink",
+  "Rainbow brights": "red, orange, yellow, green, blue and violet",
+  "Red and cream": "classic red, warm cream and rose pink",
+  "Rose and sage": "dusty rose, sage green, cream and muted gold",
+  "Turquoise and purple": "turquoise, royal purple, orchid and deep teal",
+  "Wine and plum": "wine red, plum, blackberry and pale mauve",
+  "Valentine classics": "red, blush, rose pink, burgundy and white",
+  "Romantic luxe": "wine, champagne, gold and black",
+  "Cherry chrome": "cherry red, blush, mirror silver and deep burgundy",
+  "Strawberry cream": "strawberry red, soft pink, ivory and cocoa brown",
+  "Vintage Valentine": "cranberry red, faded pink, antique cream and oxblood",
+  "STG pink/green": "STG pink #FF4FA3 and green #1F8F5F",
+  "Pastel": "soft lavender, peach, powder blue and butter yellow",
+  "Jewel tones": "emerald, sapphire, ruby and amethyst",
+  "Neutrals": "cream, stone, taupe and charcoal",
+  "Bold brights": "cobalt, tangerine, lime and fuchsia",
+  "Monochrome": "black, white and tonal grays",
+  "Black satin and blush": "black satin, blush pink, champagne gold and ruby accents",
+  "Pink lacquer": "hot pink, glossy black, cherry red and brushed gold",
+  "Ruby and emerald": "ruby red, emerald green, warm gold and black"
+};
+
+dropdown("mood", "Creative Mood",
+  "True love|Heartfelt|Playful|Flirty|Witty|Sarcastic|Sassy|Funny|Nostalgic|" +
+  "Elegant|Dramatic|Friendship|Self-love|Anti-Valentine|Unconventional|Sexy|Sweet|Savage",
+  "words-fields");
+dropdown("material", "Letter Material",
+  "Molded chocolate|Candy hearts|Hard candy|Gummy candy|Lollipops|Frosting|" +
+  "Whipped cream|Marshmallow|Caramel|Sprinkles|Velvet|Satin|Silk|Faux fur|" +
+  "Chenille|Pearls|Rhinestones|Crystals|Chrome|Glass|Glitter|Embroidery|Lace|" +
+  "Flowers|Roses|Ribbons|Balloons|Gel|Puffy vinyl|Leather|Denim|Crochet|" +
+  "Paper cutout|Wood|Metallic foil|White chocolate|Dark chocolate|Fondant|" +
+  "Royal icing|Rock candy|Sugar crystals|Chocolate curls|Strawberry glaze|" +
+  "Rose petals|Organza|Tulle|Sequin mesh|Flocked fabric|Satin ribbon|" +
+  "Beaded fringe|Mirror acrylic|Resin|Holographic film|Wax seal|Vellum|" +
+  "Felt|Suede|Patent leather|Custom", "type-fields");
+dropdown("finish", "Typography Finish",
+  "Glossy|Matte|Plush|Metallic|Embossed|Stitched|Translucent|Dripping|" +
+  "Sculpted 3D|Inflated|Outline|Layered|Hand-lettered|Deep 3D extrusion|" +
+  "Beveled|Debossed|High-gloss lacquer|Mirror chrome|Brushed metal|" +
+  "Sugar-dusted|Iridescent|Holographic|Pearlescent|Fine glitter|Foil stamped|" +
+  "Piped icing|Satin stitch|Quilted|Distressed|Letterpress|Neon glow|Custom",
+  "type-fields");
+
+const typeOptions = [
+  ["font", "Font family",
+    "Archivo Black|Arial Black|Baskerville|Bodoni Moda|Bricolage Grotesque|" +
+    "Cinzel|Cooper Black|Cormorant Garamond|Courier Prime|Didot|DM Sans|" +
+    "DM Serif Display|Futura|Garamond|Georgia|Helvetica Neue|Instrument Serif|" +
+    "Inter|Lobster|Montserrat|Old Standard TT|Oswald|Playfair Display|" +
+    "Poppins|Quicksand|Raleway|Rockwell|Space Mono|Times New Roman|Young Serif"],
+  ["texture", "Typography Texture",
+    "Airbrushed gradient|Brushed chrome|Candy-coated gloss|Chenille loops|" +
+    "Chocolate snap and ripples|Crackle glaze|Crushed velvet|Crystal facets|" +
+    "Debossed suede|Denim twill|Diamond dust|Embossed patent leather|" +
+    "Embroidery thread|Faux fur pile|Fine glitter|Foil leaf|Frosted glass|" +
+    "Gel jelly|Glossy enamel|Holographic foil|Icing ridges|Lace overlay|" +
+    "Leather grain|Lenticular shimmer|Marbled fondant|Metallic flakes|" +
+    "Pearl nacre|Piped buttercream|Puffy vinyl|Quilted satin|Rhinestone pavé|" +
+    "Sandblasted acrylic|Satin sheen|Sequin mesh|Sugar crystals|Terry loops|" +
+    "Tufted yarn|Vellum grain|Wax seal relief|Wood grain"],
+  ["letter-style", "Letterform Style",
+    "Bold sans serif|Geometric sans|Condensed sans|Elegant editorial serif|" +
+    "High-contrast fashion serif|Slab serif|Vintage serif|Calligraphy|" +
+    "Brush script|Monoline script|Handwritten|Blackletter|Varsity|Bubble|" +
+    "Graffiti|Retro groovy|Art Deco|Magazine cutout|Pixel|Monospaced|" +
+    "Western display|Comic lettering|Y2K futuristic"],
+  ["second-material", "Secondary Letter Material",
+    "Molded chocolate|White chocolate|Dark chocolate|Hard candy|Gummy candy|" +
+    "Velvet|Chenille|Pearls|Rhinestones|Chrome|Glitter|Gel|Satin ribbon|" +
+    "Rose petals|Embroidery|Metallic foil|Holographic film"],
+  ["material-layout", "Material Placement",
+    "Alternate by word|Alternate by letter|Use on accent words only|" +
+    "Use on letter edges|Use on extruded sides|Blend within each letter"],
+  ["type-layout", "Text Layout",
+    "One line|Centered stack|Asymmetric editorial stack|Curved baseline|" +
+    "Circular lettering|Diagonal headline|Large initials with small text|" +
+    "Oversized headline|Magazine masthead|Loose hand-lettered arrangement"],
+  ["type-effect", "Lettering Effect",
+    "Drop shadow|Long shadow|Double outline|Inline stroke|Offset print|" +
+    "Inlaid pearls|Rhinestone trim|Chocolate drizzle|Paint-splatter edges|" +
+    "Frosted edges|Gel highlights|Stitched border|Layered paper edges|" +
+    "Soft neon halo|Rim lighting|Subtle sparkle"],
+  ["type-spacing", "Letter Spacing",
+    "Tight editorial tracking|Balanced spacing|Wide tracking|Optical kerning"]
+];
+for (const [id, label, options] of typeOptions) {
+  dropdown(id, label, options + "|Custom", "type-fields");
+  textField("custom-" + id, "Describe " + label.toLowerCase(), "type-fields");
+}
+textField("custom-material", "Describe the primary letter material", "type-fields");
+textField("custom-finish", "Describe the typography finish", "type-fields");
+
+dropdown("palette", "Color Palette",
+  Object.keys(paletteValues).join("|") + "|Custom HEX|Surprise Me", "color-fields");
+textField("hex", "HEX colors, separated by commas", "color-fields");
+dropdown("pattern", "Pattern",
+  "Argyle|Baroque scroll|Basketweave|Botanical linework|Buffalo check|" +
+  "Candy stripes|Chain-link|Chevron|Chinoiserie|Confetti dots|" +
+  "Crocodile print|Daisy repeat|Diamond lattice|Ditzy floral|Geometric Art Deco|" +
+  "Glitter scatter|Graffiti|Greek key|Grid|Halftone dots|" +
+  "Heart repeat|Herringbone|Honeycomb|Houndstooth|Ikat|" +
+  "Kaleidoscope|Kiss print|Lace motif|Lace scallops|Mandala repeat|" +
+  "Micro polka dots|Moire waves|Ombre|Paisley|Patchwork|" +
+  "Pearl scatter|Pinstripes|Quilted diamonds|Rhinestone scatter|Rose repeat|" +
+  "Scallops|Snake-scale repeat|Speckle|Starbursts|Sunburst rays|" +
+  "Swirls|Tartan|Terrazzo|Tie-dye|Toile|" +
+  "Tropical foliage|Watercolor wash|Wave repeat|Wildflower repeat|Woodgrain|" +
+  "Zigzag|" +
+  "Cheetah|Leopard|Zebra|Tiger|Cow|Snakeskin|Giraffe|Polka dot|Stripes|" +
+  "Checkerboard|Plaid|Gingham|Damask|Floral|Marble|Abstract|Custom",
+  "color-fields");
+textField("custom-pattern", "Describe the custom pattern", "color-fields");
+dropdown("target", "Apply Pattern To", "Lettering|Outfit|Props|Background",
+  "color-fields");
+
+dropdown("character", "Add Character",
+  "Woman|Man|Girl|Boy|Baby|Teen|Couple|Grandparents|Multigenerational pair|Custom",
+  "character-fields");
+textField("custom-character", "Describe the character", "character-fields");
+dropdown("age", "Age Group",
+  "Adult|Young Adult|Mature Adult|Teen|Kid|Toddler", "character-fields");
+textField("custom-age", "Custom age group (e.g. mid-40s or 25–35)", "character-fields");
+textField("exact-age", "Exact age for one character (optional)", "character-fields", "number");
+textField("pair-ages", "Ages by character (e.g. grandmother 72, granddaughter 24)", "character-fields");
+dropdown("style", "Character Style",
+  "Hyper-realistic|Photorealistic|Realistic illustration|Hyper-realistic chibi|" +
+  "Stylized chibi|Glossy 3D cartoon|Big-mouth caricature|Stop-motion/claymation|" +
+  "Felt puppet|Fashion editorial illustration|Flat vector|Hand-drawn|" +
+  "Watercolor|Mixed media|Glossy 3D fashion doll|Glossy fashion chibi|" +
+  "Big-mouth retro diva caricature|Editorial cartoon realism|Chibi|" +
+  "Chibi Bratz-inspired fashion doll|Clay sculpture|Glossy 3D character|" +
+  "Pixar-inspired 3D animation|Cartoon realism|Retro pop art|Vintage comic illustration|" +
+  "Crochet amigurumi|Coloring sheet line art|Anime-inspired character|" +
+  "Paper-cut character|Vinyl art toy|Soft plush character|Airbrushed Y2K illustration",
+  "character-fields");
+
+const traits = [
+  ["appearance", "Ethnicity / appearance",
+    "African descent|Afro-Latina / Afro-Latino|Caribbean|East Asian|South Asian|" +
+    "Southeast Asian|Latina / Latino|Middle Eastern|Indigenous|European descent|" +
+    "Multiracial"],
+  ["body", "Body type",
+    "Petite|Slim|Athletic|Curvy|Plus-size|Broad build|Tall and lean|Tall and curvy|" +
+    "Short and curvy|Soft round build|Stocky|Muscular|Pear-shaped|Hourglass|" +
+    "Apple-shaped|Straight silhouette|Inverted triangle|Average build|" +
+    "Broad-shouldered and lean|Compact athletic build|Curvy athletic build|" +
+    "Full-figured hourglass|Full-figured pear shape|Long-legged build|Petite and athletic|" +
+    "Petite and full-figured|Petite straight silhouette|Soft mid-size build|" +
+    "Tall and broad-shouldered|Tall and full-figured"],
+  ["hair", "Hairstyle",
+    "Braids|Knotless box braids|Boho braids|Cornrows|Fulani braids|Braided bob|" +
+    "Locs|Microlocs|Two-strand twists|Bantu knots|Afro|Tapered afro|Twist-out|" +
+    "Wash-and-go coils|Pixie|Finger waves|Pin curls|Jumbo roller set|Flexi-rod curls|" +
+    "Silk press|Blunt bob|Sleek ponytail|High puff|French twist|Messy bun|" +
+    "Half-up half-down|Hollywood waves|Buzz cut|Low fade|Bald|" +
+    "Asymmetrical bob|Bald with sculpted hairline|Barrel curls|Bixie cut|" +
+    "Bob with curtain bangs|Braided high ponytail|Bubble ponytail|Cropped coils|Curly shag|" +
+    "Deep side-part waves|Double Dutch braids|Flat twists|Frohawk|Jumbo passion twists|" +
+    "Layered blowout|Loose beach waves|Long bohemian locs|Marcel waves|Microbraids|" +
+    "Natural coils with a side part|Razor-cut pixie|Roller set with pin curls|" +
+    "Sculpted finger-wave bob|Shoulder-length silk press|Side-swept afro|Slicked-back bob|" +
+    "Soft spiral curls|Tapered curls|Textured crop|Twist-out bob|Voluminous coily fro|" +
+    "Wet-look waves"],
+  ["hair-color", "Hair Color",
+    "Jet black|Espresso brown|Chocolate brown|Honey blonde|Platinum blonde|" +
+    "Copper|Cherry red|Burgundy|Blush pink|Silver-gray|Salt and pepper|Two-tone"],
+  ["wardrobe", "Clothing",
+    "Tailored suit|Velvet suit|Streetwear|Casual|Formal|Satin pajamas|" +
+    "Matching lounge set|Fitted blazer|Corset-inspired top with full coverage|" +
+    "Pleated skirt and cardigan|Denim jacket and jeans|Wide-leg trousers|" +
+    "Satin midi dress|Sequined dress|Evening gown|Tulle skirt and fitted top|" +
+    "Leather jacket and trousers|Oversized knit sweater|Varsity jacket|" +
+    "Tuxedo|Matching tracksuit|Romper|Overalls and tee|Vintage pin-up outfit|" +
+    "Satin evening separates|Satin wrap gown|Tailored skirt suit|Velvet blazer set|" +
+    "Athleisure set|Ballet wrap cardigan and pleated skirt|Bouclé jacket and matching skirt|" +
+    "Cable-knit sweater and straight-leg jeans|Cardigan and tailored shorts|" +
+    "Cargo pants and bomber jacket|Classic trench and tailored trousers|" +
+    "Color-blocked tracksuit|Cropped denim jacket and midi skirt|Double-breasted pantsuit|" +
+    "Embroidered denim set|Faux-leather trench and turtleneck|High-neck jumpsuit|" +
+    "Hoodie and joggers|Knit dress and long cardigan|Monochrome tailored separates|" +
+    "Oversized blazer and wide-leg trousers|Patent jacket and pleated skirt|Pinstripe suit|" +
+    "Pleated tennis skirt and polo|Rhinestone-trimmed denim jacket|" +
+    "Satin bomber and tailored shorts|Sweater vest and collared shirt|Tweed suit|" +
+    "Utility jumpsuit|Valentine cardigan and corduroys|Velour tracksuit|" +
+    "Velvet dinner jacket"],
+  ["wardrobe-detail", "Clothing Detail",
+    "Velvet lapels|Pearl buttons|Lace cuffs|Satin piping|Organza sleeves|" +
+    "Chenille patches|Embroidered trim|Rhinestone seams|Cheetah-print panels|" +
+    "Quilted fabric|Pleated panels|Color blocking"],
+  ["shoes", "Shoes",
+    "Stiletto pumps|Kitten heels|Slingback pumps|Platform heels|Block heels|" +
+    "Mules|Ballet flats|Mary Janes|Loafers|Oxfords|Dress boots|Ankle boots|" +
+    "Knee-high boots|Western boots|Rhinestone western boots|Retro sneakers|High-top sneakers|" +
+    "Slip-on sneakers|Strappy sandals|Fuzzy slippers|Baby booties|Barefoot|" +
+    "Canvas high-tops|Chelsea boots|Chunky platform sneakers|Color-blocked trainers|" +
+    "Crystal slingbacks|Espadrilles|Glitter high-tops|Gold strappy heels|" +
+    "Lace-up combat boots|Metallic ballet flats|Metallic platform sandals|Patent Mary Janes|" +
+    "Peep-toe pumps|Pointed-toe flats|Platform loafers|Rhinestone ankle boots|Satin pumps|" +
+    "Two-tone brogues|Velvet slippers|White court sneakers"],
+  ["jewelry", "Jewelry",
+    "Small pearl studs|Diamond studs|Small gold hoops|Silver hoops|" +
+    "Pearl strand|Layered chains|Pendant necklace|Choker|Charm bracelet|" +
+    "Gold bangles|Cocktail ring|Vintage brooch"],
+  ["accessory", "Accessories",
+    "Structured handbag|Satin clutch|Mini shoulder bag|Crossbody bag|" +
+    "Statement sunglasses|Silk scarf|Beret|Satin headband|Pearl hair clips|" +
+    "Opera gloves|Rhinestone belt|Wristwatch|Hair ribbon|Pocket square|" +
+    "Bow tie|Manicured nails|Hand mirror|Cellphone|" +
+    "Aviator glasses|Beaded handbag|Cat-eye glasses|Charm keychain|Clear-frame glasses|" +
+    "Compact mirror|Crystal barrette|Decorative hair comb|Embellished phone case|" +
+    "Fingerless gloves|Framed reading glasses|Fuzzy earmuffs|Heart-shaped sunglasses|" +
+    "Leather satchel|Mini backpack|Pearl-strap handbag|Quilted chain bag|Ribbon choker|" +
+    "Round-frame glasses|Silk pocket scarf|Studded cuff|Velvet headband|Vintage camera|" +
+    "Woven tote"],
+  ["pose", "Pose",
+    "Standing|Seated|Walking|Leaning|Dancing|Hand on hip|Arms crossed|" +
+    "Over-the-shoulder|Seated with crossed legs|Holding a gift"],
+  ["expression", "Expression", "Smiling|Confident|Thoughtful|Playful side-eye|" +
+    "Accomplished smile|Amused smirk|Big toothy grin|Bright-eyed surprise|" +
+    "Closed-mouth smile|Confident half-smile|Delighted gasp|Disapproving stare|Dreamy gaze|" +
+    "Exaggerated big-mouth laugh|Eye roll with both eyes open|Focused gaze|Gentle smile|" +
+    "Laughing mid-sentence|Mischievous grin|Open-mouth surprise|Playful pout|" +
+    "Pressed-lip side-eye|Proud smile|Raised eyebrow|Relaxed neutral expression|Sassy smirk|" +
+    "Serene gaze|Skeptical squint|Soft laugh|Straight-faced deadpan|Warm belly laugh"],
+  ["makeup", "Makeup",
+    "Bare face|Berry lip stain|Blush draping|Bronze smoky eye|Cherry red lipstick|" +
+    "Chrome inner corners|Classic winged liner|Clear gloss|Copper shimmer|Cut crease|" +
+    "Dewy skin|Editorial graphic liner|Faux freckles|Frosted pink lips|" +
+    "Glazed cheek highlight|Gold shimmer lid|Matte berry lip|Matte full glam|" +
+    "Monochrome pink makeup|No-makeup makeup|Nude gloss|Ombre lip|Peach blush|" +
+    "Pink shimmer lid|Plum smoky eye|Red graphic liner|Rhinestone eye accents|" +
+    "Rosy soft glam|Satin nude lip|Soft brown liner|Sun-kissed bronzer|Velvet red lip"],
+  ["lashes", "Lashes",
+    "Bare lashes|Bottom lash accents|Cat-eye flares|Cluster lashes|Colored lash tips|" +
+    "Defined natural lashes|Doll-eye lashes|Double-stacked volume|Feathered wisps|" +
+    "Half lashes|Individual corner lashes|Lifted and curled|Long separated lashes|" +
+    "Mascara-only definition|Soft wispy lashes|Spiky manga lashes|Squirrel-eye lashes|" +
+    "Voluminous strip lashes|Wet-look lash spikes"],
+  ["cosplay", "Cosplay",
+    "Art Deco detective|Ballet fairy|Candy shop chocolatier|Clockwork inventor|" +
+    "Cosmic pop star|Cyberpunk courier|Enchanted florist|Fantasy archer|Gothic librarian|" +
+    "Magical-girl heroine|Manga school hero|Masked ballroom guest|Moon guardian|" +
+    "Mythic forest guardian|Original comic-book hero|Original fashion doll|" +
+    "Pastel space explorer|Retro arcade hero|Retro roller-skate champion|Rose-garden fairy|" +
+    "Royal court tailor|Satin superhero|Steampunk airship pilot|Storybook adventurer|" +
+    "Valentine mail courier|Velvet vampire|Vintage circus ringmaster|Y2K pop idol"]
+];
+for (const [id, label, choices] of traits) {
+  dropdown(id, label, choices + "|Custom", "appearance-fields");
+  textField("custom-" + id, "Describe " + label.toLowerCase(), "appearance-fields");
+}
+const scene = dropdown("scene", "Setting",
+  "Luxury studio|Coffee shop|City street|Home|Garden|Abstract backdrop|Art gallery|" +
+  "Bakery window|Ballroom|Bookshop|Boutique hotel lobby|Candy shop|Chocolate atelier|" +
+  "Candlelit restaurant|City rooftop|Cozy living room|Dinner table|Drive-in cinema|" +
+  "Flower market|French patisserie|Gift-wrapping station|Greenhouse|High-fashion runway|" +
+  "Ice cream parlor|Jazz lounge|Luxury penthouse|Marble pedestal|Moonlit garden|" +
+  "Paris café terrace|Photo booth|Pink velvet lounge|Record shop|Retro diner|" +
+  "Rose garden|Satin-draped set|Stationery boutique|Sunset balcony|Train platform|" +
+  "Vintage postcard set|Window display|Custom",
+  "scene-fields");
+const customScene = textField("custom-scene", "Describe the setting", "scene-fields");
+const lighting = dropdown("lighting", "Lighting",
+  "Bright editorial lighting|Soft studio glow|Golden hour|Dramatic spotlight|" +
+  "Window light|Neon accent lighting|Candlelit glow|Diffused daylight|" +
+  "Fashion flash|High-key softbox|Low-key studio|Pink and red rim lights|" +
+  "Soft bokeh|Sunset backlight|Tungsten glow", "scene-fields");
+dropdown("artwork-format", "Artwork Format",
+  "Die-cut sticker artwork|Fashion editorial poster|Full-bleed character illustration|" +
+  "Retro stage graphic|Seasonal storefront illustration", "scene-fields");
+dropdown("composition-layout", "Composition Layout", [
+  ["Centered focal point", "Centered focal point"],
+  ["Diagonal composition", "Diagonal composition"],
+  ["Full-bleed layout", "Full-bleed layout"]
+], "scene-fields");
+textField("composition-notes", "Composition and art direction", "scene-fields");
+
+const dimensions = dropdown("dimensions", "Canvas Size",
+  "4:5|1:1|9:16|US Letter (8.5 × 11 in)", "scene-fields", false, "4:5");
+get("scene-fields").prepend(scene, customScene, lighting, dimensions);
+
+dropdown("designer", "Designer",
+  "Alexander McQueen|Alice + Olivia|Balenciaga|Burberry|Chanel|Dior|" +
+  "Dolce & Gabbana|Fendi|Gucci|Louis Vuitton|Prada|Schiaparelli|" +
+  "Tom Ford|Tory Burch|Valentino|Versace|Vivienne Westwood|Custom",
+  "designer-fields");
+textField("custom-designer", "Custom designer name", "designer-fields");
+textField("designer-notes", "Specific influence (fabric, silhouette, or styling)", "designer-fields");
+
+function checkboxGroup(id, title, choices, panel) {
+  const box = document.createElement("fieldset");
+  box.className = "choice-group wide";
+  const legend = document.createElement("legend");
+  legend.textContent = title;
+  const options = document.createElement("div");
+  options.className = "checks";
+  box.append(legend, options);
+  for (const choice of [...choices].sort(collator.compare)) {
+    const label = document.createElement("label");
+    const input = document.createElement("input");
+    input.type = "checkbox";
+    input.name = id;
+    input.value = choice;
+    label.append(input, " " + choice);
+    options.append(label);
+  }
+  get(panel).append(box);
+}
+
+function checkedValues(name) {
+  return Array.from(form.querySelectorAll('input[name="' + name + '"]:checked'),
+    input => input.value);
+}
+
+checkboxGroup("type-accents", "Typography accents", [
+  "Pearl trim", "Rhinestone edging", "Fine glitter", "Chocolate drizzle",
+  "Embroidery stitches", "Metallic foil highlights", "Candy shell edging",
+  "Velvet insets", "Gel highlights", "Sculpted bevel", "Double outline",
+  "Drop shadow", "Iridescent sheen", "Frosted edges"
+], "type-fields");
+textField("custom-type-accents", "Custom typography accents", "type-fields");
+checkboxGroup("hair-details", "Hair details", [
+  "Deep side part", "Center part", "Laid baby hairs", "Face-framing pieces",
+  "Loose tendrils", "Glossy finish", "Soft volume", "Natural texture"
+], "appearance-fields");
+textField("custom-hair-details", "Custom hair details", "appearance-fields");
+checkboxGroup("style-extras", "Additional clothing and accessories", [
+  "Pearl studs", "Small gold hoops", "Charm bracelet", "Silk scarf",
+  "Satin clutch", "Pearl hair clips", "Opera gloves", "Statement sunglasses",
+  "Rhinestone belt", "Pocket square", "Pearl buttons", "Embroidered trim"
+], "appearance-fields");
+textField("custom-style-extras", "Custom clothing and accessories", "appearance-fields");
+
+const mockupProducts = {
+  "Acrylic keychain": "show the artwork centered on a clear acrylic charm with a metal keyring",
+  "Canvas tote bag": "print on the front panel of a canvas tote, following the fabric lightly",
+  "Ceramic mug": "show the design on the outward-facing printable area of a ceramic mug",
+  "Crewneck sweatshirt": "print on the front chest of a crewneck with a natural fabric drape",
+  "Desk mat": "show the full design on a large stitched-edge desk mat",
+  "Die-cut sticker": "show one physical vinyl sticker with a visible die-cut edge and realistic backing",
+  "Framed art print": "show the artwork within a matted frame with subtle reflections",
+  "Greeting card": "show the artwork on the front of a folded card with the fold visible",
+  "Hoodie": "print on the front above the pocket and keep the design clear of the drawstrings",
+  "Journal": "apply to the front cover of a bound journal with its spine and page edges visible",
+  "Mouse pad": "apply to the top of a computer mouse pad with a clean edge and realistic fabric texture",
+  "Notebook": "apply to the front of a spiral notebook with the binding unobstructed",
+  "Phone case": "fit the art on the back of the case, clear of the camera cutout",
+  "Pillow": "center on the visible face of a throw pillow and follow the fabric gently",
+  "Planner": "apply to the planner’s front cover and keep tabs, binding and corners clear",
+  "Stainless steel tumbler": "apply to the printable area of a tapered tumbler and retain legibility",
+  "Sticker sheet": "feature the same design as one sticker on its backing sheet, with no invented variants",
+  "T-shirt": "print on the front chest of a T-shirt with realistic fabric and print detail"
+};
+dropdown("mockup-product", "Products", Object.keys(mockupProducts).join("|"), "mockup-fields");
+dropdown("mockup-setting", "Mockup Setting",
+  "Bright product studio|Cozy Valentine gift display|Desktop workspace|Flat lay|" +
+  "Gift-box presentation|Lifestyle room|Minimal neutral studio",
+  "mockup-fields");
+
+const motifGroups = {
+  "Classic Valentine motifs": [
+    "Hearts", "Broken hearts", "Cupid motifs", "Cupid arrows", "Lipstick kisses",
+    "Love letters", "Wax-sealed envelopes", "Vintage valentines", "Love locks",
+    "Teddy bears", "Bows", "Crowns", "Embossed heart cushions", "Gingham bows", "Glossy candy hearts"
+  ],
+  "Candy & desserts": [
+    "Conversation candies", "Boxed chocolates", "Chocolate truffles",
+    "Chocolate-dipped strawberries", "Swirl lollipops", "Candy ribbons",
+    "Macarons", "Frosted sugar cookies", "Cupcakes", "Candy pearls", "Red velvet cake"
+  ],
+  "Florals & gifts": [
+    "Roses", "Rose petals", "Peonies", "Tulips", "Baby’s breath", "Silk flowers",
+    "Mini bouquets", "Ribbon-wrapped gifts", "Gift tags", "Perfume bottles"
+  ],
+  "Finishing accents": [
+    "Pearl scatter", "Rhinestone clusters", "Fine glitter", "Sequin scatter",
+    "Metallic confetti", "Foil balloons", "Satin streamers", "Lace trim",
+    "Velvet trim", "Paper doilies", "Candlelight", "Soft sparkle"
+  ]
+};
+for (const [group, names] of Object.entries(motifGroups)
+  .sort(([a], [b]) => collator.compare(a, b))) {
+  checkboxGroup("embellishment", group, names, "embellishments");
+}
+dropdown("motif-placement", "Embellishment Placement",
+  "Around the lettering|On letter edges|Foreground props|Background scatter|" +
+  "Frame the composition|Along one corner|Around the character",
+  "embellishment-fields");
+dropdown("motif-density", "Embellishment Amount",
+  "Minimal|Balanced|Maximal", "embellishment-fields");
+textField("custom-motif", "Other embellishments", "embellishment-fields");
+
+dropdown("valentine-objects", "Valentine Objects",
+  Object.keys(optionDirections.character).join("|"), "valentine-object-fields");
+get("valentine-objects").open = true;
+
+dropdown("design-intensity", "Intensity",
+  [], "design-intensity-fields");
+dropdown("valentine-object-outfit", "Themed Outfits for Objects",
+  "Candy-shop apron and striped sneakers|Cherry-red runway jacket and platform boots|" +
+  "Cupid-inspired satin costume and gold boots|Designer-inspired Valentine runway look|" +
+  "Disco sequin jumpsuit and platform shoes|Dress to match the selected theme|" +
+  "Galentine’s party dress and pearl accessories|Heart-print streetwear and high-tops|" +
+  "Love-letter courier uniform and satchel|Pink satin pajamas and fuzzy slippers|" +
+  "Red velvet tuxedo and patent shoes|Rose-petal couture cape and heels|" +
+  "Strawberry-chocolate café uniform and Mary Janes|Valentine varsity jacket and sneakers",
+  "valentine-object-fields");
+
+const quotes = {
+  "True love": ["I CHOOSE YOU IN THE LITTLE THINGS", "STILL MY FAVORITE YES"],
+  "Heartfelt": ["YOU MAKE THE ORDINARY MATTER", "THERE IS ROOM FOR YOU HERE"],
+  "Playful": ["MEET ME BY THE DESSERT TABLE", "SWEET WITH A SIDE OF SPICE"],
+  "Flirty": ["I SAVED YOU A SEAT", "THAT SMILE WAS FOR YOU"],
+  "Witty": ["LOVE YOU, BUT DON'T TOUCH MY CHOCOLATE", "ASK ME AFTER DESSERT"],
+  "Sarcastic": ["OH GOOD, ANOTHER LOVE SONG", "ROMANCE, HOLD THE DRAMA"],
+  "Sassy": ["CUTE WITH TERMS AND CONDITIONS", "MY CHOCOLATE. MY RULES."],
+  "Funny": ["WE CAN SHARE EVERYTHING EXCEPT FRIES", "DESSERT IS MY PLUS ONE"],
+  "Nostalgic": ["BACK WHEN WE WROTE NOTES", "THE LONG WAY HOME WITH YOU"],
+  "Elegant": ["A LITTLE GRACE GOES A LONG WAY", "THE BEAUTY OF SMALL GESTURES"],
+  "Dramatic": ["MAKE AN ENTRANCE", "THE ROOM WENT QUIET"],
+  "Friendship": ["SAVED YOU A SEAT AND A SLICE", "HERE FOR THE WHOLE STORY"],
+  "Self-love": ["I KEEP MY PROMISES TO MYSELF", "I AM WORTH THE GOOD CHINA"],
+  "Anti-Valentine": ["BOOKED FOR A NIGHT IN", "KEEP THE FLOWERS. SEND THE FRIES."],
+  "Unconventional": ["MAKE IT WEIRD AND WELL DRESSED", "OUT OF OFFICE, IN MY ELEMENT"]
+};
+const generalQuotes = ["GOOD THINGS TAKE PRACTICE", "MAKE ROOM FOR GOOD IDEAS"];
+let generatedWords = "";
+let surprisePalette = "";
+let refreshFrame;
+
+const valentineQuoteBank = {
+  Witty: [
+    "YOU’RE A LOT. I LIKE A LOT.", "I LOVE YOU. UNFORTUNATELY.",
+    "YOU’RE MY FAVORITE INCONVENIENCE.", "I LIKE YOU MORE THAN MY PEACE AND QUIET.",
+    "YOU MAKE ME SMILE. I HAD PLANS NOT TO.", "WE’RE CUTE. IT’S GETTING OUT OF HAND."
+  ],
+  Flirty: [
+    "BE MINE… OR BE BLOCKED.", "WILD ABOUT YOU",
+    "FLIRT RESPONSIBLY. I MIGHT FLIRT BACK.", "YOU CAN SIT BY ME. THAT’S A BIG DEAL.",
+    "YOU LOOK LIKE MY NEXT BAD DECISION.", "COME CLOSER. I HAVE A COMPLIMENT.",
+    "VALENTINE, IS THAT SEAT TAKEN?",
+    "CUPID CAN CLOCK OUT. I GOT THIS.",
+    "BE MY VALENTINE. I’LL PICK DESSERT.",
+    "I SAW THE FLOWERS. I’M STILL LOOKING AT YOU.",
+    "YOU FREE ON THE 14TH? I’M ASKING FOR ME.",
+    "I ALREADY PICKED MY VALENTINE. COME GET YOUR CARD."
+  ],
+  Playful: [
+    "I LOVE IT WHEN YOU CALL ME BUNNY NOSE",
+    "YOU GET THE GOOD CHOCOLATE. SOMETIMES.", "I’D SHARE MY LAST TRUFFLE. MAYBE.",
+    "YOU HAD ME AT EXTRA DESSERT.", "MY FAVORITE SNACK IS TAKEN.",
+    "IT STARTED WITH A LOOK. THEN WE ORDERED CAKE."
+  ],
+  Heartfelt: [
+    "I STILL GET EXCITED WHEN IT’S YOU.", "KEEP CALLING ME THAT.",
+    "YOU MAKE THE ORDINARY FEEL LIKE A DATE.", "I LIKE THE WAY WE LAUGH.",
+    "MY SOFT SPOT HAS YOUR NAME ON IT.", "YOU FEEL LIKE THE GOOD PART OF MY DAY."
+  ],
+  Sexy: ["VALENTINE, KEEP THE LIGHTS LOW.", "THE CHOCOLATE CAN WAIT. KISS ME FIRST.", "CANDLELIGHT WAS A GOOD IDEA. SITTING THIS CLOSE WAS BETTER.", "WE CAN MISS THE DINNER RESERVATION.", "RED LIPSTICK. LOW LIGHTS. YOUR MOVE.", "KISS ME LIKE YOU PICKED THE PLAYLIST."],
+  Sweet: ["I STILL KEEP YOUR FIRST VALENTINE.", "HAPPY VALENTINE’S DAY. I’D STILL PICK YOU.", "I SAVED YOU THE CHOCOLATE YOU LIKE.", "LOVE YOU THROUGH EVERY FEBRUARY.", "I READ YOUR VALENTINE TWICE.", "MY FAVORITE FLOWERS ARE THE ONES YOU PICK."],
+  Sassy: ["THE ROSES ARE CUTE. WHAT TIME IS DINNER?", "CUPID, CHECK MY CALENDAR FIRST.", "BE MY VALENTINE. BRING YOUR OWN CHOCOLATE.", "I ACCEPT ROSES AND REAL PLANS.", "MY VALENTINE KNOWS MY ORDER.", "THE BOW IS CUTE. WHAT’S IN THE BOX?"],
+  Savage: ["YOU HAD ALL OF JANUARY TO MAKE PLANS.", "RETURN TO SENDER, VALENTINE.", "ROSES ARE RED. YOUR NUMBER IS BLOCKED.", "KEEP THE ROSES. I KEPT THE RECEIPT.", "YOUR VALENTINE TEXT CAN WAIT TILL THE 15TH.", "DON’T PUT MY NAME ON THOSE ROSES."]
+};
+const addedValentineQuotes = {
+  "Sexy": [
+    "Kiss Me Like You Missed Me.",
+    "Red Lips. Rich Taste. Zero Regrets.",
+    "Sweet Lips. Dangerous Intentions.",
+    "Love Me Slow. Kiss Me Like You Mean It.",
+    "Chocolate Melts. So Do I.",
+    "Dressed in Red. Thinking in Trouble.",
+    "Your Favorite Late-Night Distraction.",
+    "Less Talking. More Kissing.",
+    "Meet Me Where the Chemistry Lives.",
+    "A Little Sugar. A Lot of Temptation.",
+    "The Dress Is Cute. The Plans Are Better."
+  ],
+  "Flirty": [
+    "A Little Flirt Never Hurt.",
+    "Be My Valentine. Bring Your A-Game.",
+    "Flirt Responsibly. I Might Flirt Back.",
+    "You're Cute. Don't Make It Weird.",
+    "Cupid Who? I Picked You Myself.",
+    "Are You My Valentine or My Next Bad Decision?",
+    "I Like You More Than My Shopping Cart.",
+    "You Had Me at Hey, Gorgeous.",
+    "Stop Looking So Kissable.",
+    "Consider This Your Invitation to Flirt.",
+    "I'm Not Blushing. You're Just That Fine.",
+    "Catch Feelings. Not Attitudes."
+  ],
+  "Sassy": [
+    "Single, Stunning, and Slightly Dangerous.",
+    "Sweet Face. Savage Energy.",
+    "I'm the Valentine They Warned You About.",
+    "Too Fine for Mixed Signals.",
+    "Love Me Loud or Leave Me Alone.",
+    "Chocolate-Covered Confidence.",
+    "Darling, I'm the Whole Love Story.",
+    "Too Glam to Give a Damn, Valentine.",
+    "Pretty, Paid, and Practicing Self-Love.",
+    "My Standards Don't Take Valentine's Day Off.",
+    "Be Mine? Baby, Be Worth It.",
+    "Roses Are Red. My Standards Are High.",
+    "Love Looks Good on Me. So Does Luxury.",
+    "Booked, Beautiful, and Unbothered.",
+    "Soft Heart. Expensive Taste.",
+    "Sweet Enough to Love. Bold Enough to Leave.",
+    "I'm the Gift. You're Welcome."
+  ],
+  "Funny": [
+    "Love at First Bite.",
+    "You're Sweeter Than Chocolate. Barely.",
+    "I'd Share My Last Truffle. Maybe.",
+    "You Get the Good Chocolate. Sometimes.",
+    "Be Mine. But Don't Touch My Snacks.",
+    "I Love You More Than Wi-Fi. Almost.",
+    "Roses Are Red. I'm Going to Bed.",
+    "My Valentine Has Four Legs and an Attitude.",
+    "Love Is in the Air. So Is My Allergy Medicine.",
+    "Cupid, Please Review My Application."
+  ],
+  "Friendship": [
+    "Soul Sisters Before Sweethearts.",
+    "My Girls Are My Forever Valentines.",
+    "Good Friends. Great Wine. Zero Drama.",
+    "Love You, Bestie. Even When You're Extra.",
+    "Friends Who Slay Together, Stay Together.",
+    "Our Friendship Is the Real Love Story.",
+    "Chocolate, Champagne, and My Favorite Girls.",
+    "You're the Pink to My Red.",
+    "Galentine's Day: Because Besties Deserve Flowers Too.",
+    "Love Is Cute. Sisterhood Is Everything."
+  ],
+  "Savage": [
+    "You Lost Me. Not My Number.",
+    "Roses Are Red. Your Chances Are Dead.",
+    "No Valentine. No Problem. No Settling.",
+    "You Were a Lesson, Not a Love Story.",
+    "Love Is Blind. My Standards Aren't.",
+    "Return to Sender. I Know My Worth.",
+    "Keep the Flowers. Bring Accountability.",
+    "My Peace Is Not Available for Delivery.",
+    "You Can't Break a Heart You No Longer Have Access To.",
+    "I Don't Chase. I Replace Bad Energy."
+  ]
+};
+
+function quoteKey(text) {
+  return text.trim().toLowerCase().replace(/[‘’]/g, "'").replace(/\.$/, "");
+}
+
+const preferredValentineWording = new Map(
+  Object.values(addedValentineQuotes).flat().map(quote => [quoteKey(quote), quote])
+);
+
+function uniqueQuotes(quotes) {
+  const unique = new Map();
+  for (const quote of quotes) {
+    const key = quoteKey(quote);
+    if (!unique.has(key)) unique.set(key, preferredValentineWording.get(key) || quote);
+  }
+  return [...unique.values()];
+}
+
+const selectableValentineQuotes = uniqueQuotes([
+  ...Object.values(valentineQuoteBank).flat(),
+  ...Object.values(addedValentineQuotes).flat()
+]);
+const quoteCategories = new Map();
+for (const bank of [valentineQuoteBank, addedValentineQuotes]) {
+  for (const [mood, quotes] of Object.entries(bank)) {
+    for (const quote of quotes) quoteCategories.set(quoteKey(quote), mood);
+  }
+}
+const quoteChoices = selectableValentineQuotes.map(quote =>
+  [quote, quote, quoteCategories.get(quoteKey(quote))]
+);
+dropdown("quote-choice", "Pick a Valentine Quote", quoteChoices, "words-fields");
+textField("custom-quote-choice", "Custom Valentine quote", "words-fields");
+textField("custom-variation-count", "Custom number of designs (1–5)", "variation-fields", "number");
+get("custom-variation-count").min = "1";
+get("custom-variation-count").max = "5";
+
+for (const [id, { inputs, label, panel }] of menus) {
+  const customId = "custom-" + id;
+  const customField = get(customId + "-field") ||
+    textField(customId, "Custom " + label.toLowerCase(), panel);
+  const input = get(customId);
+  const caption = customField.querySelector("label");
+  if (!caption.textContent.toLowerCase().startsWith("custom")) {
+    caption.textContent = "Custom · " + caption.textContent;
+  }
+  const customOption = inputs.find(option => option.value === "Custom");
+  customField.className = "field choice-custom";
+  get(id).append(customField);
+  input.addEventListener("input", () => {
+    customOption.checked = Boolean(input.value.trim());
+    if (customOption.checked) {
+      for (const option of inputs) {
+        if (option !== customOption && (!option.value || singleChoiceMenus.has(id))) {
+          option.checked = false;
+        }
+      }
+    }
+    updateMenu(id);
+  });
+}
+
+const valentineQuotes = {
+  Witty: ["LOVE YOU. KEEP YOUR HANDS OFF MY CHOCOLATE.", "TRUFFLES BEFORE TROUBLE"],
+  Friendship: ["GALENTINE’S LOOKS GOOD ON US", "VALENTINE TO MY DAY ONE"],
+  "Self-love": ["MY OWN VALENTINE", "I BROUGHT MYSELF FLOWERS"],
+  "Anti-Valentine": ["KEEP THE DATE. SEND THE CHOCOLATE.", "CUPID CAN LEAVE A MESSAGE"],
+  Elegant: ["WITH LOVE, ALWAYS", "SEALED WITH LOVE"],
+  Playful: ["YOU’RE SWEETER THAN CHOCOLATE", "LOVE AT FIRST BITE"]
+};
+const defaultValentineQuotes = ["HAPPY VALENTINE’S DAY", "BE MY VALENTINE", "WITH LOVE, ALWAYS"];
+
+function quoteOptions(mood) {
+  if (value("theme") !== "valentine") return quotes[mood] || generalQuotes;
+  if (!mood) return selectableValentineQuotes;
+  const options = uniqueQuotes([
+    ...(valentineQuoteBank[mood] || []),
+    ...(valentineQuotes[mood] || []),
+    ...(addedValentineQuotes[mood] || [])
+  ]);
+  return options.length ? options : defaultValentineQuotes;
+}
+
+// Each preset supplies a full look and leaves user-entered artwork wording editable.
+const presets = [
+  ["Galentine’s Couture Runway", "type", "Chocolate, Champagne, and My Favorite Girls.",
+    {mood:"Friendship", material:"Pearls", "second-material":"Satin ribbon",
+      "material-layout":"Use on letter edges", "letter-style":"Calligraphy",
+      "design-intensity":"Over-the-Top", palette:"Valentine classics",
+      "valentine-objects":["Dancing disco heart", "Drama queen rose", "Heart balloon with a big ego", "Love letter with a smirk"],
+      "valentine-object-outfit":"Custom",
+      "custom-valentine-object-outfit":"Disco heart in a pearl-trimmed blush tweed jacket and ivory boots; " +
+        "rose in a sculpted burgundy peplum suit and red pumps; foil heart balloon in a red velvet tuxedo jacket and pointed heels; " +
+        "love letter in a geometric blush satin coat with a wax-seal clasp and cream ankle boots",
+      "scene":"Custom", "custom-scene":"Burgundy velvet couture runway with a red carpet and warm rose spotlights",
+      "composition-layout":"Custom", "custom-composition-layout":"Stack oversized pearl calligraphy in the upper half. " +
+        "Stage the four full-body object characters along the runway below in distinct poses"},
+    ["Pearl scatter", "Wax-sealed envelopes"]],
+  ["Chocolate Love Note", "type", "LOVE AT FIRST BITE",
+    {material:"Molded chocolate", finish:"Glossy", "letter-style":"Bubble",
+      "second-material":"White chocolate", "material-layout":"Use on letter edges"},
+    ["Chocolate truffles", "Wax-sealed envelopes"]],
+  ["Velvet Valentine", "type", "WITH LOVE, ALWAYS",
+    {material:"Velvet", finish:"Plush", "letter-style":"Elegant editorial serif",
+      palette:"Romantic luxe", "type-effect":"Inlaid pearls"},
+    ["Pearl scatter", "Velvet trim"]],
+  ["Candy Shop Crush", "type", "BE MINE",
+    {material:"Hard candy", finish:"Translucent", "letter-style":"Retro groovy",
+      palette:"Pastel", pattern:"Polka dot", target:"Background"},
+    ["Conversation candies", "Swirl lollipops"]],
+  ["Cherry Chrome", "type", "VALENTINE ENERGY",
+    {material:"Chrome", finish:"Mirror chrome", "letter-style":"Y2K futuristic",
+      palette:"Cherry chrome", "type-effect":"Rim lighting"},
+    ["Foil balloons"]],
+  ["Galentine’s Editorial", "both", "VALENTINE TO MY DAY ONE",
+    {character:"Custom", "custom-character":"two adult best friends",
+      style:"Fashion editorial illustration", wardrobe:"Tailored suit", shoes:"Mules",
+      "letter-style":"Magazine cutout", mood:"Friendship"},
+    ["Ribbon-wrapped gifts", "Metallic confetti"]],
+  ["My Own Valentine", "both", "MY OWN VALENTINE",
+    {character:"Woman", style:"Fashion editorial illustration", wardrobe:"Satin midi dress",
+      hair:"Silk press", shoes:"Slingback pumps", designer:"Dior",
+      "letter-style":"High-contrast fashion serif", mood:"Self-love"},
+    ["Mini bouquets", "Wax-sealed envelopes"]],
+  ["Love in the City", "both", "MEET ME ON VALENTINE’S",
+    {character:"Couple", wardrobe:"Formal", scene:"City street",
+      lighting:"Golden hour", "letter-style":"Art Deco", palette:"Romantic luxe"},
+    ["Love locks", "Wax-sealed envelopes"]],
+  ["Strawberry Social", "type", "SWEET ON YOU",
+    {material:"Strawberry glaze", finish:"High-gloss lacquer", "letter-style":"Brush script",
+      palette:"Strawberry cream", "type-effect":"Chocolate drizzle"},
+    ["Chocolate-dipped strawberries"]],
+  ["Cheetah Crush", "both", "WILD ABOUT YOU",
+    {character:"Woman", style:"Glossy 3D cartoon", wardrobe:"Velvet suit",
+      hair:"Pin curls", pattern:"Cheetah", target:"Outfit", material:"Molded chocolate"},
+    ["Ribbon-wrapped gifts"]],
+  ["Pearl Love Letter", "type", "SEALED WITH LOVE",
+    {material:"Pearls", "second-material":"Satin ribbon",
+      "material-layout":"Use on letter edges", "letter-style":"Calligraphy"},
+    ["Wax-sealed envelopes", "Pearl scatter"]],
+  ["No Date, Extra Dessert", "both", "KEEP THE DATE. SEND THE CHOCOLATE.",
+    {character:"Woman", style:"Big-mouth caricature", wardrobe:"Satin pajamas",
+      hair:"Jumbo roller set", expression:"Playful side-eye", mood:"Anti-Valentine",
+      "letter-style":"Bubble"},
+    ["Boxed chocolates", "Frosted sugar cookies"]],
+  ["Teddy Bear Delivery", "character", "",
+    {character:"Custom", "custom-character":"one teddy bear gift courier",
+      style:"Glossy 3D cartoon", pose:"Holding a gift", palette:"Strawberry cream"},
+    ["Ribbon-wrapped gifts", "Wax-sealed envelopes"]],
+  ["Vintage Valentine", "type", "TO MY VALENTINE",
+    {material:"Paper cutout", finish:"Letterpress", "letter-style":"Vintage serif",
+      "type-effect":"Layered paper edges", palette:"Vintage Valentine"},
+    ["Vintage valentines", "Paper doilies"]],
+  ["Red Carpet Romance", "character", "",
+    {character:"Couple", wardrobe:"Formal", designer:"Tom Ford", palette:"Romantic luxe",
+      lighting:"Dramatic spotlight", style:"Photorealistic"},
+    ["Candlelight", "Perfume bottles", "Ribbon-wrapped gifts"]],
+  ["Chenille Crush", "type", "VALENTINE CLUB",
+    {material:"Chenille", finish:"Stitched", "letter-style":"Varsity",
+      "type-effect":"Stitched border", palette:"Vintage Valentine"},
+    ["Wax-sealed envelopes"]]
+];
+const characterPresets = [
+  ["Café Valentine Sticker", "both", "VALENTINE CAFÉ ENERGY",
+    {character:"Custom", "custom-character":"one original adult woman",
+      style:"Glossy fashion chibi", hair:"High puff", wardrobe:"Matching tracksuit",
+      shoes:"High-top sneakers", accessory:"Mini shoulder bag", palette:"Pink lacquer",
+      material:"Puffy vinyl", "letter-style":"Bubble", "type-layout":"Centered stack",
+      "second-material":"Gel", "material-layout":"Use on accent words only",
+      "artwork-format":"Die-cut sticker artwork",
+      "composition-notes":"A full-body character holds an unlettered takeaway cup. " +
+        "Use stacked glossy bubble lettering with a sweeping script treatment on ENERGY. " +
+        "Keep her silhouette and the words linked with one clean contour."},
+    ["Chocolate-dipped strawberries", "Soft sparkle"]],
+  ["Glam Couple and Yorkie", "character", "",
+    {character:"Custom", "custom-character":"one original adult couple and their Yorkshire terrier",
+      style:"Glossy 3D fashion doll", palette:"Black satin and blush",
+      pattern:"Polka dot", target:"Outfit", shoes:"Rhinestone western boots",
+      scene:"Pink velvet lounge", lighting:"Soft bokeh",
+      "artwork-format":"Full-bleed character illustration",
+      "composition-notes":"Full-body pose with the Yorkie centered between them. Give one adult " +
+        "a silver wave set and a black-and-blush satin wrap gown. Give the other salt-and-pepper " +
+        "curls, a tailored denim jacket and satin accents. Use small jewelry and warm gold reflections."},
+    ["Foil balloons", "Ribbon-wrapped gifts", "Wax-sealed envelopes"]],
+  ["Hot Pink Power Valentine", "character", "",
+    {character:"Woman", appearance:"African descent", age:"Adult",
+      style:"Glossy fashion chibi", hair:"Pixie", wardrobe:"Custom",
+      "custom-wardrobe":"a hot pink tailored pantsuit with black satin lapels and a fitted black top",
+      shoes:"Platform heels", accessory:"Structured handbag", palette:"Pink lacquer",
+      scene:"Boutique hotel lobby", pose:"Hand on hip", lighting:"Fashion flash",
+      "artwork-format":"Full-bleed character illustration",
+      "composition-notes":"Full-length fashion pose on reflective black marble. Use warm gold " +
+        "architectural lighting and place one wrapped Valentine gift beside the figure."},
+    ["Ribbon-wrapped gifts", "Wax-sealed envelopes"]],
+  ["Midnight Valentine Stage", "both", "LOVE TAKES THE STAGE",
+    {character:"Woman", appearance:"African descent", style:"Big-mouth retro diva caricature",
+      hair:"Hollywood waves", wardrobe:"Sequined dress", shoes:"Platform heels",
+      palette:"Ruby and emerald", material:"Metallic foil", finish:"Deep 3D extrusion",
+      "letter-style":"Condensed sans", "type-effect":"Double outline",
+      "artwork-format":"Retro stage graphic", lighting:"Dramatic spotlight",
+      "composition-notes":"One adult soul-stage diva with glossy exaggerated lips and a vintage gold " +
+        "microphone. Use oversized gold lettering, ruby extrusion, and emerald halftone rays. " +
+        "Keep the full phrase readable around her silhouette."},
+    ["Metallic confetti", "Wax-sealed envelopes"]],
+  ["Penthouse Self-Love", "character", "",
+    {character:"Woman", appearance:"African descent", style:"Glossy 3D fashion doll",
+      hair:"Pixie", wardrobe:"Tailored skirt suit", shoes:"Platform heels",
+      accessory:"Structured handbag", palette:"Black satin and blush",
+      scene:"Luxury penthouse", lighting:"Sunset backlight", pose:"Leaning",
+      "artwork-format":"Full-bleed character illustration",
+      "composition-notes":"A full-body adult fashion doll leans beside a marble desk, wearing a " +
+        "pink skirt suit with black lapels and holding a phone. Show a warm city skyline through " +
+        "floor-to-ceiling glass with rose-pink reflections."},
+    ["Boxed chocolates", "Mini bouquets", "Wax-sealed envelopes"]],
+  ["Sassy Valentine Poster", "both", "CUTE WITH VALENTINE CONDITIONS",
+    {character:"Woman", appearance:"African descent", style:"Editorial cartoon realism",
+      hair:"Afro", wardrobe:"Fitted blazer", pose:"Arms crossed",
+      expression:"Playful side-eye", palette:"STG pink/green", material:"Puffy vinyl",
+      "letter-style":"Condensed sans", "type-effect":"Double outline",
+      "artwork-format":"Fashion editorial poster",
+      "composition-notes":"Put the character on the left and an oversized tiered headline on the right. " +
+        "Use hot pink and white lettering with black dimensional shadows, emerald framing and ruby Valentine accents."},
+    ["Foil balloons", "Wax-sealed envelopes"]],
+  ["Sweet Corner Gift Shop", "character", "",
+    {character:"Custom", "custom-character":"one original adult woman holding her black cat",
+      style:"Glossy fashion chibi", hair:"Hollywood waves", wardrobe:"Tulle skirt and fitted top",
+      shoes:"Mary Janes", palette:"Strawberry cream", scene:"Stationery boutique",
+      lighting:"Candlelit glow", "artwork-format":"Seasonal storefront illustration",
+      "composition-notes":"An intimate Valentine gift boutique with layered parcels, candy displays " +
+        "and warm window lights. Show an expressive full-body character in a cherry knit top and " +
+        "blush tulle, with the black cat clearly visible. Keep display tags unlettered."},
+    ["Boxed chocolates", "Ribbon-wrapped gifts", "Wax-sealed envelopes"]]
+];
+
+const newValentineLooks = [
+  ["Be Mine in Chrome", "both", valentineQuoteBank.Flirty[0],
+    {character:"Woman", age:"Adult", style:"Glossy fashion chibi", hair:"Messy bun",
+      expression:"Playful pout", makeup:"Berry lip stain", material:"Chrome",
+      "second-material":"Gel", "material-layout":"Use on accent words only",
+      "letter-style":"Bubble", palette:"Cherry chrome", pattern:"Gingham", target:"Props",
+      "composition-notes":"Use mirror-silver for the opening words and rose-pink inflated chrome for the focal word. " +
+        "Set the final beat on a cream ribbon banner. Pair the portrait with a cranberry gingham bow and soft knitwear."},
+    ["Hearts", "Bows", "Lipstick kisses"]],
+  ["Bunny Nose Couple", "both", valentineQuoteBank.Playful[0],
+    {character:"Couple", age:"Adult", style:"Glossy 3D fashion doll", material:"Puffy vinyl",
+      "second-material":"Custom", "custom-second-material":"pink faux fur and cream animal-print plush",
+      "material-layout":"Use on accent words only", palette:"Strawberry cream",
+      "artwork-format":"Die-cut sticker artwork",
+      "composition-notes":"Show an adult couple sharing a cheek kiss above the wording. " +
+        "Use glossy cherry-red lettering, a cream script banner and contrasting plush textures on the nickname."},
+    ["Hearts", "Bows", "Roses", "Foil balloons", "Red velvet cake"]],
+  ["Chocolate Zebra Glam", "both", valentineQuoteBank.Flirty[1],
+    {character:"Woman", age:"Adult", style:"Glossy fashion chibi", hair:"Pixie",
+      wardrobe:"Custom", "custom-wardrobe":"black crushed-velvet evening dress with a zebra-print sash",
+      material:"Molded chocolate", finish:"Glossy", "letter-style":"Bubble",
+      palette:"Custom", "custom-palette":"cocoa brown, black, ivory and silver",
+      pattern:"Zebra", target:"Lettering",
+      "composition-notes":"Place the character beside plump chocolate lettering. Confine the zebra print to the " +
+        "letter edging and sash. Use a hand-heart pose and sculpted chocolate truffles as accents."},
+    ["Hearts", "Bows", "Chocolate truffles"]],
+  ["Mature Velvet Valentine", "both", valentineQuoteBank.Witty[0],
+    {character:"Woman", age:"Mature Adult", style:"Editorial cartoon realism",
+      hair:"Locs", "hair-color":"Salt and pepper", wardrobe:"Custom",
+      "custom-wardrobe":"ruby velvet top with a blush satin bow",
+      expression:"Amused smirk", material:"Velvet", "second-material":"Molded chocolate",
+      "material-layout":"Use on accent words only", "letter-style":"Slab serif",
+      palette:"Burgundy, pink and white",
+      "composition-notes":"Keep natural mature features and silver locs visible above a stacked two-beat headline. " +
+        "Use ruby velvet lettering, slim gold edges, chocolate drips, and embossed heart cushions."},
+    ["Hearts", "Bows", "Velvet trim"]],
+  ["Silver Waves and Chocolate Drip", "both", valentineQuoteBank.Witty[1],
+    {character:"Woman", age:"Mature Adult", style:"Editorial cartoon realism",
+      hair:"Finger waves", "hair-color":"Silver-gray", wardrobe:"Custom",
+      "custom-wardrobe":"ruby velvet coat with rose-pink animal-print lapels",
+      expression:"Playful side-eye", material:"Velvet", "type-effect":"Chocolate drizzle",
+      "letter-style":"Slab serif", palette:"Burgundy, pink and white",
+      "composition-notes":"Frame the silver-haired portrait with a curved opening line and a bold punchline below. " +
+        "Use dimensional chocolate drips and glossy ruby heart accents."},
+    ["Hearts", "Velvet trim"]]
+];
+
+function renderPresets(items, container) {
+  for (const [name, mode, words, settings, motifs] of [...items]
+    .sort(([a], [b]) => collator.compare(a, b))) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = name;
+    button.setAttribute("aria-pressed", "false");
+    button.addEventListener("click", () => applyPreset(button, mode, words, settings, motifs));
+    get(container).append(button);
+  }
+}
+renderPresets([...presets, ...characterPresets, ...newValentineLooks], "preset-buttons");
+
+function pick(items) {
+  return items[Math.floor(Math.random() * items.length)];
+}
+
+function getMode() {
+  return form.elements.mode.value;
+}
+
+function syncFields() {
+  for (const id of menus.keys()) updateMenu(id);
+  const mode = getMode();
+  const exactWords = value("words");
+  const hasWords = Boolean(exactWords.trim() || choice("quote-choice") || generatedWords);
+  const hasType = mode !== "character" || hasWords;
+  const hasCharacter = mode !== "type";
+  const character = value("character");
+  const characters = menuValues("character");
+  const paired = characters.length > 1 ||
+    characters.some(option => ["Couple", "Grandparents", "Multigenerational pair"].includes(option));
+  const showVariationWording = variationCount() > 1 && hasType;
+  get("variation-wording").hidden = !showVariationWording;
+  get("variation-help").hidden = !showVariationWording;
+  get("type-panel").hidden = !hasType;
+  get("character-panel").hidden = !hasCharacter;
+  get("appearance-panel").hidden = !hasCharacter;
+  const activeQuote = choice("quote-choice") || generatedWords;
+  get("words-hint").textContent = activeQuote
+    ? "Selected quote: " + activeQuote + " · Exact Words take priority."
+    : value("theme") === "valentine" && mode !== "character"
+      ? "Default text: HAPPY VALENTINE’S DAY. Type your own words to replace it."
+      : "Optional in Character Only mode.";
+  get("hex-field").hidden = !menuValues("palette").includes("Custom HEX");
+  get("target-field").hidden = !choice("pattern");
+  get("exact-age-field").hidden = paired;
+  get("reference-options").hidden = !get("reference").files.length;
+  get("reference-edit-field").hidden = !get("edit-reference").checked;
+  get("footer-field").hidden = !get("footer").checked;
+  get("material-layout-field").hidden = !choice("second-material");
+  const hasMotifs = Boolean(
+    checkedValues("embellishment").length ||
+    value("custom-motif").trim()
+  );
+  get("motif-placement-field").hidden = !hasMotifs;
+  get("motif-density-field").hidden = !hasMotifs;
+  return { mode, exactWords, hasType, hasCharacter, character, paired };
+}
+
+function choice(id, options = menuValues(id)) {
+  return options.map(option =>
+    option === "Custom" ? value("custom-" + id).trim() : option
+  ).filter(Boolean).join(", ");
+}
+
+function buildArtworkPrompt(state, variation = {}) {
+  const readOptions = id => variation.options?.[id] || menuValues(id);
+  const read = id => menus.has(id) ? readOptions(id)[0] || "" : value(id);
+  const readChoice = id => choice(id, readOptions(id));
+  const { mode, exactWords, hasType, hasCharacter, character, paired } = state;
+  const valentine = read("theme") === "valentine";
+  const words = variation.words ?? (exactWords.trim() ? exactWords : readChoice("quote-choice") ||
+    generatedWords || (valentine && mode !== "character" ? defaultValentineQuotes[0] : ""));
+  const objectSelections = readOptions("valentine-objects");
+  const objectNames = readChoice("valentine-objects");
+  const lines = {
+    type: [objectNames
+      ? "Create ONE premium typography-led artwork featuring the selected Valentine object characters."
+      : "Create ONE premium typography-only artwork. Use no character."],
+    character: ["Create ONE premium character-led artwork."],
+    both: ["Create ONE premium artwork combining typography and character art."]
+  }[mode];
+  const issues = [];
+  if (valentine) {
+    lines.push("Occasion: Valentine’s Day. Make the artwork visibly Valentine-themed.");
+  }
+  const add = (label, detail) => {
+    if (detail) lines.push(label + ": " + detail + ".");
+  };
+  if (read("theme") === "Custom") addChoice("theme", "Occasion");
+
+  if (words) {
+    lines.push("Set these exact words, preserving case and punctuation:");
+    lines.push("“" + words + "”");
+  } else if (mode === "character") {
+    lines.push("Leave out headline lettering. Include only explicitly requested marks or footers.");
+  } else {
+    issues.push("Enter Exact Words or use Generate a Quote.");
+  }
+  addChoice("mood", "Mood");
+  if (readOptions("design-intensity").length) {
+    addChoice("design-intensity", "Design intensity");
+    if (readChoice("design-intensity")) {
+      lines.push("Keep the selected wording legible and the main subject recognizable.");
+    }
+  }
+  if (read("quote-choice") === "Custom" && !readChoice("quote-choice")) {
+    issues.push("Enter your custom Valentine quote.");
+  }
+
+  function addChoice(id, label) {
+    const detail = readChoice(id);
+    if (readOptions(id).includes("Custom") && !read("custom-" + id).trim()) {
+      issues.push("Complete the custom entry for " + label + ".");
+    }
+    add(label, detail);
+    for (const option of readOptions(id)) {
+      const direction = optionDirections[id]?.[option];
+      if (direction) lines.push(direction + ".");
+    }
+  }
+
+  function addChecked(id, label) {
+    const items = [...checkedValues(id), read("custom-" + id).trim()].filter(Boolean);
+    add(label, [...new Set(items)].join(", "));
+  }
+
+  if (hasType) {
+    const primary = readChoice("material");
+    const secondary = readChoice("second-material");
+    if (readOptions("material").includes("Custom") && !read("custom-material").trim()) {
+      issues.push("Describe the primary letter material.");
+    }
+    if (primary) {
+      lines.push("Physically construct the letters from " +
+        (readOptions("material").includes("Custom") ? primary : primary.toLowerCase()) +
+        ". Show authentic depth and material detail.");
+      if (readOptions("material").length > 1) {
+        lines.push("Assign primary materials to distinct letter surfaces or words while keeping the phrase legible.");
+      }
+    }
+    addChoice("finish", "Typography Finish");
+    for (const [id, label] of typeOptions) {
+      if (id === "material-layout" && !secondary) continue;
+      if (id === "font") {
+        addChoice(id, "Font family reference");
+        if (readOptions(id).length > 1) {
+          lines.push("Assign the font references to distinct words or text levels for clear hierarchy.");
+        }
+      } else {
+        addChoice(id, label);
+      }
+    }
+    addChecked("type-accents", "Typography accents");
+    if (secondary && !primary) {
+      issues.push("Choose a primary letter material to pair with the secondary material.");
+    }
+  }
+  const materials = readOptions("material");
+  const incompatible = {
+    "Translucent": ["Velvet", "Denim", "Faux fur", "Wood"],
+    "Dripping": ["Wood", "Crochet", "Leather", "Embroidery"],
+    "Stitched": ["Glass", "Hard candy"]
+  };
+  if (hasType) {
+    for (const finish of readOptions("finish")) {
+      const clashes = materials.filter(material => incompatible[finish]?.includes(material));
+      if (clashes.length) {
+        lines.push("Use " + finish.toLowerCase() + " on compatible surfaces, keeping it off " +
+          clashes.join(", ").toLowerCase() + ".");
+      }
+    }
+  }
+
+  const palettes = readOptions("palette").map(option => {
+    if (option === "Surprise Me") return surprisePalette;
+    if (option === "Custom") {
+      const customPalette = read("custom-palette").trim();
+      if (!customPalette) issues.push("Describe the custom palette.");
+      return customPalette;
+    }
+    if (option !== "Custom HEX") return paletteValues[option];
+    const hexes = read("hex").trim().split(/[,\s]+/);
+    if (hexes.every(hex => /^#?(?:[\da-f]{3}|[\da-f]{6})$/i.test(hex))) {
+      return hexes.map(hex => "#" + hex.replace(/^#/, "")).join(", ");
+    }
+    issues.push("Enter valid HEX colors such as #FF4FA3, #1F8F5F.");
+    return "";
+  }).filter(Boolean);
+  add("Palette", palettes.join("; ") || (valentine ? paletteValues["Valentine classics"] : ""));
+  if (palettes.length > 1) lines.push("Combine the selected palettes using a clear dominant color and supporting accents.");
+
+  const pattern = readChoice("pattern");
+  const targets = readOptions("target");
+  if (readOptions("pattern").includes("Custom") && !read("custom-pattern").trim()) {
+    issues.push("Describe the custom pattern.");
+  }
+  const validTargets = targets.filter(target =>
+    (target !== "Outfit" || hasCharacter) && (target !== "Lettering" || hasType));
+  if (pattern && validTargets.length !== targets.length) {
+    issues.push("Choose pattern targets that fit the current creative mode.");
+  }
+  if (pattern && (!targets.length || validTargets.length)) {
+    const destinations = validTargets.map(target =>
+      target === "Custom" ? read("custom-target").trim() : target.toLowerCase()).filter(Boolean);
+    if (validTargets.includes("Custom") && !read("custom-target").trim()) {
+      issues.push("Describe where to apply the pattern.");
+    }
+    add("Pattern", destinations.length
+      ? pattern + " applied to " + destinations.join(", ") : pattern);
+  }
+
+  if (hasCharacter) {
+    addChoice("character", "Character");
+    addChoice("age", "Age group");
+    const ageGroups = readOptions("age");
+    const agesByCharacter = read("pair-ages").trim();
+    const exactAge = paired || agesByCharacter ? "" : read("exact-age");
+    if (agesByCharacter) {
+      add("Ages by person", agesByCharacter);
+      lines.push("Use the individual age assignments wherever they refine the selected age groups.");
+    } else if (!paired && !get("exact-age").validity.valid) {
+      issues.push("Enter an exact age as a whole number of years, zero or higher.");
+    } else if (exactAge) {
+      add("Exact age", exactAge + " years old");
+      if (ageGroups.length) lines.push("Use the exact age for the subject.");
+      const limits = {
+        Baby: [0, 1], Girl: [0, 17], Boy: [0, 17], Teen: [13, 17],
+        Woman: [18, Infinity], Man: [18, Infinity]
+      }[character];
+      if (limits && (+exactAge < limits[0] || +exactAge > limits[1])) {
+        issues.push("Choose a character type that fits the exact age, or use Custom.");
+      }
+    } else if (ageGroups.length > 1 || paired) {
+      lines.push("Show the selected characters and age groups together in one coherent scene.");
+    }
+    addChoice("style", "Character style");
+    for (const [id, label] of traits) addChoice(id, label);
+    addChecked("hair-details", "Hair details");
+    addChecked("style-extras", "Additional clothing and accessories");
+    if (readChoice("shoes")) lines.push("Frame the character so the chosen footwear is visible.");
+  }
+
+  if (readOptions("scene").includes("Custom") && !read("custom-scene").trim()) {
+    issues.push("Describe the custom setting.");
+  }
+  addChoice("designer", "Designer inspiration");
+  add("Designer styling notes", read("designer-notes").trim());
+  if (readChoice("designer")) {
+    lines.push(hasCharacter
+      ? "Express the influence through original styling, fabric, silhouette and accessories."
+      : "Express the influence through original materials, palette and editorial composition.");
+    lines.push("Use original artwork with no visible designer marks or monograms.");
+  }
+  add("Setting", readChoice("scene"));
+  if (readOptions("scene").length > 1) {
+    lines.push("Combine the selected settings into one coherent scene on a single canvas.");
+  }
+  addChoice("lighting", "Lighting");
+  const size = read("dimensions");
+  if (size === "Custom") addChoice("dimensions", "Dimensions");
+  else add("Dimensions", size.startsWith("US Letter")
+    ? size + ", portrait, 2550 × 3300 pixels at 300 dpi"
+    : size + " aspect ratio");
+  if (get("reference").files.length) {
+    if (get("edit-reference").checked) {
+      const edits = read("reference-edits").trim();
+      if (!edits) issues.push("Specify the edits to make to the reference.");
+      else add("Reference edits", edits);
+    } else lines.push("Use the attached reference unchanged.");
+  }
+  if (objectSelections.includes("Custom") && !read("custom-valentine-objects").trim()) {
+    issues.push("Describe your custom Valentine object.");
+  }
+  if (objectNames) {
+    add("Valentine object characters", objectNames);
+    for (const object of objectSelections) {
+      const direction = optionDirections.character[object];
+      if (direction && !(hasCharacter && readOptions("character").includes(object))) lines.push(direction + ".");
+    }
+  }
+  const hasValentineObjects = Boolean(objectNames) || (hasCharacter &&
+    readOptions("character").some(option => Object.hasOwn(optionDirections.character, option)));
+  if (hasValentineObjects) {
+    lines.push("Render each selected object as a sculpted 3D anthropomorphic Valentine character with a recognizable object shape, " +
+      "an expressive face, two visible arms and hands, and two visible legs and feet. " +
+      "Frame the entire object character so its limbs can be seen. Adapt selected character styling to its object shape " +
+      "and apply human-specific traits to any human characters in the scene.");
+  }
+  if (hasValentineObjects && readOptions("valentine-object-outfit").length) {
+    addChoice("valentine-object-outfit", "Themed outfits for Valentine objects");
+    if (readChoice("valentine-object-outfit")) {
+      lines.push("Dress the anthropomorphic objects in the chosen outfits. Tailor each garment around the object's " +
+        "shape and keep its face, arms, legs, and footwear visible. Match the chosen occasion and palette. " +
+        "If several looks are selected, assign distinct outfits to different objects where possible; " +
+        "for a single object, combine compatible pieces into one look. Apply any selected designer inspiration " +
+        "to designer-inspired outfits through materials, tailoring, and accessories.");
+    }
+  }
+  const selected = checkedValues("embellishment");
+  const motifs = [...selected, read("custom-motif").trim()].filter(Boolean);
+  if (motifs.length) {
+    add("Optional embellishments", motifs.join(", "));
+    const placements = readOptions("motif-placement");
+    const valid = placements.filter(placement =>
+      (placement !== "Around the character" || hasCharacter) &&
+      (!["Around the lettering", "On letter edges"].includes(placement) || words));
+    if (placements.length !== valid.length) {
+      issues.push("Choose embellishment placement that fits the visible character or lettering.");
+    }
+    if (valid.includes("Custom") && !read("custom-motif-placement").trim()) {
+      issues.push("Describe the custom embellishment placement.");
+    }
+    add("Embellishment placement", valid.map(placement => placement === "Custom"
+      ? read("custom-motif-placement").trim() : placement).filter(Boolean).join(", "));
+    addChoice("motif-density", "Embellishment amount");
+    lines.push("Keep decorative labels, candy and stationery free of extra wording.");
+  }
+  const hasSeasonalMotif = selected.some(item =>
+    !motifGroups["Finishing accents"].includes(item));
+  if (valentine && !hasSeasonalMotif) {
+    add("Valentine styling",
+      "Use a visible wax-sealed Valentine envelope and satin ribbon as accents; " +
+      "coordinate them with the chosen palette and keep them clear of the focal point");
+  }
+  addChoice("artwork-format", "Artwork format");
+  if (readOptions("artwork-format").includes("Die-cut sticker artwork")) {
+    lines.push("Create one flat sticker artwork with a smooth white die-cut contour " +
+      "and a transparent exterior. Keep the full outline inside the canvas.");
+  }
+  addChoice("composition-layout", "Composition layout");
+  add("Composition and art direction", read("composition-notes").trim());
+  add("Custom design notes", read("creative-notes").trim());
+  if (variation.options) {
+    lines.push("Give this variation’s pose, setting, palette, styling and lettering priority over any conflicting composition or custom notes.");
+  }
+  if (words) {
+    lines.push("Use only the exact headline wording above and any explicitly requested mark or footer.");
+  }
+  if (get("brand").checked) lines.push("Add one small non-script STG mark.");
+  if (get("footer").checked) {
+    if (read("footer-text").trim()) add("Exact disclaimer footer", read("footer-text"));
+    else issues.push("Enter the exact disclaimer text.");
+  }
+
+  lines.push("Use contemporary commercial styling, clean hierarchy, " +
+    "strong lighting and safe margins on one standalone canvas. No collage, " +
+    "contact sheet or grid.");
+  if (hasType) lines.push("Keep all words legible and correctly spelled.");
+  if (hasCharacter) {
+    lines.push("Use natural anatomy and age-appropriate clothing, appearance " +
+      "and expression. Avoid extra people and fixed beauty standards.");
+  }
+  if (mode === "both") {
+    lines.push("Balance character and type with cohesive light and scale. " +
+      "Keep overlaps clear of the message.");
+  }
+  lines.push("Avoid fake logos, unrequested watermarks, unrequested romantic " +
+    "language and unrequested embellishments.");
+  const excluded = ["Hearts", "Bows", "Roses", "Cupid motifs", "Crowns"]
+    .filter(item => !selected.includes(item));
+  if (excluded.length) {
+    lines.push("Exclude " + excluded.join(", ").toLowerCase() +
+      " unless explicitly requested in the chosen design details.");
+  }
+  const products = readOptions("mockup-product");
+  const customProduct = read("custom-mockup-product").trim();
+  if (products.includes("Custom") && !customProduct) issues.push("Enter your custom mockup product.");
+  const mockups = products.map(product => product === "Custom"
+    ? customProduct && [customProduct, "fit the artwork to the visible printable area"]
+    : [product, mockupProducts[product]]).filter(Boolean);
+  if (mockups.length) {
+    lines.push("", "PRODUCT MOCKUPS");
+    lines.push("Render the standalone artwork first. Then create each product mockup as its own separate image. " +
+      "Use the finished artwork, preserving its exact wording, characters, colors and proportions. " +
+      "Product staging may change for each mockup. Keep the print legible and free of extra logos or wording.");
+    addChoice("mockup-setting", "Mockup staging");
+    for (const [product, instruction] of mockups) add(product, instruction);
+  }
+  return { text: lines.join("\n"), issues };
+}
+
+const variationChoices = {
+  pose: ["Standing", "Seated", "Walking", "Leaning", "Holding a gift"],
+  scene: ["Candy shop", "Stationery boutique", "City street", "Luxury studio", "Pink velvet lounge"],
+  hair: ["Finger waves", "Braided bob", "High puff", "Sleek ponytail", "Hollywood waves"],
+  accessory: ["Satin clutch", "Cat-eye glasses", "Pearl-strap handbag", "Silk scarf", "Crystal barrette"],
+  wardrobe: ["Satin midi dress", "Velour tracksuit", "Tailored skirt suit", "Tweed suit", "Cable-knit sweater and straight-leg jeans"],
+  material: ["Chenille", "Molded chocolate", "Faux fur", "Hard candy", "Puffy vinyl"],
+  "letter-style": ["Varsity", "Bubble", "Brush script", "Art Deco", "Elegant editorial serif"]
+};
+
+const variationLayouts = [
+  "A centered design with a stacked headline and a strong central focal point",
+  "An asymmetric editorial layout with the focal point low on the right and open space above",
+  "A diagonal composition with the visual weight flowing from lower left to upper right",
+  "A close editorial crop with framing at the edges and a clear central reading area",
+  "An arched arrangement with a small foreground accent and clear negative space on both sides"
+];
+
+function variationCount() {
+  const count = Number(choice("variation-count"));
+  return Number.isInteger(count) && count >= 1 && count <= variationLayouts.length ? count : 0;
+}
+
+function buildPrompt() {
+  const state = syncFields();
+  const count = variationCount();
+  if (!count) return { text: "", issues: ["Enter a whole number from 1 to 5 for Variations."] };
+  if (count === 1) return buildArtworkPrompt(state);
+
+  const valentine = value("theme") === "valentine";
+  const leadWords = state.exactWords.trim() ? state.exactWords : choice("quote-choice") || generatedWords;
+  const moods = menuValues("mood").filter(mood => mood !== "Custom");
+  const messageChoices = [
+    ...moods.flatMap(quoteOptions),
+    ...(valentine
+      ? [...selectableValentineQuotes, ...Object.values(valentineQuotes).flat()]
+      : [...generalQuotes, ...Object.values(quotes).flat()])
+  ];
+  const messages = (valentine ? uniqueQuotes(messageChoices) : [...new Set(messageChoices)])
+    .filter(message => quoteKey(message) !== quoteKey(leadWords));
+  const selectedDesigners = menuValues("designer");
+  const designers = selectedDesigners.length || !state.hasCharacter ? selectedDesigners
+    : ["Gucci", "Dior", "Chanel", "Fendi", "Prada"];
+  const paletteFallbacks = valentine
+    ? ["Valentine classics", "Cherry chrome", "Strawberry cream", "Vintage Valentine", "Black cherry and gold"]
+    : ["Bold brights", "Blue and silver", "Lavender and cream", "Emerald and gold", "Coral and peach"];
+  const groups = {
+    scene: variationChoices.scene, palette: paletteFallbacks,
+    "composition-layout": variationLayouts
+  };
+  if (state.hasCharacter) {
+    for (const id of ["pose", "hair", "accessory", "wardrobe"]) groups[id] = variationChoices[id];
+  }
+  if (state.hasType) {
+    groups.material = variationChoices.material;
+    groups["letter-style"] = variationChoices["letter-style"];
+  }
+  const choices = Object.fromEntries(Object.entries(groups).map(([id, fallback]) =>
+    [id, [...new Set([...menuValues(id), ...fallback])]]));
+  const lockWords = get("lock-variation-words").checked;
+  const firstHeadline = leadWords || messages.shift();
+  const prompts = Array.from({ length: count }, (_, index) => {
+    const options = Object.fromEntries(Object.entries(choices).map(([id, items]) => [id, [items[index]]]));
+    if (designers.length) options.designer = [designers[index % designers.length]];
+    const words = !state.hasType ? "" : index === 0 || lockWords ? firstHeadline : messages[index - 1];
+    return buildArtworkPrompt(state, { options, words });
+  });
+  return {
+    text: prompts.map(({ text }, index) => "VARIATION " + (index + 1) + " OF " + count +
+      " · STANDALONE CANVAS\n" + text).join("\n\n"),
+    issues: [...new Set(prompts.flatMap(prompt => prompt.issues))]
+  };
+}
+
+function refresh(message = "") {
+  const { text, issues } = buildPrompt();
+  preview.value = text;
+  get("validation").textContent = issues.join(" ");
+  status.textContent = issues.length && message
+    ? "Review the selections above." : message;
+  return !issues.length;
+}
+
+function set(id, option) {
+  if (!menus.has(id)) {
+    get(id).value = option;
+    return;
+  }
+  for (const input of menus.get(id).inputs) input.checked = input.value === option;
+  updateMenu(id);
+}
+
+function markPreset(active) {
+  for (const button of get("preset-buttons").querySelectorAll("button")) {
+    button.setAttribute("aria-pressed", String(button === active));
+  }
+}
+
+function applyPreset(button, mode, words, settings, motifs) {
+  cancelAnimationFrame(refreshFrame);
+  const exactWords = value("words");
+  const notes = value("creative-notes");
+  const variationSelection = value("variation-count");
+  const customVariationCount = value("custom-variation-count");
+  const lockWords = get("lock-variation-words").checked;
+  // Keep the local reference and its edit instructions during preset changes.
+  for (const input of form.querySelectorAll("textarea, input:not([type=file])")) {
+    if (["edit-reference", "reference-edits"].includes(input.id)) continue;
+    if (input.type === "checkbox" || input.type === "radio") {
+      input.checked = input.defaultChecked;
+    } else {
+      input.value = input.defaultValue;
+    }
+  }
+  form.elements.mode.value = mode;
+  set("theme", "valentine");
+  set("words", exactWords);
+  set("creative-notes", notes);
+  set("variation-count", variationSelection);
+  set("custom-variation-count", customVariationCount);
+  get("lock-variation-words").checked = lockWords;
+  set("palette", "Valentine classics");
+  for (const [id, option] of Object.entries(settings)) {
+    if (Array.isArray(option)) {
+      for (const input of menus.get(id).inputs) input.checked = option.includes(input.value);
+      updateMenu(id);
+    } else {
+      set(id, option);
+    }
+  }
+  for (const input of form.querySelectorAll('input[name="embellishment"]')) {
+    input.checked = motifs.includes(input.value);
+  }
+  surprisePalette = "";
+  generatedWords = words;
+  markPreset(button);
+  refresh(button.textContent + " loaded.");
+}
+
+function compatibleChoice(id, options) {
+  const alternatives = options.filter(option => option !== value(id));
+  set(id, pick(alternatives.length ? alternatives : options));
+}
+
+function randomize() {
+  cancelAnimationFrame(refreshFrame);
+  markPreset(null);
+  const valentine = value("theme") === "valentine";
+  const choices = {
+    mood: valentine
+      ? ["Sexy", "Flirty", "Sweet", "Sassy", "Savage", "Friendship", "Playful"]
+      : ["Playful", "Witty", "Elegant", "Unconventional"],
+    palette: valentine
+      ? ["Valentine classics", "Cherry chrome", "Strawberry cream", "Vintage Valentine", "Black cherry and gold"]
+      : ["Bold brights", "Blue and silver", "Lavender and cream", "Emerald and gold", "Coral and peach"],
+    scene: valentine
+      ? ["Candy shop", "Chocolate atelier", "High-fashion runway", "Pink velvet lounge", "Vintage postcard set"]
+      : variationChoices.scene,
+    lighting: ["Bright editorial lighting", "Dramatic spotlight", "Candlelit glow", "Fashion flash", "Soft studio glow"],
+    pattern: ["Cheetah", "Marble", "Gingham", "Polka dot", "Candy stripes"],
+    material: [...variationChoices.material, "Pearls", "Velvet"],
+    finish: ["Sculpted 3D", "Layered", "Outline"],
+    "letter-style": variationChoices["letter-style"],
+    "composition-layout": ["Centered focal point", "Diagonal composition", "Full-bleed layout"]
+  };
+  for (const [id, options] of Object.entries(choices)) compatibleChoice(id, options);
+  set("target", "Background");
+  surprisePalette = "";
+  if (!value("words").trim() && !choice("quote-choice")) {
+    const quotes = quoteOptions(value("mood"));
+    generatedWords = pick(quotes.filter(quote => quote !== generatedWords)) || quotes[0];
+  }
+  if (getMode() !== "type") {
+    if (!choice("character") && !choice("valentine-objects")) {
+      set("character", pick(["Woman", "Man", "Couple"]));
+    }
+    compatibleChoice("style", ["Glossy 3D cartoon", "Fashion editorial illustration", "Watercolor"]);
+    compatibleChoice("pose", variationChoices.pose);
+  }
+  refresh("Randomized design.");
+}
+
+function surprise() {
+  markPreset(null);
+  const valentine = value("theme") === "valentine";
+  compatibleChoice("mood", valentine
+    ? ["Sexy", "Flirty", "Sweet", "Sassy", "Savage", "Playful", "Witty", "Elegant"]
+    : ["Playful", "Witty", "Elegant", "Unconventional"]);
+  compatibleChoice("palette", valentine
+    ? ["Valentine classics", "Romantic luxe", "Cherry chrome", "Strawberry cream", "Vintage Valentine"]
+    : ["Valentine classics", "Romantic luxe", "Jewel tones", "Bold brights"]);
+  surprisePalette = "";
+  compatibleChoice("pattern", ["Cheetah", "Marble", "Gingham", "Polka dot"]);
+  set("target", "Background");
+  set("custom-pattern", "");
+  set("scene", "Luxury studio");
+  set("lighting", "Bright editorial lighting");
+  if (getMode() === "type") form.elements.mode.value = "both";
+  const mode = getMode();
+  if (mode !== "character" || value("words").trim() || generatedWords) {
+    compatibleChoice("material", ["Molded chocolate", "Velvet", "Gel", "Chenille"]);
+    compatibleChoice("finish", ["Sculpted 3D", "Layered", "Outline"]);
+    compatibleChoice("letter-style",
+      ["Elegant editorial serif", "Bubble", "Varsity", "Retro groovy"]);
+    if (mode !== "character" && !value("words").trim()) {
+      generatedWords = pick(quoteOptions(value("mood")));
+    }
+  }
+  if (mode !== "type") {
+    if (!choice("character") && !choice("valentine-objects")) {
+      set("character", pick(["Woman", "Man", "Couple"]));
+    }
+    compatibleChoice("style",
+      ["Glossy 3D cartoon", "Fashion editorial illustration", "Watercolor"]);
+  }
+  refresh("Surprise selections applied.");
+}
+
+form.addEventListener("submit", event => event.preventDefault());
+form.addEventListener("input", event => {
+  markPreset(null);
+  if (event.target.name === "choice-theme") generatedWords = "";
+  if (event.target.name === "choice-palette") {
+    surprisePalette = menuValues("palette").includes("Surprise Me")
+      ? pick(value("theme") === "valentine"
+        ? ["Valentine classics", "Cherry chrome", "Strawberry cream", "Vintage Valentine"]
+          .map(name => paletteValues[name])
+        : Object.values(paletteValues))
+      : "";
+  }
+  cancelAnimationFrame(refreshFrame);
+  refreshFrame = requestAnimationFrame(() => refresh());
+});
+preview.addEventListener("input", () => {
+  status.textContent = "Prompt edited.";
+});
+get("quote").addEventListener("click", () => {
+  const moods = menuValues("mood").filter(mood => mood !== "Custom");
+  const options = [...new Set((moods.length ? moods : [""]).flatMap(quoteOptions))];
+  const currentQuote = choice("quote-choice") || generatedWords;
+  set("quote-choice", "");
+  generatedWords = pick(options.filter(line => line !== currentQuote)) || options[0];
+  refresh(value("words").trim() ? "Exact Words still take priority." : "Quote added.");
+});
+get("generate").addEventListener("click", async () => {
+  const button = get("generate");
+  button.disabled = true;
+  button.textContent = "Generating…";
+  await new Promise(resolve => setTimeout(resolve, 100));
+  refresh("Prompt generated.");
+  button.textContent = "Generate Prompt";
+  button.disabled = false;
+});
+get("randomize").addEventListener("click", randomize);
+get("surprise").addEventListener("click", surprise);
+get("clear").addEventListener("click", () => {
+  cancelAnimationFrame(refreshFrame);
+  form.reset();
+  markPreset(null);
+  generatedWords = "";
+  surprisePalette = "";
+  for (const panel of form.querySelectorAll("details")) {
+    panel.open = ["Words & Mood", "Valentine Quick-Start Presets", "3D Valentine Object Characters"]
+      .includes(panel.querySelector("summary").textContent);
+  }
+  syncFields();
+  preview.value = "";
+  get("validation").textContent = "";
+  status.textContent = "Selections and prompt cleared.";
+});
+get("copy").addEventListener("click", async () => {
+  if (!preview.value.trim()) {
+    status.textContent = "Generate or enter a prompt to copy.";
+    return;
+  }
+  const text = preview.value;
+  const start = preview.selectionStart;
+  const end = preview.selectionEnd;
+  const button = get("copy");
+  button.disabled = true;
+  button.textContent = "Copying…";
+  let copied = false;
+  try {
+    await navigator.clipboard.writeText(text);
+    copied = true;
+  } catch {
+    preview.focus();
+    preview.select();
+    try {
+      copied = document.execCommand("copy");
+    } catch {
+      copied = false;
+    }
+    if (copied) preview.setSelectionRange(start, end);
+  }
+  status.textContent = copied
+    ? "Prompt copied." : "Prompt selected. Use your device’s Copy command.";
+  button.textContent = "Copy Prompt";
+  button.disabled = false;
+});
+syncFields();
+</script>
+</body>
+</html>
