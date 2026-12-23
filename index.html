@@ -441,7 +441,8 @@ function dropdown(id, label, choices, panel, optional = true, defaultValue = "")
   list.className = "choice-list";
   const names = typeof choices === "string"
     ? choices.split("|").map(option => [option, option]) : choices;
-  const extraOptions = Object.keys(optionDirections[id] || {});
+  // Object characters belong only in the Valentine Objects menu.
+  const extraOptions = id === "character" ? [] : Object.keys(optionDirections[id] || {});
   const options = [...names, ...extraOptions.map(option => [option, option])];
   if (!options.some(([, option]) => option === "Custom")) options.push(["Custom", "Custom"]);
   options.sort(([a, , groupA = ""], [b, , groupB = ""]) =>
