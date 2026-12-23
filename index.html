@@ -287,6 +287,14 @@
         <div class="wide" id="preset-buttons"></div>
       </div>
     </details>
+    <details id="character-panel" open>
+      <summary>Characters</summary>
+      <div class="fields" id="character-fields"></div>
+      <details id="appearance-panel" open>
+        <summary>Character appearance and styling</summary>
+        <div class="fields" id="appearance-fields"></div>
+      </details>
+    </details>
     <details open>
       <summary>Words &amp; Mood</summary>
       <div class="fields" id="words-fields">
@@ -323,14 +331,6 @@
     <details>
       <summary>Colors &amp; Patterns</summary>
       <div class="fields" id="color-fields"></div>
-    </details>
-    <details id="character-panel" hidden>
-      <summary>Characters</summary>
-      <div class="fields" id="character-fields"></div>
-      <details id="appearance-panel" hidden>
-        <summary>Character appearance and styling</summary>
-        <div class="fields" id="appearance-fields"></div>
-      </details>
     </details>
     <details>
       <summary>Designer Inspiration</summary>
@@ -1498,8 +1498,6 @@ function syncFields() {
   get("variation-wording").hidden = !showVariationWording;
   get("variation-help").hidden = !showVariationWording;
   get("type-panel").hidden = !hasType;
-  get("character-panel").hidden = !hasCharacter;
-  get("appearance-panel").hidden = !hasCharacter;
   const activeQuote = choice("quote-choice") || generatedWords;
   get("words-hint").textContent = activeQuote
     ? "Selected quote: " + activeQuote + " · Exact Words take priority."
@@ -2066,6 +2064,11 @@ function surprise() {
 form.addEventListener("submit", event => event.preventDefault());
 form.addEventListener("input", event => {
   markPreset(null);
+  if (getMode() === "type" && get("character-panel").contains(event.target) &&
+      (event.target.type === "checkbox" || event.target.type === "radio"
+        ? event.target.checked && event.target.value : event.target.value.trim())) {
+    form.elements.mode.value = "both";
+  }
   if (event.target.name === "choice-theme") generatedWords = "";
   if (event.target.name === "choice-palette") {
     surprisePalette = menuValues("palette").includes("Surprise Me")
@@ -2107,7 +2110,8 @@ get("clear").addEventListener("click", () => {
   generatedWords = "";
   surprisePalette = "";
   for (const panel of form.querySelectorAll("details")) {
-    panel.open = ["Words & Mood", "Valentine Quick-Start Presets", "3D Valentine Object Characters"]
+    panel.open = ["Words & Mood", "Valentine Quick-Start Presets", "3D Valentine Object Characters",
+      "Characters", "Character appearance and styling"]
       .includes(panel.querySelector("summary").textContent);
   }
   syncFields();
