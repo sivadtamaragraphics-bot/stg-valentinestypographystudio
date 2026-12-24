@@ -771,6 +771,85 @@ dropdown("style", "Character Style",
   "Paper-cut character|Vinyl art toy|Soft plush character|Airbrushed Y2K illustration",
   "character-fields");
 
+// Labeled groups appear below the original options in the same menu.
+const groupedOptions = (group, prefix, names) => names.split("|")
+  .map(name => [name, prefix + name, group]);
+const addedClothing = [
+  ...groupedOptions("Women's", "Women's ",
+    "Asymmetrical one-shoulder gown|Belted sweater dress|Blazer dress with gold buttons|" +
+    "Bodycon midi dress|Bustier top and wide-leg satin trousers|Cape-sleeve evening gown|" +
+    "Chiffon maxi dress|Corset gown with full skirt|Cropped blazer and pencil skirt|" +
+    "Cropped varsity jacket and pleated mini skirt|Denim corset top and cargo skirt|" +
+    "Denim maxi skirt and fitted turtleneck|Draped jersey dress|" +
+    "Faux-fur coat over satin slip dress|Feather-trim cocktail dress|Fit-and-flare dress|" +
+    "Graphic tee and leather leggings|Halter jumpsuit|High-waisted jeans and lace bodysuit|" +
+    "Knit two-piece skirt set|Lace overlay midi dress|" +
+    "Leather mini skirt and oversized sweater|Leather trench dress|" +
+    "Matching knit lounge set and duster|Mermaid gown|" +
+    "Mock-neck bodysuit and tailored trousers|Off-the-shoulder ruffle dress|" +
+    "Oversized graphic hoodie and biker shorts|Peplum top and pencil skirt|Puff-sleeve dress|" +
+    "Rhinestone fringe dress|Ruched velvet dress|Satin blouse and high-waisted trousers|" +
+    "Satin cargo pants and fitted crop top|Sequined pantsuit|Silk robe over pajama set|" +
+    "Sweetheart-neckline ball gown|Tweed blazer dress|Wide-leg jumpsuit with statement belt|" +
+    "Wrap dress"),
+  ...groupedOptions("Men's", "Men's ",
+    "Band-collar shirt and linen trousers|Bomber jacket and slim jeans|" +
+    "Brocade dinner jacket and black trousers|Camel overcoat and turtleneck|" +
+    "Cardigan, dress shirt and tie|Cashmere sweater and tailored trousers|" +
+    "Chore jacket and selvedge denim|Classic black tuxedo|Corduroy blazer and dark jeans|" +
+    "Crewneck sweatshirt and cargo pants|Cuban-collar shirt and pleated trousers|" +
+    "Denim jacket over hoodie|Double-breasted suit|Flannel shirt and work pants|" +
+    "Fleece quarter-zip and chinos|Graphic tee and distressed jeans|" +
+    "Henley shirt and rugged jeans|Houndstooth sport coat|Knit polo and pleated trousers|" +
+    "Leather biker jacket and black jeans|Leather bomber and turtleneck|" +
+    "Letterman jacket and joggers|Linen suit|Mandarin-collar suit|" +
+    "Oversized hoodie and stacked denim|Peacoat and scarf|Plaid three-piece suit|" +
+    "Puffer vest and thermal shirt|Relaxed two-piece knit set|" +
+    "Rolled-sleeve dress shirt and suspenders|Satin bomber and tailored joggers|" +
+    "Satin-lapel ivory dinner jacket|Shawl-collar cardigan and jeans|" +
+    "Silk robe over pajama set|Sport jersey and track pants|Suede jacket and chinos|" +
+    "Three-piece suit with pocket watch|Tuxedo shirt with undone bow tie|" +
+    "Vest, dress shirt and rolled trousers|Wool topcoat over suit")
+];
+const addedShoes = [
+  ...groupedOptions("Women's", "Women's ",
+    "Ankle-strap stilettos|Block-heel sandals|Bow-back pumps|Clear-heel sandals|" +
+    "Cowgirl boots with stitched hearts|Embellished flat sandals|Faux-fur slides|" +
+    "Feather-strap heels|Heart-heel pumps|Lace-up heels|Lug-sole ankle boots|" +
+    "Metallic stilettos|Open-toe wedges|Over-the-knee boots|Patent platform pumps|" +
+    "Pearl-trim pumps|Platform sneakers|Pointed-toe ankle boots|Rhinestone stilettos|" +
+    "Satin bow heels|Sculptural-heel mules|Sock boots|Spike-heel booties|T-strap heels|" +
+    "Velvet platform heels"),
+  ...groupedOptions("Men's", "Men's ",
+    "Basketball sneakers|Brogue dress boots|Cap-toe dress shoes|Chukka boots|" +
+    "Classic white leather sneakers|Cowboy boots|Crocodile-embossed loafers|" +
+    "Double monk-strap shoes|Driving moccasins|Hiking boots|Horsebit loafers|" +
+    "Leather house slippers|Leather sandals|Patent tuxedo shoes|Penny loafers|Retro runners|" +
+    "Skate shoes|Suede Chelsea boots|Suede loafers|Tassel loafers|Two-tone wingtips|" +
+    "Velvet smoking slippers|Wheat-colored work boots|Wingtip oxfords|Zip-up leather boots")
+];
+const addedPoses = [
+  ...groupedOptions("Women's", "",
+    "Adjusting an earring|Blowing a kiss|Both hands on hips|Chin resting on hand|" +
+    "Curtsy with skirt held out|Hair flip|Hand on chest in surprise|Hands framing the face|" +
+    "Holding a bouquet to the chest|Lounging on a chaise|One heel kicked back|" +
+    "Peeking over sunglasses|Runway strut|Seated on a stool with ankles crossed|" +
+    "Taking a selfie|Twirling with skirt in motion"),
+  ...groupedOptions("Men's", "",
+    "Adjusting a cufflink|Adjusting a tie|Arms folded with one eyebrow raised|" +
+    "Buttoning a suit jacket|Down on one knee with a ring box|Hand in one pocket|Hand on chin|" +
+    "Holding a jacket over one shoulder|Holding out a bouquet|Leaning on a car|" +
+    "Leaning on a wall with one foot up|Offering a hand|Pointing at the viewer|" +
+    "Seated with elbows on knees|Stepping forward mid-stride|Tipping a hat"),
+  ...groupedOptions("Couples", "Couple: ",
+    "Back to back with arms crossed|Dancing cheek to cheek|Dipping a partner mid-dance|" +
+    "Embracing from behind|Feeding each other chocolate-dipped strawberries|" +
+    "Forehead to forehead|Holding hands while walking|One partner lifting the other|" +
+    "Piggyback ride|Seated side by side with heads touching|" +
+    "Sharing a milkshake with two straws|Toasting with raised glasses")
+];
+const addedTraitOptions = { wardrobe: addedClothing, shoes: addedShoes, pose: addedPoses };
+
 const traits = [
   ["appearance", "Ethnicity / appearance",
     "African descent|Afro-Latina / Afro-Latino|Caribbean|East Asian|South Asian|" +
@@ -883,7 +962,8 @@ const traits = [
     "Valentine mail courier|Velvet vampire|Vintage circus ringmaster|Y2K pop idol"]
 ];
 for (const [id, label, choices] of traits) {
-  dropdown(id, label, choices + "|Custom", "appearance-fields");
+  dropdown(id, label, [...(choices + "|Custom").split("|").map(name => [name, name]),
+    ...(addedTraitOptions[id] || [])], "appearance-fields");
   textField("custom-" + id, "Describe " + label.toLowerCase(), "appearance-fields");
 }
 const scene = dropdown("scene", "Setting",
